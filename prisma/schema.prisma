@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum Division {
+  COMMUNICATIONS
+  EVENTS
+  ADVISORY
+  DIASPORA
+  TECHNOLOGY
+}
+
+enum InquiryType {
+  GENERAL
+  PROPOSAL
+  PARTNERSHIP
+  DIASPORA
+  AI_DEMO
+  PORTAL_WAITLIST
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  WON
+  CLOSED
+}
+
+enum ProjectStatus {
+  COMPLETED
+  ONGOING
+  PROPOSED
+}
+
+model AdminUser {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(ADMIN)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+/// Every form submission on the public site becomes a lead in the CRM.
+model Inquiry {
+  id            String        @id @default(cuid())
+  type          InquiryType   @default(GENERAL)
+  status        InquiryStatus @default(NEW)
+  fullName      String
+  email         String
+  company       String?
+  jobTitle      String?
+  phone         String?
+  country       String?
+  service       String?
+  budget        String?
+  details       String
+  consent       Boolean       @default(false)
+  sourcePage    String?
+  locale        String        @default("en")
+  internalNotes String?
+  followUpAt    DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  consent        Boolean   @default(true)
+  locale         String    @default("en")
+  unsubscribedAt DateTime?
+  createdAt      DateTime  @default(now())
+}
+
+/// Portfolio entries. Only published entries are shown publicly; PROPOSED status is always labelled as such.
+model Project {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  title         String
+  division      Division
+  status        ProjectStatus @default(PROPOSED)
+  location      String
+  summary       String
+  client        String?
+  clientConsent Boolean       @default(false)
+  objectives    String?
+  role          String?
+  deliverables  String?
+  results       String?
+  // French translations (optional; English is shown when empty)
+  titleFr        String?
+  locationFr     String?
+  summaryFr      String?
+  objectivesFr   String?
+  roleFr         String?
+  deliverablesFr String?
+  resultsFr      String?
+  imageUrl      String?
+  published     Boolean       @default(false)
+  featured      Boolean       @default(false)
+  sortOrder     Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([published, division])
+}
+
+/// Genuine client testimonials only. Hidden from the site until published.
+model Testimonial {
+  id               String   @id @default(cuid())
+  quote            String
+  quoteFr          String?
+  authorName       String
+  authorRole       String?
+  authorRoleFr     String?
+  company          String?
+  imageUrl         String?
+  clientPermission Boolean  @default(false)
+  published        Boolean  @default(false)
+  sortOrder        Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model TeamMember {
+  id          String   @id @default(cuid())
+  name        String
+  role        String
+  bio         String?
+  roleFr      String?
+  bioFr       String?
+  imageUrl    String?
+  linkedinUrl String?
+  published   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+/// Images uploaded from the admin dashboard, served at /api/media/{id}.
+model Media {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
+model Faq {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  questionFr String?
+  answerFr   String?
+  category  String   @default("General")
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
