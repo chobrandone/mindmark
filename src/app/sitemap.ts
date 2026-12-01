@@ -9,7 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const projects = await getPublishedProjects();
   const paths: { path: string; priority: number; lastModified?: Date }[] = [
-    ...["/", "/about", "/solutions", "/global-connections", "/our-projects", "/ai-portal", "/contact", "/privacy-policy", "/terms", "/cookie-policy"].map((path) => ({ path, priority: path === "/" ? 1 : 0.7 })),
+    ...["/", "/about", "/solutions", "/global-connections", "/our-projects", "/ai-portal", "/contact", "/book-consultation", "/join", "/privacy-policy", "/terms", "/cookie-policy"].map((path) => ({ path, priority: path === "/" ? 1 : 0.7 })),
     ...divisions.map((d) => ({ path: `/solutions/${d.slug}`, priority: 0.8 })),
     ...projects.map((p) => ({ path: `/our-projects/${p.slug}`, priority: 0.6, lastModified: p.updatedAt })),
   ];

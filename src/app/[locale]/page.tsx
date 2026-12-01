@@ -16,6 +16,7 @@ import { Reveal } from "@/components/ui/motion";
 import { getFaqs, getPublishedProjects, getTeam, getTestimonials } from "@/lib/queries";
 import { getI18n, type LocaleParams } from "@/i18n/server";
 import { toCard } from "@/components/projects/to-card";
+import { LeadBand } from "@/components/home/lead-band";
 
 export const revalidate = 300;
 
@@ -23,8 +24,15 @@ export default async function HomePage({ params }: LocaleParams) {
   const { locale, t, c } = await getI18n(params);
   const [projects, testimonials, team, faqs] = await Promise.all([getPublishedProjects(locale), getTestimonials(locale), getTeam(locale), getFaqs(locale)]);
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  };
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <Hero />
       <AboutSection t={t} c={c} />
       <ServicesSection t={t} c={c} />
@@ -49,6 +57,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <AiBand t={t} c={c} />
       <Testimonials items={testimonials} />
       <TeamSection members={team} t={t} />
+      <LeadBand t={t} />
       <FaqSection faqs={faqs} />
       <CtaSection t={t} />
     </>

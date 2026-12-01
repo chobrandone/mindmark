@@ -43,7 +43,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
           </div>
           <div className="mt-12">
             {projects.length > 0 ? (
-              <ProjectShowcase projects={projects.map(toCard)} />
+              <ProjectShowcase projects={projects.map(toCard)} variant="profiles" />
             ) : (
               <p className="rounded-2xl bg-mist p-10 text-center text-slate-ink">{p.empty}</p>
             )}

@@ -27,6 +27,7 @@ enum InquiryType {
   DIASPORA
   AI_DEMO
   PORTAL_WAITLIST
+  NETWORK_SIGNUP
 }
 
 enum InquiryStatus {
@@ -72,6 +73,9 @@ model Inquiry {
   consent       Boolean       @default(false)
   sourcePage    String?
   locale        String        @default("en")
+  /// Network signup: who they are (entrepreneur, professional, institution…) and divisions of interest
+  profileType   String?
+  interests     String[]      @default([])
   internalNotes String?
   followUpAt    DateTime?
   createdAt     DateTime      @default(now())
@@ -115,6 +119,8 @@ model Project {
   deliverablesFr String?
   resultsFr      String?
   imageUrl      String?
+  /// Additional gallery images (uploaded /api/media/… or Unsplash URLs)
+  gallery       String[]      @default([])
   published     Boolean       @default(false)
   featured      Boolean       @default(false)
   sortOrder     Int           @default(0)
@@ -177,4 +183,90 @@ model Faq {
   sortOrder Int      @default(0)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum PackageKind {
+  PACKAGE
+  RETAINER
+  SUBSCRIPTION
+  PROGRAM
+  PARTNERSHIP
+}
+
+/// Service packages, retainers, subscriptions and programs shown on each division page.
+model ServicePackage {
+  id          String      @id @default(cuid())
+  division    Division
+  kind        PackageKind @default(PACKAGE)
+  name        String
+  nameFr      String?
+  summary     String
+  summaryFr   String?
+  /// One feature per line
+  features    String
+  featuresFr  String?
+  /// e.g. "From $1,500 / month". Empty = "Custom quote".
+  priceLabel   String?
+  priceLabelFr String?
+  highlighted Boolean     @default(false)
+  published   Boolean     @default(true)
+  sortOrder   Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([division, published])
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum MeetingType {
+  VIDEO
+  PHONE
+  IN_PERSON
+}
+
+/// Consultation bookings. startsAt is stored in UTC.
+model Booking {
+  id            String        @id @default(cuid())
+  status        BookingStatus @default(REQUESTED)
+  startsAt      DateTime
+  durationMin   Int           @default(45)
+  meetingType   MeetingType   @default(VIDEO)
+  visitorTz     String?
+  fullName      String
+  email         String
+  phone         String?
+  company       String?
+  country       String?
+  service       String?
+  topic         String
+  locale        String        @default("en")
+  consent       Boolean       @default(false)
+  internalNotes String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([startsAt])
+  @@index([status])
+}
+
+/// Single-row settings for consultation availability (id = "default").
+model BookingSettings {
+  id            String   @id @default("default")
+  timezone      String   @default("America/New_York")
+  /// ISO weekdays that accept bookings (1 = Monday … 7 = Sunday)
+  weekdays      Int[]    @default([1, 2, 3, 4, 5])
+  startHour     Int      @default(9)
+  endHour       Int      @default(17)
+  slotMinutes   Int      @default(45)
+  minNoticeHours Int     @default(24)
+  maxDaysAhead  Int      @default(45)
+  /// Dates closed for bookings, YYYY-MM-DD in the business timezone
+  blockedDates  String[] @default([])
+  updatedAt     DateTime @updatedAt
 }

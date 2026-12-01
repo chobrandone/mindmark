@@ -65,6 +65,18 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <Image src={p.imageUrl} alt={p.title} fill sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />
               </div>
             )}
+            {p.gallery.length > 0 && (
+              <div className="mt-14">
+                <h2 className="font-display text-2xl font-bold text-forest-900">{t.projectsExtra.gallery}</h2>
+                <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+                  {p.gallery.map((src, i) => (
+                    <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
+                      <Image src={src} alt={`${p.title} — ${i + 1}`} fill sizes="(min-width:768px) 20vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           <aside className="h-fit space-y-5 rounded-[24px] bg-forest-900 p-8 text-white lg:sticky lg:top-28">
             <Meta Icon={Flag} label={d.status} value={status} />

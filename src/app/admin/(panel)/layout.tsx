@@ -8,10 +8,13 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await requireAdmin();
-  const newLeads = await prisma.inquiry.count({ where: { status: "NEW" } });
+  const [newLeads, newBookings] = await Promise.all([
+    prisma.inquiry.count({ where: { status: "NEW" } }),
+    prisma.booking.count({ where: { status: "REQUESTED", startsAt: { gte: new Date() } } }),
+  ]);
   return (
     <div className="min-h-screen bg-mist lg:grid lg:grid-cols-[260px_1fr]">
-      <AdminNav name={session.name} email={session.email} newLeads={newLeads} />
+      <AdminNav name={session.name} email={session.email} newLeads={newLeads} newBookings={newBookings} />
       <div className="min-w-0 px-4 py-8 sm:px-8 lg:px-10 lg:py-10">{children}</div>
     </div>
   );

@@ -77,10 +77,19 @@ export async function saveProject(id: string | null, _prev: FormState, fd: FormD
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   const data = parsed.data;
   if (data.client && !data.clientConsent) return { error: "A client name can only be saved once client consent is confirmed." };
+  const galleryUrls = String(fd.get("gallery") ?? "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  if (galleryUrls.some((u) => !u.startsWith("/api/media/") && !u.startsWith("https://images.unsplash.com/"))) {
+    return { error: "Gallery images must be uploaded images or images.unsplash.com links." };
+  }
   try {
     const uploaded = await saveUpload(fd.get("imageFile"));
+    const galleryUploads: string[] = [];
+    for (const f of fd.getAll("galleryFiles").slice(0, 12)) {
+      const url = await saveUpload(f);
+      if (url) galleryUploads.push(url);
+    }
     const slug = slugify(data.slug || data.title);
-    const payload = { ...data, slug, imageUrl: uploaded ?? data.imageUrl };
+    const payload = { ...data, slug, imageUrl: uploaded ?? data.imageUrl, gallery: [...galleryUrls, ...galleryUploads].slice(0, 24) };
     if (id) await prisma.project.update({ where: { id }, data: payload });
     else await prisma.project.create({ data: payload });
   } catch (e) {
@@ -194,6 +203,90 @@ export async function deleteFaq(id: string) {
   await requireAdmin();
   await prisma.faq.delete({ where: { id } });
   revalidateSite();
+}
+
+// ---------- Service packages ----------
+const packageSchema = z.object({
+  division: z.enum(["COMMUNICATIONS", "EVENTS", "ADVISORY", "DIASPORA", "TECHNOLOGY"]),
+  kind: z.enum(["PACKAGE", "RETAINER", "SUBSCRIPTION", "PROGRAM", "PARTNERSHIP"]),
+  name: str(120).min(2, "Name is required."),
+  nameFr: optStr(120),
+  summary: str(500).min(5, "Short description is required."),
+  summaryFr: optStr(500),
+  features: str(3000).min(2, "Add at least one feature (one per line)."),
+  featuresFr: optStr(3000),
+  priceLabel: optStr(60),
+  priceLabelFr: optStr(60),
+  highlighted: bool,
+  published: bool,
+  sortOrder: int,
+});
+
+export async function savePackage(id: string | null, _prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const parsed = packageSchema.safeParse(fields(fd));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  if (id) await prisma.servicePackage.update({ where: { id }, data: parsed.data });
+  else await prisma.servicePackage.create({ data: parsed.data });
+  revalidateSite();
+  redirect("/admin/packages");
+}
+
+export async function deletePackage(id: string) {
+  await requireAdmin();
+  await prisma.servicePackage.delete({ where: { id } });
+  revalidateSite();
+}
+
+// ---------- Consultation bookings ----------
+const bookingUpdate = z.object({
+  status: z.enum(["REQUESTED", "CONFIRMED", "COMPLETED", "CANCELLED"]),
+  internalNotes: optStr(10000),
+});
+
+export async function updateBooking(id: string, _prev: FormState & { emailed?: boolean }, fd: FormData): Promise<FormState & { emailed?: boolean }> {
+  await requireAdmin();
+  const parsed = bookingUpdate.safeParse(fields(fd));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  const before = await prisma.booking.findUnique({ where: { id } });
+  if (!before) return { error: "Booking not found." };
+  const b = await prisma.booking.update({ where: { id }, data: parsed.data });
+  let emailed = false;
+  if (b.status !== before.status && (b.status === "CONFIRMED" || b.status === "CANCELLED")) {
+    const { buildIcs, getBookingSettings } = await import("@/lib/booking");
+    const { sendBookingUpdate } = await import("@/lib/notify");
+    const tz = b.visitorTz ?? (await getBookingSettings()).timezone;
+    const when = new Intl.DateTimeFormat(b.locale === "fr" ? "fr-FR" : "en-US", { dateStyle: "full", timeStyle: "short", timeZone: tz }).format(b.startsAt) + ` (${tz})`;
+    emailed = await sendBookingUpdate({ to: b.email, locale: b.locale, status: b.status, when, ics: buildIcs(b) }).catch((e) => { console.error("[booking email]", e); return false; });
+  }
+  revalidatePath("/admin", "layout");
+  return { ok: true, emailed };
+}
+
+export async function deleteBooking(id: string) {
+  await requireAdmin();
+  await prisma.booking.delete({ where: { id } });
+  revalidatePath("/admin", "layout");
+}
+
+const settingsSchema = z.object({
+  timezone: str(80).refine((tz) => { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch { return false; } }, "Unknown time zone (use e.g. America/New_York, Europe/Paris, Africa/Douala)."),
+  startHour: z.coerce.number().int().min(0).max(23),
+  endHour: z.coerce.number().int().min(1).max(24),
+  slotMinutes: z.coerce.number().int().min(15).max(240),
+  minNoticeHours: z.coerce.number().int().min(0).max(720),
+  maxDaysAhead: z.coerce.number().int().min(1).max(365),
+  blockedDates: z.string().optional().transform((v) => (v ?? "").split(/[\s,]+/).map((x) => x.trim()).filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x))),
+}).refine((v) => v.endHour > v.startHour, { message: "End hour must be after start hour." });
+
+export async function saveBookingSettings(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const parsed = settingsSchema.safeParse(fields(fd));
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
+  const weekdays = fd.getAll("weekdays").map(Number).filter((n) => n >= 1 && n <= 7);
+  if (weekdays.length === 0) return { error: "Choose at least one weekday." };
+  await prisma.bookingSettings.upsert({ where: { id: "default" }, create: { id: "default", ...parsed.data, weekdays }, update: { ...parsed.data, weekdays } });
+  return { ok: true };
 }
 
 // ---------- Inquiries (CRM) ----------

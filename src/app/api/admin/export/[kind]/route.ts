@@ -19,7 +19,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ kind: s
   let body: string;
   if (kind === "inquiries") {
     const rows = await prisma.inquiry.findMany({ orderBy: { createdAt: "desc" } });
-    body = csv(rows, ["createdAt", "type", "status", "fullName", "email", "company", "jobTitle", "phone", "country", "service", "budget", "details", "consent", "locale", "sourcePage", "followUpAt", "internalNotes"]);
+    body = csv(rows, ["createdAt", "type", "status", "fullName", "email", "company", "jobTitle", "phone", "country", "service", "budget", "profileType", "interests", "details", "consent", "locale", "sourcePage", "followUpAt", "internalNotes"]);
   } else if (kind === "subscribers") {
     const rows = await prisma.newsletterSubscriber.findMany({ where: { unsubscribedAt: null }, orderBy: { createdAt: "desc" } });
     body = csv(rows, ["createdAt", "email", "locale", "consent"]);

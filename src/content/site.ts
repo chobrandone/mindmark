@@ -18,7 +18,7 @@ export const site = {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "",
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-    location: "United States | International Markets",
+    location: "Serving clients worldwide",
   },
   social: {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL ?? "",

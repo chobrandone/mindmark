@@ -2,6 +2,7 @@ import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { defaultFaqs } from "../src/content/site";
 import { frContent } from "../src/content/site.fr";
+import { starterPackages } from "./packages-data";
 
 const prisma = new PrismaClient();
 
@@ -65,6 +66,21 @@ async function main() {
     },
   });
   console.log("Seeded proposed signature initiative");
+
+  // 4. Starter service packages (only when the table is empty, so admin edits are never overwritten).
+  if ((await prisma.servicePackage.count()) === 0) {
+    await prisma.servicePackage.createMany({
+      data: starterPackages.map((p, i) => ({
+        division: p.division, kind: p.kind, highlighted: p.highlighted ?? false,
+        name: p.name, nameFr: p.nameFr, summary: p.summary, summaryFr: p.summaryFr,
+        features: p.features.join("\n"), featuresFr: p.featuresFr.join("\n"), sortOrder: i,
+      })),
+    });
+    console.log(`Seeded ${starterPackages.length} service packages`);
+  }
+
+  // 5. Default consultation availability.
+  await prisma.bookingSettings.upsert({ where: { id: "default" }, create: { id: "default" }, update: {} });
 }
 
 main()

@@ -35,7 +35,9 @@ npm run dev                 # http://localhost:3000   admin: /admin
 
 ## Admin dashboard (`/admin`)
 
-- **Leads & Inquiries (CRM):** every form (contact, proposal, partnership, diaspora, AI demo, portal waitlist) lands here. Status pipeline, notes, follow-up dates, search/filter, CSV export.
+- **Leads & Inquiries (CRM):** every form (contact, proposal, partnership, diaspora, AI demo, portal waitlist, network signup) lands here. Status pipeline, notes, follow-up dates, search/filter, CSV export.
+- **Consultations:** bookings from `/book-consultation`. Confirm/cancel (emails the client a calendar update when SMTP is set), notes, `.ics` download. **Availability settings:** time zone, days, hours, consultation length, minimum notice, closed dates.
+- **Packages:** packages, retainers, subscriptions and programs per division (EN/FR, optional price label — empty shows “Custom quote”, “Recommended” highlight).
 - **Projects:** create/edit with status (Completed / Ongoing / **Proposed**), client consent gate, image upload, publish/feature.
 - **Testimonials:** stay hidden on the site until a testimonial is published **and** client permission is ticked.
 - **Team:** the team section appears only once members are published (portraits, roles, LinkedIn).
@@ -53,7 +55,13 @@ Bcrypt password hashes, signed httpOnly session cookie (8 h), middleware + serve
 
 ## Optional configuration (`.env`)
 
+**Email:** `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `TEAM_NOTIFY_EMAIL`. When set, every inquiry, signup and booking emails your team and sends the visitor a confirmation in their language (bookings include a calendar invite). Without them, everything is still saved in the admin.
+
 `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER` (enables floating WhatsApp button), `NEXT_PUBLIC_LINKEDIN_URL` / `FACEBOOK` / `INSTAGRAM`, `NEXT_PUBLIC_GA_ID` (loads only after cookie consent), `NOTIFY_WEBHOOK_URL` (forward new leads to email/Slack/Zapier).
+
+## Testing
+
+`npm run test:smoke` runs 70 pre-launch checks (every page in both languages, SEO tags, forms, booking, admin protection) against a running site. See [TESTING.md](TESTING.md) for the latest results and the remaining live-server checklist.
 
 ## Deploying
 
@@ -63,5 +71,7 @@ Any Node host (Vercel, Render, Railway…) plus a managed PostgreSQL (Neon, Supa
 
 - Professional review of the French translation (written in-house; a native business-French reviewer should proofread before launch).
 - Final logo file, confirmed email/phone/WhatsApp/social handles.
+- Review the 16 starter packages in Admin → Packages (wording, scope, and prices if you want them shown).
+- Real project case studies (with client permission) in Admin → Projects.
 - Legal review of Privacy Policy, Terms, Cookie Policy (pages carry a "draft for review" banner).
 - Licensed corporate photography (currently Unsplash placeholders).

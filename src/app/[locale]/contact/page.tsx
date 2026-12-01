@@ -9,6 +9,9 @@ import { images, site } from "@/content/site";
 import { alternatesFor } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 
+// Reads ?type= / ?service= from the URL, so render per request.
+export const dynamic = "force-dynamic";
+
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ type?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

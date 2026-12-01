@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { inquirySchema } from "@/lib/validation";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { notifyNewInquiry } from "@/lib/notify";
+import { notifyLead } from "@/lib/notify";
 
 export async function POST(req: Request) {
   const ip = clientIp(req.headers);
@@ -25,12 +25,26 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please check the highlighted fields.", fieldErrors }, { status: 422 });
   }
 
-  const { website: _hp, ...data } = parsed.data;
+  const { website: _hp, newsletter, ...data } = parsed.data;
   void _hp;
 
   try {
-    const inquiry = await prisma.inquiry.create({ data });
-    await notifyNewInquiry(inquiry).catch((e) => console.error("[notify] failed", e));
+    const inquiry = await prisma.inquiry.create({ data: { ...data, details: data.details || "—" } });
+    if (newsletter) {
+      await prisma.newsletterSubscriber.upsert({
+        where: { email: data.email },
+        create: { email: data.email, consent: true, locale: data.locale },
+        update: { consent: true, locale: data.locale, unsubscribedAt: null },
+      });
+    }
+    await notifyLead({
+      kind: data.type === "NETWORK_SIGNUP" ? "signup" : "inquiry",
+      locale: data.locale,
+      name: data.fullName,
+      email: data.email,
+      summary: { Type: data.type, Company: data.company, Country: data.country, Service: data.service, Profile: data.profileType, Interests: data.interests.join(", "), Details: data.details },
+      adminPath: `/admin/inquiries/${inquiry.id}`,
+    });
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("[inquiries] create failed", err);

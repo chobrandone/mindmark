@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import clsx from "clsx";
@@ -19,6 +19,13 @@ export function InquiryForm({
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ErrKey, boolean>>>({});
+  const detailsRef = useRef<HTMLTextAreaElement>(null);
+
+  // Pre-fill the message when arriving from a package card (?package=Name).
+  useEffect(() => {
+    const pkg = new URLSearchParams(window.location.search).get("package");
+    if (pkg && detailsRef.current && !detailsRef.current.value) detailsRef.current.value = `${t.packages.interestedIn} ${pkg.slice(0, 120)}\n\n`;
+  }, [t.packages.interestedIn]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -87,7 +94,7 @@ export function InquiryForm({
           </div>
           <div>
             <label className="label" htmlFor="details">{f.details} *</label>
-            <textarea id="details" name="details" rows={compact ? 4 : 6} required className={clsx("field resize-y", err("details") && "!border-red-400")}
+            <textarea ref={detailsRef} id="details" name="details" rows={compact ? 4 : 6} required className={clsx("field resize-y", err("details") && "!border-red-400")}
               placeholder={f.detailsPlaceholder} aria-invalid={!!err("details")} />
             {err("details") && <p className="mt-1.5 text-xs text-red-600">{err("details")}</p>}
           </div>

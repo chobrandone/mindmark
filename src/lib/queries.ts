@@ -50,6 +50,22 @@ export async function getTeam(locale: Locale) {
   return rows.map((m) => ({ id: m.id, name: m.name, role: pick(locale, m.role, m.roleFr), bio: pick(locale, m.bio, m.bioFr), imageUrl: m.imageUrl, linkedinUrl: m.linkedinUrl }));
 }
 
+export async function getPackages(locale: Locale, division: Division) {
+  const rows = await safeQuery(
+    () => prisma.servicePackage.findMany({ where: { published: true, division }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] }),
+    [],
+  );
+  return rows.map((p) => ({
+    id: p.id,
+    kind: p.kind,
+    highlighted: p.highlighted,
+    name: pick(locale, p.name, p.nameFr),
+    summary: pick(locale, p.summary, p.summaryFr),
+    features: pick(locale, p.features, p.featuresFr).split("\n").map((f) => f.trim()).filter(Boolean),
+    priceLabel: locale === "fr" ? p.priceLabelFr || p.priceLabel : p.priceLabel,
+  }));
+}
+
 export async function getFaqs(locale: Locale) {
   const rows = await safeQuery(() => prisma.faq.findMany({ where: { published: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }] }), null);
   if (rows && rows.length > 0) {

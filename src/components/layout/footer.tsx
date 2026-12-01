@@ -54,6 +54,8 @@ export function Footer() {
             {c.nav.map((n) => (
               <li key={n.href}><Link href={n.href} className="text-white/65 transition-colors hover:text-white">{n.label}</Link></li>
             ))}
+            <li><Link href="/book-consultation" className="text-white/65 transition-colors hover:text-white">{t.common.bookConsultation}</Link></li>
+            <li><Link href="/join" className="text-white/65 transition-colors hover:text-white">{t.common.joinNetwork}</Link></li>
           </ul>
         </div>
 
@@ -80,7 +82,7 @@ export function Footer() {
       </div>
 
       <div className="relative border-t border-white/10">
-        <div className="container-x flex flex-col gap-4 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-4 pb-24 pt-6 text-xs md:pb-6 text-white/50 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} Mind Mark International. {t.footer.rights} · {c.site.tagline}</p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy-policy" className="hover:text-white">{t.footer.privacy}</Link>

@@ -12,8 +12,9 @@ import { InquiryForm } from "@/components/forms/inquiry-form";
 import { ProjectShowcase } from "@/components/projects/project-showcase";
 import { toCard } from "@/components/projects/to-card";
 import { divisions } from "@/content/site";
-import { getPublishedProjects } from "@/lib/queries";
-import { alternatesFor, locales } from "@/i18n/config";
+import { getPackages, getPublishedProjects } from "@/lib/queries";
+import { PackagesSection } from "@/components/divisions/packages-section";
+import { alternatesFor, localizePath, locales } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 
 export const revalidate = 300;
@@ -39,12 +40,48 @@ export default async function DivisionPage({ params }: Props) {
   const d = c.divisions.find((x) => x.slug === slug);
   if (!d) notFound();
   const p = t.divisionPage;
-  const projects = await getPublishedProjects(locale, d.key);
+  const [projects, packages] = await Promise.all([getPublishedProjects(locale, d.key), getPackages(locale, d.key)]);
   const others = c.divisions.filter((x) => x.slug !== d.slug);
   const type = (formType as Record<string, "DIASPORA" | "AI_DEMO">)[d.key] ?? "PROPOSAL";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const pageUrl = `${siteUrl}${localizePath(locale, `/solutions/${d.slug}`)}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: d.title,
+      description: d.summary,
+      serviceType: d.title,
+      url: pageUrl,
+      areaServed: ["Africa", "Europe", "North America", "South America"],
+      provider: { "@type": "Organization", name: "Mind Mark International", url: siteUrl },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: d.title,
+        itemListElement: [...d.services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.description } })),
+          ...packages.map((pk) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: pk.name, description: pk.summary } }))],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: t.common.home, item: `${siteUrl}${localizePath(locale, "/")}` },
+        { "@type": "ListItem", position: 2, name: t.solutionsPage.eyebrow, item: `${siteUrl}${localizePath(locale, "/solutions")}` },
+        { "@type": "ListItem", position: 3, name: d.title, item: pageUrl },
+      ],
+    },
+  ];
+  const sections = [
+    { id: "overview", label: p.overview },
+    { id: "services", label: t.packages.catalogEyebrow },
+    ...(packages.length ? [{ id: "packages", label: t.packages.eyebrow }] : []),
+    { id: "inquire", label: p.getStarted },
+  ];
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         homeLabel={t.common.home}
         eyebrow={`${t.common.division} ${d.number}`}
@@ -53,11 +90,20 @@ export default async function DivisionPage({ params }: Props) {
         image={d.detailImage}
         crumbs={[{ label: t.solutionsPage.eyebrow, href: "/solutions" }, { label: d.shortTitle }]}
       >
-        <ButtonLink href="#inquire">{d.cta.primary}</ButtonLink>
-        {d.cta.secondary && <ButtonLink href={d.key === "DIASPORA" ? "/contact?type=PARTNERSHIP" : "#services"} variant="outline-light">{d.cta.secondary}</ButtonLink>}
+        <ButtonLink href="#inquire">{d.key === "EVENTS" ? t.packages.commercialProposal : d.cta.primary}</ButtonLink>
+        <ButtonLink href={`/book-consultation?service=${encodeURIComponent(d.key)}`} variant="outline-light">{t.common.bookConsultation}</ButtonLink>
       </PageHero>
 
-      <section className="py-24 lg:py-28">
+      {/* In-page navigation */}
+      <nav aria-label={d.title} className="sticky top-[72px] z-30 border-b border-mist-200 bg-white/90 backdrop-blur-xl">
+        <div className="container-x flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]">
+          {sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-forest-800 transition-colors hover:bg-mist">{s.label}</a>
+          ))}
+        </div>
+      </nav>
+
+      <section id="overview" className="scroll-mt-36 py-24 lg:py-28">
         <div className="container-x grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <SectionHeading eyebrow={p.overview} title={d.tagline} />
@@ -69,9 +115,9 @@ export default async function DivisionPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="services" className="scroll-mt-28 bg-mist py-24 lg:py-28">
+      <section id="services" className="scroll-mt-36 bg-mist py-24 lg:py-28">
         <div className="container-x">
-          <SectionHeading eyebrow={p.deliverEyebrow} title={p.deliverTitle} />
+          <SectionHeading eyebrow={t.packages.catalogEyebrow} title={p.deliverTitle} />
           <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {d.services.map((s, i) => (
               <StaggerItem key={s.title} className="group relative overflow-hidden rounded-[22px] bg-white p-8 shadow-card ring-1 ring-forest-900/5 transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
@@ -89,6 +135,8 @@ export default async function DivisionPage({ params }: Props) {
           </Stagger>
         </div>
       </section>
+
+      <PackagesSection items={packages} t={t} />
 
       {d.process && (
         <section className="py-24">
@@ -141,7 +189,10 @@ export default async function DivisionPage({ params }: Props) {
               <h2 className="mt-5 max-w-3xl font-display text-3xl font-extrabold text-forest-900">{p.initiativeTitle}</h2>
               <p className="mt-4 max-w-3xl text-lg text-slate-ink">{p.initiativeBody}</p>
               <p className="mt-6 max-w-3xl text-slate-ink"><strong className="text-forest-800">{p.visionLabel}</strong> {p.vision}</p>
-              <div className="mt-8"><ButtonLink href="/contact?type=DIASPORA">{p.registerInterest}</ButtonLink></div>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <ButtonLink href="/contact?type=DIASPORA">{p.registerInterest}</ButtonLink>
+                <ButtonLink href="/join" variant="outline">{t.common.joinNetwork}</ButtonLink>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -156,7 +207,7 @@ export default async function DivisionPage({ params }: Props) {
         </section>
       )}
 
-      <section id="inquire" className="scroll-mt-28 bg-mist py-24 lg:py-28">
+      <section id="inquire" className="scroll-mt-36 bg-mist py-24 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <SectionHeading eyebrow={p.getStarted} title={d.cta.primary} intro={p.getStartedIntro} />

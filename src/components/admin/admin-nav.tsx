@@ -4,12 +4,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import clsx from "clsx";
-import { LayoutDashboard, Inbox, FolderKanban, MessageSquareQuote, Users, HelpCircle, Mail, UserCog, LogOut, ExternalLink, Menu, X } from "lucide-react";
+import { LayoutDashboard, CalendarClock, Package, Inbox, FolderKanban, MessageSquareQuote, Users, HelpCircle, Mail, UserCog, LogOut, ExternalLink, Menu, X } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions/auth";
 
 const items = [
   { href: "/admin", label: "Dashboard", Icon: LayoutDashboard },
   { href: "/admin/inquiries", label: "Leads & Inquiries", Icon: Inbox },
+  { href: "/admin/bookings", label: "Consultations", Icon: CalendarClock },
+  { href: "/admin/packages", label: "Packages", Icon: Package },
   { href: "/admin/projects", label: "Projects", Icon: FolderKanban },
   { href: "/admin/testimonials", label: "Testimonials", Icon: MessageSquareQuote },
   { href: "/admin/team", label: "Team", Icon: Users },
@@ -18,7 +20,7 @@ const items = [
   { href: "/admin/account", label: "Account", Icon: UserCog },
 ];
 
-export function AdminNav({ name, email, newLeads }: { name: string; email: string; newLeads: number }) {
+export function AdminNav({ name, email, newLeads, newBookings }: { name: string; email: string; newLeads: number; newBookings: number }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const active = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
@@ -40,8 +42,8 @@ export function AdminNav({ name, email, newLeads }: { name: string; email: strin
               className={clsx("flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors", active(href) ? "bg-emerald-500 text-forest-950" : "text-white/70 hover:bg-white/5 hover:text-white")}>
               <Icon className="h-4 w-4" />
               <span className="flex-1">{label}</span>
-              {href === "/admin/inquiries" && newLeads > 0 && (
-                <span className={clsx("rounded-full px-2 py-0.5 text-xs font-bold", active(href) ? "bg-forest-900 text-white" : "bg-emerald-500 text-forest-950")}>{newLeads}</span>
+              {((href === "/admin/inquiries" && newLeads > 0) || (href === "/admin/bookings" && newBookings > 0)) && (
+                <span className={clsx("rounded-full px-2 py-0.5 text-xs font-bold", active(href) ? "bg-forest-900 text-white" : "bg-emerald-500 text-forest-950")}>{href === "/admin/bookings" ? newBookings : newLeads}</span>
               )}
             </Link>
           ))}

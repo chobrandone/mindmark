@@ -1,0 +1,138 @@
+// Pre-launch smoke test. Run against a running site:
+//   npm run build && npm start          (terminal 1)
+//   npm run test:smoke                   (terminal 2)   — or BASE_URL=https://staging.example.com npm run test:smoke
+// Creates test records with @smoke-test.example emails and deletes them at the end (needs DATABASE_URL).
+import { PrismaClient } from "@prisma/client";
+
+const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const TEST_DOMAIN = "@smoke-test.example";
+const results = [];
+const ok = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  — ${detail}` : ""}`); };
+
+async function get(path, opts = {}) {
+  const res = await fetch(BASE + path, { redirect: "manual", ...opts });
+  const body = res.headers.get("content-type")?.includes("text") || res.headers.get("content-type")?.includes("json") || res.headers.get("content-type")?.includes("xml") ? await res.text() : "";
+  return { res, body };
+}
+const post = (path, data) => fetch(BASE + path, { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": `10.0.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` }, body: JSON.stringify(data) });
+
+const pages = [
+  "/", "/about", "/solutions", "/solutions/communications-marketing", "/solutions/events-experiences", "/solutions/business-advisory",
+  "/solutions/diaspora-partnerships", "/solutions/technology-ai", "/global-connections", "/our-projects",
+  "/our-projects/africa-europe-americas-diaspora-forum", "/ai-portal", "/contact", "/book-consultation", "/join",
+  "/privacy-policy", "/terms", "/cookie-policy",
+];
+
+// ---------- Pages, both languages ----------
+for (const locale of ["en", "fr"]) {
+  for (const p of pages) {
+    const path = locale === "fr" ? (p === "/" ? "/fr" : `/fr${p}`) : p;
+    const { res, body } = await get(path);
+    const checks = [];
+    if (res.status !== 200) checks.push(`status ${res.status}`);
+    if (!body.includes(`<html lang="${locale}"`)) checks.push("wrong html lang");
+    if (!/<title>[^<]{5,}<\/title>/.test(body)) checks.push("missing title");
+    if (!body.includes('rel="canonical"')) checks.push("missing canonical");
+    if (!body.includes('hrefLang="fr"') && !body.includes('hreflang="fr"')) checks.push("missing hreflang");
+    if (!body.includes('name="description"')) checks.push("missing meta description");
+    if (/\|\s*USA/.test(body)) checks.push("logo still shows USA");
+    ok(`page ${path}`, checks.length === 0, checks.join(", "));
+  }
+}
+
+// Division pages show packages
+for (const slug of ["communications-marketing", "events-experiences", "business-advisory", "diaspora-partnerships", "technology-ai"]) {
+  const { body } = await get(`/solutions/${slug}`);
+  ok(`packages on ${slug}`, body.includes('id="packages"') && body.includes("application/ld+json"), "");
+}
+
+// ---------- Routing / SEO files ----------
+{
+  const { res } = await get("/en/about");
+  ok("/en/about redirects to /about", [301, 307, 308].includes(res.status) && res.headers.get("location")?.endsWith("/about"));
+  const nf = await get("/fr/page-that-does-not-exist");
+  ok("French 404 page", nf.res.status === 404 && nf.body.includes("introuvable"));
+  const sm = await get("/sitemap.xml");
+  const urls = (sm.body.match(/<url>/g) ?? []).length;
+  ok("sitemap.xml lists both languages", sm.res.status === 200 && urls >= 36 && sm.body.includes('hreflang="fr"'), `${urls} URLs`);
+  const rb = await get("/robots.txt");
+  ok("robots.txt blocks /admin and points to sitemap", rb.body.includes("Disallow: /admin") && rb.body.includes("sitemap.xml"));
+  const mf = await fetch(BASE + "/manifest.webmanifest");
+  ok("web manifest", mf.status === 200);
+  const ic = await fetch(BASE + "/icon.svg");
+  ok("favicon", ic.status === 200);
+  for (const p of ["/opengraph-image", "/fr/opengraph-image"]) {
+    const og = await fetch(BASE + p);
+    ok(`social share image ${p}`, og.status === 200 && og.headers.get("content-type") === "image/png");
+  }
+  const home = await get("/");
+  ok("security headers", home.res.headers.get("x-frame-options") === "DENY" && !!home.res.headers.get("strict-transport-security") && !home.res.headers.get("x-powered-by"));
+  ok("FAQ structured data on homepage", home.body.includes('"FAQPage"'));
+}
+
+// ---------- Forms ----------
+{
+  let r = await post("/api/inquiries", { type: "PROPOSAL", fullName: "Smoke Test", email: `inquiry${TEST_DOMAIN}`, details: "Automated pre-launch test.", consent: true, locale: "en" });
+  ok("contact / proposal form accepts a valid inquiry", r.status === 200);
+  r = await post("/api/inquiries", { fullName: "x", email: "bad", details: "", consent: false });
+  const j = await r.json();
+  ok("contact form rejects invalid input", r.status === 422 && j.fieldErrors?.email && j.fieldErrors?.consent);
+  r = await post("/api/inquiries", { type: "NETWORK_SIGNUP", fullName: "Smoke Signup", email: `signup${TEST_DOMAIN}`, profileType: "ENTREPRENEUR", interests: ["DIASPORA", "TECHNOLOGY"], newsletter: true, consent: true, locale: "fr" });
+  ok("network signup form", r.status === 200);
+  r = await post("/api/inquiries", { type: "NETWORK_SIGNUP", fullName: "Smoke Signup", email: `signup2${TEST_DOMAIN}`, consent: true });
+  ok("network signup requires a profile", r.status === 422);
+  r = await post("/api/newsletter", { email: `newsletter${TEST_DOMAIN}`, consent: true, locale: "en" });
+  ok("newsletter signup", r.status === 200);
+  r = await post("/api/inquiries", { fullName: "Bot", email: `bot${TEST_DOMAIN}`, details: "spam spam spam", consent: true, website: "http://spam" });
+  ok("honeypot silently drops bots", r.status === 200);
+}
+
+// ---------- Consultation booking ----------
+{
+  const start = new Date(), end = new Date(Date.now() + 40 * 86400_000);
+  const av = await fetch(`${BASE}/api/bookings/availability?start=${start.toISOString()}&end=${end.toISOString()}`);
+  const { slots = [] } = await av.json();
+  ok("booking availability returns open slots", av.status === 200 && slots.length > 0, `${slots.length} slots`);
+  const now = Date.now();
+  ok("slots respect minimum notice", slots.every((s) => new Date(s).getTime() > now + 3600_000));
+  if (slots.length) {
+    const slot = slots[slots.length - 1];
+    const payload = { startsAt: slot, meetingType: "VIDEO", visitorTz: "Africa/Douala", fullName: "Smoke Booking", email: `booking${TEST_DOMAIN}`, topic: "Automated pre-launch booking test.", consent: true, locale: "en" };
+    let r = await post("/api/bookings", payload);
+    ok("consultation can be booked", r.status === 200);
+    r = await post("/api/bookings", { ...payload, email: `booking2${TEST_DOMAIN}` });
+    ok("same slot cannot be double-booked", r.status === 409);
+    const av2 = await (await fetch(`${BASE}/api/bookings/availability?start=${start.toISOString()}&end=${end.toISOString()}`)).json();
+    ok("booked slot disappears from availability", !av2.slots.includes(slot));
+    r = await post("/api/bookings", { ...payload, startsAt: new Date(now + 3600_000).toISOString().replace(/\.\d+Z/, ".000Z"), email: `booking3${TEST_DOMAIN}` });
+    ok("off-schedule time is refused", r.status === 409);
+  }
+  const bad = await post("/api/bookings", { fullName: "x", email: "bad", topic: "", consent: false });
+  ok("booking form validates input", bad.status === 422);
+}
+
+// ---------- Admin protection ----------
+{
+  for (const p of ["/admin", "/admin/inquiries", "/admin/bookings", "/admin/packages"]) {
+    const { res } = await get(p);
+    ok(`${p} requires login`, [302, 307].includes(res.status) && res.headers.get("location")?.includes("/admin/login"));
+  }
+  const { res } = await get("/api/admin/export/inquiries");
+  ok("CSV export requires login", res.status === 401);
+  const login = await get("/admin/login");
+  ok("admin login page loads", login.res.status === 200);
+}
+
+// ---------- Cleanup ----------
+if (process.env.DATABASE_URL) {
+  const prisma = new PrismaClient();
+  const a = await prisma.inquiry.deleteMany({ where: { email: { endsWith: TEST_DOMAIN } } });
+  const b = await prisma.booking.deleteMany({ where: { email: { endsWith: TEST_DOMAIN } } });
+  const c = await prisma.newsletterSubscriber.deleteMany({ where: { email: { endsWith: TEST_DOMAIN } } });
+  console.log(`\nCleaned up ${a.count} inquiries, ${b.count} bookings, ${c.count} subscribers.`);
+  await prisma.$disconnect();
+}
+
+const failed = results.filter((r) => !r.pass);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed.`);
+process.exit(failed.length ? 1 : 0);

@@ -47,6 +47,14 @@ export function ProjectForm({ project }: { project: Project | null }) {
           <ImageField defaultValue={project?.imageUrl} />
         </Card>
         <Card className="grid gap-4">
+          <h2 className="font-display font-bold text-forest-900">Gallery</h2>
+          <div>
+            <label className="label" htmlFor="galleryFiles">Add photos (select several, max 4 MB each)</label>
+            <input id="galleryFiles" name="galleryFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="text-sm" />
+          </div>
+          <TextArea label="Current gallery (one image URL per line — delete a line to remove it)" name="gallery" defaultValue={project?.gallery.join("\n")} rows={4} />
+        </Card>
+        <Card className="grid gap-4">
           <h2 className="font-display font-bold text-forest-900">Visibility</h2>
           <Toggle label="Published" name="published" defaultChecked={project?.published} hint="Visible on the website." />
           <Toggle label="Featured" name="featured" defaultChecked={project?.featured} hint="Shown first in listings." />

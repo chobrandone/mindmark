@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CookieConsent } from "@/components/layout/cookie-consent";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { I18nProvider } from "@/i18n/provider";
 import { alternatesFor, locales } from "@/i18n/config";
 import { getI18n, type LocaleParams } from "@/i18n/server";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <MobileCtaBar />
           <CookieConsent />
         </I18nProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />

@@ -142,7 +142,7 @@ export const frContent: Content = {
       "Mind Mark International propose communication stratégique, événements d’entreprise, conseil aux entreprises, partenariats avec la diaspora et solutions d’IA pour relier l’Afrique, l’Europe et les Amériques.",
     footerBlurb:
       "Accompagner les entreprises, connecter les communautés et créer des opportunités grâce à la communication stratégique, aux événements d’entreprise, au conseil, à l’engagement de la diaspora mondiale et à des solutions technologiques innovantes.",
-    location: "États-Unis | Marchés internationaux",
+    location: "Des clients dans le monde entier",
     regions: ["Afrique", "Europe", "Les Amériques"],
   },
   nav: [

@@ -3,29 +3,61 @@ import { z } from "zod";
 const optional = (max: number) =>
   z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
 
-export const inquirySchema = z.object({
-  type: z.enum(["GENERAL", "PROPOSAL", "PARTNERSHIP", "DIASPORA", "AI_DEMO", "PORTAL_WAITLIST"]).default("GENERAL"),
-  fullName: z.string().trim().min(2, "Please enter your full name.").max(120),
-  email: z.string().trim().toLowerCase().email("Please enter a valid business email.").max(200),
-  company: optional(160),
-  jobTitle: optional(120),
-  phone: optional(40),
-  country: optional(80),
-  service: optional(120),
-  budget: optional(60),
-  details: z.string().trim().min(10, "Please share a few details (at least 10 characters).").max(5000),
-  consent: z.literal(true, { errorMap: () => ({ message: "Please confirm you agree to be contacted." }) }),
-  sourcePage: optional(200),
-  locale: z.enum(["en", "fr"]).default("en"),
-  // Honeypot: real users never fill this hidden field.
-  website: z.string().max(0).optional(),
-});
+export const profileTypes = ["ENTREPRENEUR", "PROFESSIONAL", "BUSINESS", "INVESTOR", "INSTITUTION", "ORGANIZATION", "OTHER"] as const;
+export const divisionKeys = ["COMMUNICATIONS", "EVENTS", "ADVISORY", "DIASPORA", "TECHNOLOGY"] as const;
+
+export const inquirySchema = z
+  .object({
+    type: z.enum(["GENERAL", "PROPOSAL", "PARTNERSHIP", "DIASPORA", "AI_DEMO", "PORTAL_WAITLIST", "NETWORK_SIGNUP"]).default("GENERAL"),
+    fullName: z.string().trim().min(2, "Please enter your full name.").max(120),
+    email: z.string().trim().toLowerCase().email("Please enter a valid business email.").max(200),
+    company: optional(160),
+    jobTitle: optional(120),
+    phone: optional(40),
+    country: optional(80),
+    service: optional(160),
+    budget: optional(60),
+    details: z.string().trim().max(5000).default(""),
+    profileType: z.enum(profileTypes).optional(),
+    interests: z.array(z.enum(divisionKeys)).max(5).default([]),
+    newsletter: z.boolean().default(false),
+    consent: z.literal(true, { errorMap: () => ({ message: "Please confirm you agree to be contacted." }) }),
+    sourcePage: optional(200),
+    locale: z.enum(["en", "fr"]).default("en"),
+    // Honeypot: real users never fill this hidden field.
+    website: z.string().max(0).optional(),
+  })
+  .superRefine((v, ctx) => {
+    // A network signup is a short registration; every other form needs a message.
+    if (v.type !== "NETWORK_SIGNUP" && v.details.length < 10) {
+      ctx.addIssue({ code: "custom", path: ["details"], message: "Please share a few details (at least 10 characters)." });
+    }
+    if (v.type === "NETWORK_SIGNUP" && !v.profileType) {
+      ctx.addIssue({ code: "custom", path: ["profileType"], message: "Please choose a profile." });
+    }
+  });
 
 export type InquiryInput = z.input<typeof inquirySchema>;
 
 export const newsletterSchema = z.object({
   email: z.string().trim().toLowerCase().email("Please enter a valid email.").max(200),
   consent: z.literal(true, { errorMap: () => ({ message: "Please confirm your subscription consent." }) }),
+  locale: z.enum(["en", "fr"]).default("en"),
+  website: z.string().max(0).optional(),
+});
+
+export const bookingSchema = z.object({
+  startsAt: z.string().datetime({ message: "Please choose a time slot." }),
+  meetingType: z.enum(["VIDEO", "PHONE", "IN_PERSON"]).default("VIDEO"),
+  visitorTz: optional(80),
+  fullName: z.string().trim().min(2, "Please enter your full name.").max(120),
+  email: z.string().trim().toLowerCase().email("Please enter a valid business email.").max(200),
+  phone: optional(40),
+  company: optional(160),
+  country: optional(80),
+  service: optional(160),
+  topic: z.string().trim().min(10, "Please describe what you would like to discuss (at least 10 characters).").max(3000),
+  consent: z.literal(true, { errorMap: () => ({ message: "Please confirm you agree to be contacted." }) }),
   locale: z.enum(["en", "fr"]).default("en"),
   website: z.string().max(0).optional(),
 });
