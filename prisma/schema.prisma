@@ -39,6 +39,11 @@ enum InquiryStatus {
   CLOSED
 }
 
+enum ProjectKind {
+  COMPANY
+  FOUNDER_EXPERIENCE
+}
+
 enum ProjectStatus {
   COMPLETED
   ONGOING
@@ -69,6 +74,9 @@ model Inquiry {
   country       String?
   service       String?
   budget        String?
+  /// Proposal timeline (e.g. "1–3 months") and AI demo workflow of interest
+  timeline      String?
+  workflow      String?
   details       String
   consent       Boolean       @default(false)
   sourcePage    String?
@@ -99,11 +107,18 @@ model NewsletterSubscriber {
 model Project {
   id            String        @id @default(cuid())
   slug          String        @unique
+  /// COMPANY = Mind Mark engagement; FOUNDER_EXPERIENCE = clearly credited prior work of the founder
+  kind          ProjectKind   @default(COMPANY)
   title         String
   division      Division
   status        ProjectStatus @default(PROPOSED)
   location      String
   summary       String
+  /// Scope of work
+  scope         String?
+  scopeFr       String?
+  /// Optional approved video (YouTube/Vimeo URL)
+  videoUrl      String?
   client        String?
   clientConsent Boolean       @default(false)
   objectives    String?
@@ -258,6 +273,8 @@ model Booking {
 /// Single-row settings for consultation availability (id = "default").
 model BookingSettings {
   id            String   @id @default("default")
+  /// Booking is hidden on the website until an admin turns it on
+  enabled       Boolean  @default(false)
   timezone      String   @default("America/New_York")
   /// ISO weekdays that accept bookings (1 = Monday … 7 = Sunday)
   weekdays      Int[]    @default([1, 2, 3, 4, 5])

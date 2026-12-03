@@ -8,11 +8,13 @@ import { Link } from "@/i18n/provider";
 import { images, site } from "@/content/site";
 import { alternatesFor } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { FaqSection } from "@/components/home/faq-section";
+import { getFaqs } from "@/lib/queries";
 
 // Reads ?type= / ?service= from the URL, so render per request.
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ type?: string }> };
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ type?: string; service?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, t } = await getI18n(params);
@@ -23,9 +25,17 @@ const icons = { GENERAL: Mail, PROPOSAL: MessageSquareText, PARTNERSHIP: Handsha
 const allowed = new Set(Object.keys(icons));
 
 export default async function ContactPage({ params, searchParams }: Props) {
-  const { t, c } = await getI18n(params);
+  const { locale, t, c } = await getI18n(params);
   const p = t.contactPage;
-  const { type } = await searchParams;
+  const { type, service } = await searchParams;
+  // Pre-select the division when arriving from a division button (?service=COMMUNICATIONS …).
+  const defaultService = c.divisions.find((d) => d.key === service)?.title;
+  const faqs = await getFaqs(locale);
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+  };
   const defaultType = (type && allowed.has(type) ? type : "GENERAL") as keyof typeof icons;
 
   return (
@@ -54,7 +64,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
             <p className="eyebrow">{p.formEyebrow}</p>
             <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-900">{p.formTitle}</h2>
             <div className="mt-8">
-              <InquiryForm key={defaultType} defaultType={defaultType} submitLabel={defaultType === "PROPOSAL" ? t.common.requestProposal : p.sendInquiry} />
+              <InquiryForm key={`${defaultType}-${service ?? ""}`} defaultType={defaultType} defaultService={defaultService} submitLabel={defaultType === "PROPOSAL" ? t.common.requestProposal : p.sendInquiry} />
             </div>
           </div>
           <aside className="space-y-5">
@@ -79,6 +89,8 @@ export default async function ContactPage({ params, searchParams }: Props) {
           </aside>
         </div>
       </section>
+      <FaqSection faqs={faqs} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </>
   );
 }

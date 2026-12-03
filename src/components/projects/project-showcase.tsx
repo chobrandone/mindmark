@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Building2, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import clsx from "clsx";
 import { images } from "@/content/site";
 import { Link, useI18n } from "@/i18n/provider";
@@ -13,6 +13,7 @@ export type ProjectCard = {
   slug: string; title: string; division: string; status: ProjectStatus;
   location: string; summary: string; imageUrl: string | null;
   client?: string | null; objectives?: string | null; role?: string | null; gallery?: string[];
+  scope?: string | null; results?: string | null; videoUrl?: string | null; kind?: string;
 };
 
 const statusStyle = {
@@ -22,8 +23,8 @@ const statusStyle = {
 } as const;
 const statusOrder: ProjectStatus[] = ["COMPLETED", "ONGOING", "PROPOSED"];
 
-/** Filterable portfolio. `variant="grid"` for teasers; `"profiles"` stacks full project profiles vertically. */
-export function ProjectShowcase({ projects, variant = "grid" }: { projects: ProjectCard[]; variant?: "grid" | "profiles" }) {
+/** Filterable portfolio. `variant="grid"` for teasers; `"bands"` stacks full-width project bands vertically (renders its own containers). */
+export function ProjectShowcase({ projects, variant = "grid", showFilters = true }: { projects: ProjectCard[]; variant?: "grid" | "bands"; showFilters?: boolean }) {
   const { t, c } = useI18n();
   const divisions = c.divisions;
   const [division, setDivision] = useState<string>("ALL");
@@ -35,7 +36,7 @@ export function ProjectShowcase({ projects, variant = "grid" }: { projects: Proj
 
   return (
     <div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div className={clsx("flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between", variant === "bands" && "container-x", !showFilters && "hidden")}>
         {divTabs.length > 2 && (
           <div className="flex flex-wrap gap-2" role="tablist" aria-label={t.projects.filterLabel}>
             {divTabs.map((tab) => (
@@ -106,60 +107,56 @@ export function ProjectShowcase({ projects, variant = "grid" }: { projects: Proj
           </AnimatePresence>
         </motion.div>
       ) : (
-        <div className="mt-12 space-y-10">
-          <AnimatePresence mode="popLayout">
-            {shown.map((p, i) => {
-              const div = divisions.find((d) => d.key === p.division);
-              return (
-                <motion.article
-                  key={p.slug}
-                  layout
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-forest-900/5 lg:grid-cols-2"
-                >
-                  <div className={clsx("relative min-h-[280px]", i % 2 && "lg:order-2")}>
+        <div className="mt-12">
+          {shown.map((p, i) => {
+            const div = divisions.find((d) => d.key === p.division);
+            const rows = [
+              { label: t.projectDetail.location, value: p.location },
+              { label: t.review.scope, value: p.scope },
+              { label: t.projectDetail.role, value: p.role },
+              { label: t.projectDetail.client, value: p.client },
+            ].filter((r) => r.value);
+            return (
+              <article key={p.slug} className={clsx("border-t border-mist-200 py-14 lg:py-20", i % 2 ? "bg-mist" : "bg-white")}>
+                <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                  <div className={clsx("relative aspect-[16/10] overflow-hidden rounded-[24px]", i % 2 && "lg:order-2")}>
                     <Image src={p.imageUrl || div?.detailImage || images.office} alt={p.title} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-forest-950/50 to-transparent" />
                     <span className={clsx("absolute left-5 top-5 rounded-full px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider", statusStyle[p.status])}>{t.projects.status[p.status]}</span>
-                    {!!p.gallery?.length && (
-                      <div className="absolute bottom-4 left-4 flex gap-2">
-                        {p.gallery.slice(0, 3).map((g) => (
-                          <span key={g} className="relative h-14 w-14 overflow-hidden rounded-lg ring-2 ring-white">
-                            <Image src={g} alt="" fill sizes="56px" className="object-cover" />
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </div>
-                  <div className="flex flex-col p-8 lg:p-10">
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-wider">
-                      <span className="text-emerald-600">{div?.title}</span>
-                      <span className="flex items-center gap-1 text-slate-ink"><MapPin className="h-3.5 w-3.5" />{p.location}</span>
-                      {p.client && <span className="flex items-center gap-1 text-slate-ink"><Building2 className="h-3.5 w-3.5" />{p.client}</span>}
-                    </div>
-                    <h3 className="mt-4 font-display text-2xl font-bold leading-snug text-forest-900 lg:text-3xl">{p.title}</h3>
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600">{div?.title}</p>
+                    <h3 className="mt-3 font-display text-3xl font-extrabold leading-tight text-forest-900">{p.title}</h3>
                     <p className="mt-4 leading-relaxed text-slate-ink">{p.summary}</p>
-                    {p.objectives && (
-                      <div className="mt-6 border-l-2 border-emerald-500 pl-4">
-                        <p className="text-xs font-bold uppercase tracking-wider text-forest-700">{t.projectDetail.objectives}</p>
-                        <p className="mt-1 line-clamp-3 text-sm text-slate-ink">{p.objectives}</p>
+                    <dl className="mt-7 grid gap-x-8 gap-y-4 border-t border-mist-200 pt-6 sm:grid-cols-2">
+                      <div>
+                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-ink">{t.projectDetail.status}</dt>
+                        <dd className="mt-1 font-semibold text-forest-900">{t.projects.status[p.status]}</dd>
+                      </div>
+                      {rows.map((r) => (
+                        <div key={r.label}>
+                          <dt className="text-xs font-bold uppercase tracking-wider text-slate-ink">{r.label}</dt>
+                          <dd className="mt-1 line-clamp-3 font-semibold text-forest-900">{r.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {p.results && (
+                      <div className="mt-6 rounded-2xl border-l-4 border-emerald-500 bg-white/70 p-5">
+                        <p className="text-xs font-bold uppercase tracking-wider text-forest-700">{t.projectDetail.results}</p>
+                        <p className="mt-1 text-sm text-forest-900">{p.results}</p>
                       </div>
                     )}
-                    <Link href={`/our-projects/${p.slug}`} className="group mt-auto inline-flex items-center gap-3 pt-8 font-bold text-forest-700">
-                      {t.common.viewProject}
-                      <span className="grid h-10 w-10 place-items-center rounded-full bg-forest-700 text-white transition-all duration-500 group-hover:rotate-45 group-hover:bg-emerald-500 group-hover:text-forest-950">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </Link>
+                    <div className="mt-8 flex flex-wrap items-center gap-5">
+                      <Link href={`/our-projects/${p.slug}`} className="group inline-flex items-center gap-3 font-bold text-forest-700">
+                        {t.common.viewProject}
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-forest-700 text-white transition-colors group-hover:bg-emerald-500 group-hover:text-forest-950"><ArrowUpRight className="h-4 w-4" /></span>
+                      </Link>
+                      {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-forest-700 underline">{t.review.watchVideo}</a>}
+                    </div>
                   </div>
-                </motion.article>
-              );
-            })}
-          </AnimatePresence>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
     </div>

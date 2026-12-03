@@ -1,5 +1,6 @@
 // Contenu français de Mind Mark International — même structure que le contenu anglais.
 // À faire relire par un traducteur professionnel avant le lancement (checklist, phase 2).
+import { divisionDetailsFr } from "./division-details";
 import { divisions as enDivisions, regions as enRegions, type Content, type Division } from "./site";
 
 type DivisionText = Pick<Division, "title" | "shortTitle" | "tagline" | "summary" | "intro" | "seoTitle" | "services" | "whoWeServe" | "process" | "extras" | "cta">;
@@ -154,7 +155,10 @@ export const frContent: Content = {
     { label: "Portail IA", href: "/ai-portal" },
     { label: "Contact", href: "/contact" },
   ],
-  divisions: enDivisions.map((d) => ({ ...d, ...divisionFr[d.key] })),
+  divisions: enDivisions.map((d) => {
+    const x = divisionDetailsFr[d.key];
+    return { ...d, ...divisionFr[d.key], ...x, extras: x.extras === null ? undefined : divisionFr[d.key].extras };
+  }),
   whyUs: [
     { title: "Solutions d’affaires intégrées", body: "De multiples services professionnels réunis au sein d’une plateforme coordonnée.", icon: "layers" },
     { title: "Perspective internationale", body: "Des pratiques d’affaires internationales et une compréhension de marchés et de cultures variés.", icon: "globe" },

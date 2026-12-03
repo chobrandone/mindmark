@@ -17,6 +17,8 @@ export const inquirySchema = z
     country: optional(80),
     service: optional(160),
     budget: optional(60),
+    timeline: optional(60),
+    workflow: optional(80),
     details: z.string().trim().max(5000).default(""),
     profileType: z.enum(profileTypes).optional(),
     interests: z.array(z.enum(divisionKeys)).max(5).default([]),
@@ -28,8 +30,8 @@ export const inquirySchema = z
     website: z.string().max(0).optional(),
   })
   .superRefine((v, ctx) => {
-    // A network signup is a short registration; every other form needs a message.
-    if (v.type !== "NETWORK_SIGNUP" && v.details.length < 10) {
+    // Network signups and portal waitlist sign-ups are short registrations; every other form needs a message.
+    if (v.type !== "NETWORK_SIGNUP" && v.type !== "PORTAL_WAITLIST" && v.details.length < 10) {
       ctx.addIssue({ code: "custom", path: ["details"], message: "Please share a few details (at least 10 characters)." });
     }
     if (v.type === "NETWORK_SIGNUP" && !v.profileType) {

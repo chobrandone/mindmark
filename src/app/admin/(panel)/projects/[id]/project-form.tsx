@@ -16,10 +16,15 @@ export function ProjectForm({ project }: { project: Project | null }) {
         <Field label="URL slug" name="slug" defaultValue={project?.slug} hint="Leave blank to generate from the title." />
         <div className="grid gap-5 sm:grid-cols-2">
           <Select label="Division / category" name="division" defaultValue={project?.division ?? "COMMUNICATIONS"} options={divisions.map((d) => ({ value: d.key, label: d.title }))} />
-          <Select label="Status" name="status" defaultValue={project?.status ?? "PROPOSED"} options={[{ value: "COMPLETED", label: "Completed" }, { value: "ONGOING", label: "Ongoing" }, { value: "PROPOSED", label: "Proposed" }]} />
+          <Select label="Status" name="status" defaultValue={project?.status ?? "PROPOSED"} options={[{ value: "COMPLETED", label: "Completed" }, { value: "ONGOING", label: "In Progress" }, { value: "PROPOSED", label: "Planned" }]} />
         </div>
+        <Select label="Type" name="kind" defaultValue={project?.kind ?? "COMPANY"} options={[
+          { value: "COMPANY", label: "Mind Mark International project" },
+          { value: "FOUNDER_EXPERIENCE", label: "Selected Founder Experience (prior work, credited)" },
+        ]} />
         <Field label="Location" name="location" defaultValue={project?.location} required />
         <TextArea label="Short description" name="summary" defaultValue={project?.summary} rows={3} required />
+        <TextArea label="Scope" name="scope" defaultValue={project?.scope} rows={3} hint="What the engagement covered." />
         <TextArea label="Objectives" name="objectives" defaultValue={project?.objectives} />
         <TextArea label="Mind Mark International’s role" name="role" defaultValue={project?.role} />
         <TextArea label="Deliverables" name="deliverables" defaultValue={project?.deliverables} />
@@ -30,6 +35,7 @@ export function ProjectForm({ project }: { project: Project | null }) {
         <Field label="Titre du projet" name="titleFr" defaultValue={project?.titleFr} />
         <Field label="Lieu" name="locationFr" defaultValue={project?.locationFr} />
         <TextArea label="Description courte" name="summaryFr" defaultValue={project?.summaryFr} rows={3} />
+        <TextArea label="Périmètre" name="scopeFr" defaultValue={project?.scopeFr} rows={3} />
         <TextArea label="Objectifs" name="objectivesFr" defaultValue={project?.objectivesFr} />
         <TextArea label="Rôle de Mind Mark International" name="roleFr" defaultValue={project?.roleFr} />
         <TextArea label="Livrables" name="deliverablesFr" defaultValue={project?.deliverablesFr} />
@@ -45,6 +51,7 @@ export function ProjectForm({ project }: { project: Project | null }) {
         <Card className="grid gap-4">
           <h2 className="font-display font-bold text-forest-900">Image</h2>
           <ImageField defaultValue={project?.imageUrl} />
+          <Field label="Video link (optional)" name="videoUrl" defaultValue={project?.videoUrl} placeholder="https://www.youtube.com/watch?v=…" hint="Only approved footage." />
         </Card>
         <Card className="grid gap-4">
           <h2 className="font-display font-bold text-forest-900">Gallery</h2>

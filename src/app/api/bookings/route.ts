@@ -22,6 +22,7 @@ export async function POST(req: Request) {
 
   try {
     const settings = await getBookingSettings();
+    if (!settings.enabled) return NextResponse.json({ error: "Booking is not available." }, { status: 403 });
     // Serialize concurrent requests so the same slot can't be booked twice.
     const booking = await prisma.$transaction(async (tx) => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(424242)`;

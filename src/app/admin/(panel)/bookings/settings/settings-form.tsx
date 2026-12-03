@@ -1,17 +1,18 @@
 "use client";
 
-import { Card, Field, FormError, SubmitButton, TextArea, useActionForm } from "@/components/admin/ui";
+import { Card, Field, FormError, SubmitButton, TextArea, Toggle, useActionForm } from "@/components/admin/ui";
 import { saveBookingSettings } from "@/app/admin/actions/content";
 
 const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-type S = { timezone: string; weekdays: number[]; startHour: number; endHour: number; slotMinutes: number; minNoticeHours: number; maxDaysAhead: number; blockedDates: string[] };
+type S = { enabled: boolean; timezone: string; weekdays: number[]; startHour: number; endHour: number; slotMinutes: number; minNoticeHours: number; maxDaysAhead: number; blockedDates: string[] };
 
 export function SettingsForm({ s }: { s: S }) {
   const { state, onSubmit, pending } = useActionForm(saveBookingSettings, {});
   return (
     <form onSubmit={onSubmit} className="grid max-w-3xl gap-6">
       <Card className="grid gap-5">
+        <Toggle label="Accept consultation bookings on the website" name="enabled" defaultChecked={s.enabled} hint="Off until your calendar is configured. When on, “Book a Consultation” links appear across the site." />
         <Field label="Business time zone" name="timezone" defaultValue={s.timezone} hint="IANA name, e.g. America/New_York, Europe/Paris, Africa/Douala." required />
         <div>
           <p className="label">Days open for consultations</p>

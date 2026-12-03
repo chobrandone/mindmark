@@ -9,6 +9,7 @@ import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
 import { I18nProvider } from "@/i18n/provider";
 import { alternatesFor, locales } from "@/i18n/config";
 import { getI18n, type LocaleParams } from "@/i18n/server";
+import { getBookingEnabled } from "@/lib/queries";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -31,6 +32,7 @@ export const viewport: Viewport = { themeColor: "#0f4d2e" };
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode } & LocaleParams) {
   const { locale, t, c } = await getI18n(params);
+  const bookingEnabled = await getBookingEnabled();
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -45,7 +47,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} className={fontVars}>
       <body>
-        <I18nProvider value={{ locale, t, c }}>
+        <I18nProvider value={{ locale, t, c, bookingEnabled }}>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-forest-950">
             {t.common.skip}
           </a>

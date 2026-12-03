@@ -42,7 +42,7 @@ export async function POST(req: Request) {
       locale: data.locale,
       name: data.fullName,
       email: data.email,
-      summary: { Type: data.type, Company: data.company, Country: data.country, Service: data.service, Profile: data.profileType, Interests: data.interests.join(", "), Details: data.details },
+      summary: { Type: data.type, Company: data.company, Country: data.country, Service: data.service, Timeline: data.timeline, Workflow: data.workflow, Profile: data.profileType, Interests: data.interests.join(", "), Details: data.details },
       adminPath: `/admin/inquiries/${inquiry.id}`,
     });
     return NextResponse.json({ ok: true });

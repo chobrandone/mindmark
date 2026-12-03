@@ -63,7 +63,7 @@ export function GlobalSection({ showCta = true }: { showCta?: boolean }) {
           {showCta && (
             <Reveal delay={0.3} className="mt-10 flex flex-wrap gap-4">
               <ButtonLink href="/global-connections">{t.global.explore}</ButtonLink>
-              <ButtonLink href="/contact?type=PARTNERSHIP" variant="outline-light">{t.common.becomePartner}</ButtonLink>
+              <ButtonLink href="/contact?type=PARTNERSHIP" variant="outline-light">{t.review.global.partnerCta}</ButtonLink>
             </Reveal>
           )}
         </div>
@@ -75,7 +75,6 @@ export function GlobalSection({ showCta = true }: { showCta?: boolean }) {
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           className="relative mx-auto w-full max-w-[560px]"
         >
-          <div className="absolute inset-[-8%] rounded-full border border-dashed border-emerald-400/20 animate-spin-slow" />
           <div className="absolute inset-[-16%] rounded-full border border-white/5" />
           <Globe focus={active !== null ? focusPoints[active] : undefined} label={t.global.globeLabel} />
           <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-forest-900/90 px-4 py-2 text-xs font-semibold ring-1 ring-white/10 backdrop-blur">

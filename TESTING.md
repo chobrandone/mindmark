@@ -1,6 +1,6 @@
 # Pre-launch test report — Mind Mark International
 
-**Date:** 1 December 2026 · **Build:** production (`next build` + `next start`) · **Result: 70 / 70 automated checks passed**
+**Date:** 3 December 2026 (after the website review modifications) · **Build:** production (`next build` + `next start`) · **Result: 85 / 85 automated checks passed**
 
 Re-run at any time (against local or staging):
 
@@ -34,7 +34,6 @@ What each page check covers: HTTP 200, correct `<html lang>`, page title, meta d
 - ✅ page /our-projects/africa-europe-americas-diaspora-forum
 - ✅ page /ai-portal
 - ✅ page /contact
-- ✅ page /book-consultation
 - ✅ page /join
 - ✅ page /privacy-policy
 - ✅ page /terms
@@ -52,33 +51,49 @@ What each page check covers: HTTP 200, correct `<html lang>`, page title, meta d
 - ✅ page /fr/our-projects/africa-europe-americas-diaspora-forum
 - ✅ page /fr/ai-portal
 - ✅ page /fr/contact
-- ✅ page /fr/book-consultation
 - ✅ page /fr/join
 - ✅ page /fr/privacy-policy
 - ✅ page /fr/terms
 - ✅ page /fr/cookie-policy
-- ✅ packages on communications-marketing
-- ✅ packages on events-experiences
-- ✅ packages on business-advisory
-- ✅ packages on diaspora-partnerships
-- ✅ packages on technology-ai
+- ✅ division sections on communications-marketing
+- ✅ division sections on events-experiences
+- ✅ division sections on business-advisory
+- ✅ division sections on diaspora-partnerships
+- ✅ division sections on technology-ai
+- ✅ homepage: no USA badge, proposal CTA present
+- ✅ French homepage has proposal CTA
+- ✅ Global Connections: Cameroon focus + strategic partner link
+- ✅ AI Portal: use cases, no vendor notes
 - ✅ /en/about redirects to /about
 - ✅ French 404 page
-- ✅ sitemap.xml lists both languages  — 36 URLs
+- ✅ sitemap.xml lists both languages  — 34 URLs
 - ✅ robots.txt blocks /admin and points to sitemap
 - ✅ web manifest
 - ✅ favicon
 - ✅ social share image /opengraph-image
 - ✅ social share image /fr/opengraph-image
 - ✅ security headers
-- ✅ FAQ structured data on homepage
+- ✅ FAQ + structured data on contact page
+- ✅ [en] proposal with timeline
+- ✅ [en] partnership inquiry
+- ✅ [en] AI demo request with workflow
+- ✅ [en] waitlist signup without project details
+- ✅ [en] newsletter subscription
+- ✅ [fr] proposal with timeline
+- ✅ [fr] partnership inquiry
+- ✅ [fr] AI demo request with workflow
+- ✅ [fr] waitlist signup without project details
+- ✅ [fr] newsletter subscription
 - ✅ contact / proposal form accepts a valid inquiry
 - ✅ contact form rejects invalid input
 - ✅ network signup form
 - ✅ network signup requires a profile
 - ✅ newsletter signup
 - ✅ honeypot silently drops bots
-- ✅ booking availability returns open slots  — 280 slots
+- ✅ booking page hidden while booking is off
+- ✅ booking API refuses while off
+- ✅ booking page loads when enabled
+- ✅ booking availability returns open slots  — 270 slots
 - ✅ slots respect minimum notice
 - ✅ consultation can be booked
 - ✅ same slot cannot be double-booked
@@ -88,20 +103,20 @@ What each page check covers: HTTP 200, correct `<html lang>`, page title, meta d
 - ✅ /admin requires login
 - ✅ /admin/inquiries requires login
 - ✅ /admin/bookings requires login
-- ✅ /admin/packages requires login
+- ✅ /admin/projects requires login
 - ✅ CSV export requires login
 - ✅ admin login page loads
 
-## Manual browser checks (desktop 1280–1440 px and phone 375 px)
+## Manual browser checks (3 Dec 2026)
 
-- ✅ Logo shows "MIND MARK / INTERNATIONAL" on one line, no USA; header fits in English and French without overflow
-- ✅ Division pages: in-page navigation, service catalog, packages (incl. "Recommended" card), inquiry form
-- ✅ "Request this package" pre-fills the inquiry message (tested in French)
-- ✅ Booking: calendar shows only open days, times shown in the visitor's own time zone, details form appears after choosing a time
-- ✅ Network signup form (French): profile chips, interests, newsletter opt-in
-- ✅ Our Projects: vertical project profiles with status label; division + status filters
-- ✅ Phone: no horizontal scrolling; sticky "Book a Call / Get a Proposal" bar appears after scrolling and fits
-- ✅ French form validation messages appear in French
+- ✅ Header: "Request a Proposal" fully visible with no overflow at 1440, 1280, 1024 and 768 px in English and French; menu button below 1280 px
+- ✅ Keyboard: Tab opens the Solutions menu and reaches its links; Escape closes it and returns focus; Escape closes the mobile menu
+- ✅ Homepage: one photo, two-line headline, review copy; sequence hero → divisions → who we serve → featured work → global → AI → contact
+- ✅ Division pages: who we serve, what you can commission, what you receive; inquiry form pre-selects the division and shows the optional timeline
+- ✅ Global Connections: U.S. base / Cameroon focus / markets served / relationships in development; Become a Strategic Partner
+- ✅ Our Projects: full-width bands with status (Completed / In Progress / Planned), location, role, scope and results
+- ✅ AI Portal (French): use cases, demo form with workflow question, waitlist with name and email only
+- ✅ Phone (375 px): no horizontal scrolling; sticky bar shows only the proposal button while booking is off
 
 ## Still to verify on the live/staging server
 
@@ -112,5 +127,5 @@ These need real accounts or a public URL, so they can't be tested locally:
 - [ ] **Lighthouse / PageSpeed Insights** on the public URL (performance, accessibility, SEO).
 - [ ] **Google Search Console:** verify the domain and submit `https://your-domain/sitemap.xml`.
 - [ ] **Social previews:** paste a page link into LinkedIn / WhatsApp to confirm the share image.
-- [ ] **Booking availability:** set your real time zone, days and hours in Admin → Consultations → Availability settings.
+- [ ] **Booking:** hidden until enabled. Set your time zone, days and hours in Admin → Consultations → Availability settings, then tick “Accept consultation bookings”.
 - [ ] **Rate limiting:** if hosting on multiple serverless instances, move the limiter to Redis/Upstash (see README).

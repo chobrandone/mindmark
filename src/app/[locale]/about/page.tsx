@@ -7,6 +7,7 @@ import { ImageReveal, Reveal, Stagger, StaggerItem } from "@/components/ui/motio
 import { ProcessSection } from "@/components/home/process-section";
 import { TeamSection } from "@/components/home/team-section";
 import { CtaSection } from "@/components/home/cta-section";
+import { WhySection } from "@/components/home/why-section";
 import { ButtonLink } from "@/components/ui/button";
 import { images } from "@/content/site";
 import { getTeam } from "@/lib/queries";
@@ -79,6 +80,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         </div>
       </section>
 
+      <WhySection t={t} c={c} />
       <ProcessSection steps={a.approach} eyebrow={a.approachEyebrow} title={a.approachTitle} />
       <TeamSection members={team} t={t} />
 

@@ -29,6 +29,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const d = t.projectDetail;
   const div = c.divisions.find((x) => x.key === p.division)!;
   const blocks = [
+    { title: t.review.scope, body: p.scope },
     { title: d.objectives, body: p.objectives },
     { title: d.role, body: p.role },
     { title: d.deliverables, body: p.deliverables },
@@ -48,6 +49,9 @@ export default async function ProjectDetailPage({ params }: Props) {
       <section className="py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_340px]">
           <div>
+            {p.kind === "FOUNDER_EXPERIENCE" && (
+              <p className="mb-8 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900"><strong>{t.review.founder.eyebrow}.</strong> {t.review.founder.note}</p>
+            )}
             {p.status === "PROPOSED" && (
               <p className="mb-8 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">{d.proposedNotice}</p>
             )}
@@ -83,6 +87,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <Meta Icon={Building2} label={d.division} value={div.title} />
             <Meta Icon={MapPin} label={d.location} value={p.location} />
             {p.client && p.clientConsent && <Meta Icon={Building2} label={d.client} value={p.client} />}
+            {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-emerald-300 underline">{t.review.watchVideo}</a>}
             <div className="pt-4"><ButtonLink href="/contact?type=PROPOSAL" className="w-full">{t.projects.discuss}</ButtonLink></div>
           </aside>
         </div>

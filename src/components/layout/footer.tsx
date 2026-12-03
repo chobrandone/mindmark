@@ -9,7 +9,7 @@ import { Link, useI18n } from "@/i18n/provider";
 import { site } from "@/content/site";
 
 export function Footer() {
-  const { t, c } = useI18n();
+  const { t, c, bookingEnabled } = useI18n();
   const socials = [
     { href: site.social.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
     { href: site.social.facebook, label: "Facebook", Icon: FacebookIcon },
@@ -54,7 +54,7 @@ export function Footer() {
             {c.nav.map((n) => (
               <li key={n.href}><Link href={n.href} className="text-white/65 transition-colors hover:text-white">{n.label}</Link></li>
             ))}
-            <li><Link href="/book-consultation" className="text-white/65 transition-colors hover:text-white">{t.common.bookConsultation}</Link></li>
+            {bookingEnabled && <li><Link href="/book-consultation" className="text-white/65 transition-colors hover:text-white">{t.common.bookConsultation}</Link></li>}
             <li><Link href="/join" className="text-white/65 transition-colors hover:text-white">{t.common.joinNetwork}</Link></li>
           </ul>
         </div>

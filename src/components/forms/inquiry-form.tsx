@@ -20,6 +20,7 @@ export function InquiryForm({
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ErrKey, boolean>>>({});
   const detailsRef = useRef<HTMLTextAreaElement>(null);
+  const [type, setType] = useState<InquiryType>(defaultType);
 
   // Pre-fill the message when arriving from a package card (?package=Name).
   useEffect(() => {
@@ -59,22 +60,24 @@ export function InquiryForm({
       ) : (
         <motion.form key="form" onSubmit={onSubmit} noValidate className="grid gap-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-          <div className={clsx("grid gap-5", !compact && "sm:grid-cols-2")}>
+          <div className="grid gap-5 sm:grid-cols-2">
             <Field label={`${f.fullName} *`} name="fullName" autoComplete="name" error={err("fullName")} required />
             <Field label={`${f.email} *`} name="email" type="email" autoComplete="email" error={err("email")} required />
             <Field label={f.company} name="company" autoComplete="organization" />
-            {!compact && <Field label={f.jobTitle} name="jobTitle" autoComplete="organization-title" />}
             <Field label={f.phone} name="phone" type="tel" autoComplete="tel" />
             <Field label={f.country} name="country" autoComplete="country-name" />
             {!lockType && (
               <div>
                 <label className="label" htmlFor="type">{f.inquiryType}</label>
-                <select id="type" name="type" defaultValue={defaultType} className="field">
+                <select id="type" name="type" defaultValue={defaultType} onChange={(e) => setType(e.target.value as InquiryType)} className="field">
                   {c.inquiryTypes.map((it) => <option key={it.value} value={it.value}>{it.label}</option>)}
                 </select>
               </div>
             )}
-            <div>
+            {compact && lockType && defaultService ? (
+              <input type="hidden" name="service" value={defaultService} />
+            ) : (
+              <div>
               <label className="label" htmlFor="service">{f.service}</label>
               <select id="service" name="service" defaultValue={defaultService ?? ""} className="field">
                 <option value="">{f.selectDivision}</option>
@@ -82,12 +85,21 @@ export function InquiryForm({
                 <option value={f.multiple}>{f.multiple}</option>
               </select>
             </div>
-            {!compact && (
+            )}
+            {(type === "PROPOSAL" || type === "PARTNERSHIP") && (
               <div>
-                <label className="label" htmlFor="budget">{f.budget}</label>
-                <select id="budget" name="budget" defaultValue="" className="field">
-                  <option value="">{f.preferNot}</option>
-                  {c.budgetOptions.map((b) => <option key={b}>{b}</option>)}
+                <label className="label" htmlFor="timeline">{t.review.timeline.label}</label>
+                <select id="timeline" name="timeline" defaultValue="" className="field">
+                  <option value="">—</option>
+                  {t.review.timeline.options.map((o) => <option key={o}>{o}</option>)}
+                </select>
+              </div>
+            )}
+            {type === "AI_DEMO" && (
+              <div className="sm:col-span-2">
+                <label className="label" htmlFor="workflow">{t.review.ai.workflowLabel}</label>
+                <select id="workflow" name="workflow" defaultValue={t.review.ai.workflows[0]} className="field">
+                  {t.review.ai.workflows.map((o) => <option key={o}>{o}</option>)}
                 </select>
               </div>
             )}

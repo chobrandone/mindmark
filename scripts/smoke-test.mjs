@@ -19,7 +19,7 @@ const post = (path, data) => fetch(BASE + path, { method: "POST", headers: { "Co
 const pages = [
   "/", "/about", "/solutions", "/solutions/communications-marketing", "/solutions/events-experiences", "/solutions/business-advisory",
   "/solutions/diaspora-partnerships", "/solutions/technology-ai", "/global-connections", "/our-projects",
-  "/our-projects/africa-europe-americas-diaspora-forum", "/ai-portal", "/contact", "/book-consultation", "/join",
+  "/our-projects/africa-europe-americas-diaspora-forum", "/ai-portal", "/contact", "/join",
   "/privacy-policy", "/terms", "/cookie-policy",
 ];
 
@@ -40,10 +40,20 @@ for (const locale of ["en", "fr"]) {
   }
 }
 
-// Division pages show packages
+// Division pages: who we serve, what you can commission, what you receive, division inquiry form
 for (const slug of ["communications-marketing", "events-experiences", "business-advisory", "diaspora-partnerships", "technology-ai"]) {
   const { body } = await get(`/solutions/${slug}`);
-  ok(`packages on ${slug}`, body.includes('id="packages"') && body.includes("application/ld+json"), "");
+  ok(`division sections on ${slug}`, ["id=\"overview\"", "id=\"commission\"", "id=\"receive\"", "id=\"inquire\""].every((x) => body.includes(x)) && !body.includes('id="packages"') && body.includes("application/ld+json"));
+}
+{
+  const { body } = await get("/");
+  ok("homepage: no USA badge, proposal CTA present", !/\|\s*USA/.test(body) && body.includes("/contact?type=PROPOSAL"));
+  const fr = await get("/fr");
+  ok("French homepage has proposal CTA", fr.body.includes("/fr/contact?type=PROPOSAL") && fr.body.includes("Demander une proposition"));
+  const gc = await get("/global-connections");
+  ok("Global Connections: Cameroon focus + strategic partner link", gc.body.includes("Cameroon") && gc.body.includes("Become a Strategic Partner"));
+  const ai = await get("/ai-portal");
+  ok("AI Portal: use cases, no vendor notes", ai.body.includes("Appointment assistant") && !ai.body.includes("white-label"));
 }
 
 // ---------- Routing / SEO files ----------
@@ -54,7 +64,7 @@ for (const slug of ["communications-marketing", "events-experiences", "business-
   ok("French 404 page", nf.res.status === 404 && nf.body.includes("introuvable"));
   const sm = await get("/sitemap.xml");
   const urls = (sm.body.match(/<url>/g) ?? []).length;
-  ok("sitemap.xml lists both languages", sm.res.status === 200 && urls >= 36 && sm.body.includes('hreflang="fr"'), `${urls} URLs`);
+  ok("sitemap.xml lists both languages", sm.res.status === 200 && urls >= 34 && sm.body.includes('hreflang="fr"'), `${urls} URLs`);
   const rb = await get("/robots.txt");
   ok("robots.txt blocks /admin and points to sitemap", rb.body.includes("Disallow: /admin") && rb.body.includes("sitemap.xml"));
   const mf = await fetch(BASE + "/manifest.webmanifest");
@@ -67,11 +77,25 @@ for (const slug of ["communications-marketing", "events-experiences", "business-
   }
   const home = await get("/");
   ok("security headers", home.res.headers.get("x-frame-options") === "DENY" && !!home.res.headers.get("strict-transport-security") && !home.res.headers.get("x-powered-by"));
-  ok("FAQ structured data on homepage", home.body.includes('"FAQPage"'));
+  const contact = await get("/contact");
+  ok("FAQ + structured data on contact page", contact.body.includes('"FAQPage"'));
 }
 
-// ---------- Forms ----------
+// ---------- Forms (both languages) ----------
 {
+  for (const locale of ["en", "fr"]) {
+    let r = await post("/api/inquiries", { type: "PROPOSAL", fullName: "Smoke Proposal", email: `proposal-${locale}${TEST_DOMAIN}`, service: "Business Advisory", timeline: "Within 1–3 months", details: "Automated pre-launch proposal test.", consent: true, locale });
+    ok(`[${locale}] proposal with timeline`, r.status === 200);
+    r = await post("/api/inquiries", { type: "PARTNERSHIP", fullName: "Smoke Partner", email: `partner-${locale}${TEST_DOMAIN}`, details: "Automated partnership test.", consent: true, locale });
+    ok(`[${locale}] partnership inquiry`, r.status === 200);
+    r = await post("/api/inquiries", { type: "AI_DEMO", fullName: "Smoke Demo", email: `demo-${locale}${TEST_DOMAIN}`, workflow: "Sales follow-up", details: "We want faster follow-up on leads.", consent: true, locale });
+    ok(`[${locale}] AI demo request with workflow`, r.status === 200);
+    r = await post("/api/inquiries", { type: "PORTAL_WAITLIST", fullName: "Smoke Waitlist", email: `waitlist-${locale}${TEST_DOMAIN}`, consent: true, locale });
+    ok(`[${locale}] waitlist signup without project details`, r.status === 200);
+    r = await post("/api/newsletter", { email: `news-${locale}${TEST_DOMAIN}`, consent: true, locale });
+    ok(`[${locale}] newsletter subscription`, r.status === 200);
+  }
+
   let r = await post("/api/inquiries", { type: "PROPOSAL", fullName: "Smoke Test", email: `inquiry${TEST_DOMAIN}`, details: "Automated pre-launch test.", consent: true, locale: "en" });
   ok("contact / proposal form accepts a valid inquiry", r.status === 200);
   r = await post("/api/inquiries", { fullName: "x", email: "bad", details: "", consent: false });
@@ -87,8 +111,19 @@ for (const slug of ["communications-marketing", "events-experiences", "business-
   ok("honeypot silently drops bots", r.status === 200);
 }
 
-// ---------- Consultation booking ----------
+// ---------- Consultation booking (hidden until enabled) ----------
+const prismaForToggle = process.env.DATABASE_URL ? new PrismaClient() : null;
+const initialBooking = prismaForToggle ? (await prismaForToggle.bookingSettings.findUnique({ where: { id: "default" } }))?.enabled ?? false : null;
+if (prismaForToggle && !initialBooking) {
+  const page = await get("/book-consultation");
+  ok("booking page hidden while booking is off", page.res.status === 404);
+  const r = await post("/api/bookings", { startsAt: new Date(Date.now() + 5 * 86400_000).toISOString(), fullName: "Smoke Off", email: `off${TEST_DOMAIN}`, topic: "Booking while disabled test.", consent: true });
+  ok("booking API refuses while off", r.status === 403);
+  await prismaForToggle.bookingSettings.upsert({ where: { id: "default" }, create: { id: "default", enabled: true }, update: { enabled: true } });
+}
 {
+  const page = await get("/book-consultation");
+  ok("booking page loads when enabled", page.res.status === 200);
   const start = new Date(), end = new Date(Date.now() + 40 * 86400_000);
   const av = await fetch(`${BASE}/api/bookings/availability?start=${start.toISOString()}&end=${end.toISOString()}`);
   const { slots = [] } = await av.json();
@@ -111,9 +146,14 @@ for (const slug of ["communications-marketing", "events-experiences", "business-
   ok("booking form validates input", bad.status === 422);
 }
 
+if (prismaForToggle) {
+  await prismaForToggle.bookingSettings.update({ where: { id: "default" }, data: { enabled: initialBooking } });
+  await prismaForToggle.$disconnect();
+}
+
 // ---------- Admin protection ----------
 {
-  for (const p of ["/admin", "/admin/inquiries", "/admin/bookings", "/admin/packages"]) {
+  for (const p of ["/admin", "/admin/inquiries", "/admin/bookings", "/admin/projects"]) {
     const { res } = await get(p);
     ok(`${p} requires login`, [302, 307].includes(res.status) && res.headers.get("location")?.includes("/admin/login"));
   }

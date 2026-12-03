@@ -13,7 +13,7 @@ export const inquiryStatusTone: Record<string, "green" | "grey" | "amber" | "blu
 export const bookingStatusLabel: Record<string, string> = { REQUESTED: "Requested", CONFIRMED: "Confirmed", COMPLETED: "Completed", CANCELLED: "Cancelled" };
 export const bookingStatusTone: Record<string, "green" | "grey" | "amber" | "blue" | "red" | "dark"> = { REQUESTED: "amber", CONFIRMED: "green", COMPLETED: "dark", CANCELLED: "grey" };
 
-export const projectStatusLabel: Record<string, string> = { COMPLETED: "Completed", ONGOING: "Ongoing", PROPOSED: "Proposed" };
+export const projectStatusLabel: Record<string, string> = { COMPLETED: "Completed", ONGOING: "In Progress", PROPOSED: "Planned" };
 
 export const fmtDate = (d: Date | string) =>
   new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" }).format(new Date(d));

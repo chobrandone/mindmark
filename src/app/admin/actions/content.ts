@@ -50,6 +50,10 @@ const projectSchema = z.object({
   slug: optStr(90),
   division: z.enum(["COMMUNICATIONS", "EVENTS", "ADVISORY", "DIASPORA", "TECHNOLOGY"]),
   status: z.enum(["COMPLETED", "ONGOING", "PROPOSED"]),
+  kind: z.enum(["COMPANY", "FOUNDER_EXPERIENCE"]),
+  scope: optStr(2000),
+  scopeFr: optStr(2000),
+  videoUrl: z.string().trim().max(300).optional().transform((v) => (v ? v : null)).refine((v) => !v || /^https:\/\//.test(v), "Video link must start with https://"),
   location: str(160).min(2, "Location is required."),
   summary: str(1200).min(10, "Add a short description."),
   client: optStr(160),
@@ -205,39 +209,6 @@ export async function deleteFaq(id: string) {
   revalidateSite();
 }
 
-// ---------- Service packages ----------
-const packageSchema = z.object({
-  division: z.enum(["COMMUNICATIONS", "EVENTS", "ADVISORY", "DIASPORA", "TECHNOLOGY"]),
-  kind: z.enum(["PACKAGE", "RETAINER", "SUBSCRIPTION", "PROGRAM", "PARTNERSHIP"]),
-  name: str(120).min(2, "Name is required."),
-  nameFr: optStr(120),
-  summary: str(500).min(5, "Short description is required."),
-  summaryFr: optStr(500),
-  features: str(3000).min(2, "Add at least one feature (one per line)."),
-  featuresFr: optStr(3000),
-  priceLabel: optStr(60),
-  priceLabelFr: optStr(60),
-  highlighted: bool,
-  published: bool,
-  sortOrder: int,
-});
-
-export async function savePackage(id: string | null, _prev: FormState, fd: FormData): Promise<FormState> {
-  await requireAdmin();
-  const parsed = packageSchema.safeParse(fields(fd));
-  if (!parsed.success) return { error: parsed.error.issues[0]?.message };
-  if (id) await prisma.servicePackage.update({ where: { id }, data: parsed.data });
-  else await prisma.servicePackage.create({ data: parsed.data });
-  revalidateSite();
-  redirect("/admin/packages");
-}
-
-export async function deletePackage(id: string) {
-  await requireAdmin();
-  await prisma.servicePackage.delete({ where: { id } });
-  revalidateSite();
-}
-
 // ---------- Consultation bookings ----------
 const bookingUpdate = z.object({
   status: z.enum(["REQUESTED", "CONFIRMED", "COMPLETED", "CANCELLED"]),
@@ -285,7 +256,9 @@ export async function saveBookingSettings(_prev: FormState, fd: FormData): Promi
   if (!parsed.success) return { error: parsed.error.issues[0]?.message };
   const weekdays = fd.getAll("weekdays").map(Number).filter((n) => n >= 1 && n <= 7);
   if (weekdays.length === 0) return { error: "Choose at least one weekday." };
-  await prisma.bookingSettings.upsert({ where: { id: "default" }, create: { id: "default", ...parsed.data, weekdays }, update: { ...parsed.data, weekdays } });
+  const enabled = fd.get("enabled") === "on";
+  await prisma.bookingSettings.upsert({ where: { id: "default" }, create: { id: "default", ...parsed.data, weekdays, enabled }, update: { ...parsed.data, weekdays, enabled } });
+  revalidateSite(); // show/hide booking links across the site
   return { ok: true };
 }
 

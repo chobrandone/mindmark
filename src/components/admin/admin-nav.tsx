@@ -4,14 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import clsx from "clsx";
-import { LayoutDashboard, CalendarClock, Package, Inbox, FolderKanban, MessageSquareQuote, Users, HelpCircle, Mail, UserCog, LogOut, ExternalLink, Menu, X } from "lucide-react";
+import { LayoutDashboard, CalendarClock, Inbox, FolderKanban, MessageSquareQuote, Users, HelpCircle, Mail, UserCog, LogOut, ExternalLink, Menu, X } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions/auth";
 
 const items = [
   { href: "/admin", label: "Dashboard", Icon: LayoutDashboard },
   { href: "/admin/inquiries", label: "Leads & Inquiries", Icon: Inbox },
   { href: "/admin/bookings", label: "Consultations", Icon: CalendarClock },
-  { href: "/admin/packages", label: "Packages", Icon: Package },
   { href: "/admin/projects", label: "Projects", Icon: FolderKanban },
   { href: "/admin/testimonials", label: "Testimonials", Icon: MessageSquareQuote },
   { href: "/admin/team", label: "Team", Icon: Users },

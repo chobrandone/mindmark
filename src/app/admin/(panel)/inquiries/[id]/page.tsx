@@ -14,7 +14,7 @@ export default async function InquiryDetail({ params }: { params: Promise<{ id: 
   if (!r) notFound();
   const rows: [string, string | null][] = [
     ["Type", inquiryTypeLabel[r.type]], ["Company", r.company], ["Title", r.jobTitle], ["Email", r.email], ["Phone / WhatsApp", r.phone],
-    ["Country", r.country], ["Service of interest", r.service], ["Budget", r.budget], ["Submitted from", r.sourcePage],
+    ["Country", r.country], ["Service of interest", r.service], ["Budget", r.budget], ["Timeline", r.timeline], ["AI workflow", r.workflow], ["Submitted from", r.sourcePage],
     ["Profile", r.profileType], ["Interests", r.interests.join(", ") || null], ["Language", r.locale === "fr" ? "French — reply in French" : "English"], ["Consent given", r.consent ? "Yes" : "No"], ["Received", fmtDate(r.createdAt)],
   ];
   const wa = r.phone?.replace(/[^\d]/g, "");

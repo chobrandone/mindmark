@@ -36,9 +36,8 @@ npm run dev                 # http://localhost:3000   admin: /admin
 ## Admin dashboard (`/admin`)
 
 - **Leads & Inquiries (CRM):** every form (contact, proposal, partnership, diaspora, AI demo, portal waitlist, network signup) lands here. Status pipeline, notes, follow-up dates, search/filter, CSV export.
-- **Consultations:** bookings from `/book-consultation`. Confirm/cancel (emails the client a calendar update when SMTP is set), notes, `.ics` download. **Availability settings:** time zone, days, hours, consultation length, minimum notice, closed dates.
-- **Packages:** packages, retainers, subscriptions and programs per division (EN/FR, optional price label — empty shows “Custom quote”, “Recommended” highlight).
-- **Projects:** create/edit with status (Completed / Ongoing / **Proposed**), client consent gate, image upload, publish/feature.
+- **Consultations:** bookings from `/book-consultation`, **hidden on the site until you tick “Accept consultation bookings” in Availability settings**. Confirm/cancel (emails the client a calendar update when SMTP is set), notes, `.ics` download. **Availability settings:** time zone, days, hours, consultation length, minimum notice, closed dates.
+- **Projects:** status Completed / In Progress / Planned; type *Mind Mark project* or *Selected Founder Experience* (own, clearly credited section); scope, role, verified results, photo gallery, optional video link; client-consent gate.
 - **Testimonials:** stay hidden on the site until a testimonial is published **and** client permission is ticked.
 - **Team:** the team section appears only once members are published (portraits, roles, LinkedIn).
 - **FAQs**, **Newsletter subscribers** (CSV export), **Account** (password change).
@@ -67,11 +66,14 @@ Bcrypt password hashes, signed httpOnly session cookie (8 h), middleware + serve
 
 Any Node host (Vercel, Render, Railway…) plus a managed PostgreSQL (Neon, Supabase, RDS). Set env vars, run `npm run db:deploy`, then `npm run db:seed` once. For multi-instance serverless hosting, replace the in-memory rate limiter in `src/lib/rate-limit.ts` with Redis/Upstash.
 
+## Division content
+
+Each division's services ("what you can commission"), sample deliverables ("what you receive") and highlights (events support stages, U.S.–Cameroon corridor, AI workflows) live in `src/content/division-details.ts` (English and French). Retainers, packages and pricing are intentionally not on the website; they belong in the physical company package (see [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md)).
+
 ## Not yet done (needs client input)
 
 - Professional review of the French translation (written in-house; a native business-French reviewer should proofread before launch).
 - Final logo file, confirmed email/phone/WhatsApp/social handles.
-- Review the 16 starter packages in Admin → Packages (wording, scope, and prices if you want them shown).
 - Real project case studies (with client permission) in Admin → Projects.
 - Legal review of Privacy Policy, Terms, Cookie Policy (pages carry a "draft for review" banner).
 - Licensed corporate photography (currently Unsplash placeholders).

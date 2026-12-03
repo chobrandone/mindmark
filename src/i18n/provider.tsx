@@ -6,7 +6,8 @@ import { localizePath, type Locale } from "./config";
 import type { Dictionary } from "./dictionaries/en";
 import type { Content } from "@/content/site";
 
-type I18n = { locale: Locale; t: Dictionary; c: Content };
+/** bookingEnabled: consultation booking links show only once an admin turns booking on. */
+type I18n = { locale: Locale; t: Dictionary; c: Content; bookingEnabled: boolean };
 const Ctx = createContext<I18n | null>(null);
 
 export function I18nProvider({ value, children }: { value: I18n; children: React.ReactNode }) {

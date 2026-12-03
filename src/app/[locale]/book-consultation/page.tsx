@@ -6,6 +6,8 @@ import { Reveal } from "@/components/ui/motion";
 import { images } from "@/content/site";
 import { alternatesFor } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
+import { notFound } from "next/navigation";
+import { getBookingEnabled } from "@/lib/queries";
 
 // Reads ?type= / ?service= from the URL, so render per request.
 export const dynamic = "force-dynamic";
@@ -19,6 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BookConsultationPage({ params, searchParams }: Props) {
   const { t } = await getI18n(params);
+  // Hidden until an admin enables booking (calendar configured).
+  if (!(await getBookingEnabled())) notFound();
   const { service } = await searchParams;
   const b = t.booking;
   return (

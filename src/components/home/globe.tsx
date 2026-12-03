@@ -8,22 +8,18 @@ import landTopo from "world-atlas/land-110m.json";
 
 export type GlobeNode = { name: string; coords: [number, number] };
 
+// Markers show the U.S. base, the initial African focus (Cameroon) and the regions served — not office locations.
 export const globeNodes: GlobeNode[] = [
   { name: "United States", coords: [-77.04, 38.9] },
-  { name: "Toronto", coords: [-79.38, 43.65] },
-  { name: "São Paulo", coords: [-46.63, -23.55] },
-  { name: "Paris", coords: [2.35, 48.86] },
-  { name: "London", coords: [-0.13, 51.51] },
-  { name: "Brussels", coords: [4.35, 50.85] },
   { name: "Douala, Cameroon", coords: [9.7, 4.05] },
   { name: "Yaoundé, Cameroon", coords: [11.5, 3.87] },
-  { name: "Lagos", coords: [3.38, 6.52] },
-  { name: "Nairobi", coords: [36.82, -1.29] },
-  { name: "Johannesburg", coords: [28.05, -26.2] },
+  { name: "Europe", coords: [2.35, 48.86] },
+  { name: "Canada", coords: [-79.38, 43.65] },
+  { name: "South America", coords: [-46.63, -23.55] },
 ];
 
 const links: [number, number][] = [
-  [0, 6], [0, 3], [0, 2], [1, 4], [3, 6], [5, 7], [6, 8], [6, 9], [3, 10], [2, 8], [4, 0], [9, 3],
+  [0, 1], [0, 2], [0, 3], [3, 1], [0, 4], [0, 5], [5, 1],
 ];
 
 let dotsCache: [number, number][] | null = null;

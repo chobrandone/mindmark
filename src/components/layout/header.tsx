@@ -2,7 +2,7 @@
 
 import NextLink from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu, X, ArrowUpRight, MapPin, Mail, Languages } from "lucide-react";
 import clsx from "clsx";
@@ -11,6 +11,19 @@ import { Icon } from "@/components/ui/icons";
 import { Link, useI18n } from "@/i18n/provider";
 import { localizePath, stripLocale } from "@/i18n/config";
 import { site } from "@/content/site";
+
+/** Compact link to the same page in the other language (desktop header). */
+function LanguageLink() {
+  const { locale } = useI18n();
+  const pathname = stripLocale(usePathname() || "/");
+  const other = locale === "fr" ? "en" : "fr";
+  return (
+    <NextLink href={localizePath(other, pathname)} hrefLang={other} lang={other} aria-label={other === "fr" ? "Français" : "English"}
+      className="grid h-10 min-w-10 place-items-center rounded-full bg-mist px-2.5 text-xs font-bold uppercase tracking-wider text-forest-800 transition-colors hover:bg-forest-700 hover:text-white">
+      {other}
+    </NextLink>
+  );
+}
 
 function LanguageSwitch({ dark = false }: { dark?: boolean }) {
   const { locale, t } = useI18n();
@@ -38,11 +51,12 @@ function LanguageSwitch({ dark = false }: { dark?: boolean }) {
 }
 
 export function Header() {
-  const { t, c, locale } = useI18n();
+  const { t, c, bookingEnabled } = useI18n();
   const pathname = stripLocale(usePathname() || "/");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState(false);
+  const megaTrigger = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -53,10 +67,21 @@ export function Header() {
 
   useEffect(() => { setOpen(false); setMega(false); }, [pathname]);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; }, [open]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      // Return focus to the Solutions trigger if it was inside the submenu.
+      if (megaTrigger.current?.parentElement?.contains(document.activeElement)) megaTrigger.current.focus();
+      setMega(false);
+      setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const navCls = (href: string) =>
-    clsx("relative flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-[0.76rem] font-semibold uppercase tracking-[0.05em] transition-colors", isActive(href) ? "text-forest-700" : "text-forest-900/70 hover:text-forest-700");
+    clsx("relative flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[0.73rem] font-semibold uppercase tracking-[0.03em] 2xl:px-2.5 transition-colors", isActive(href) ? "text-forest-700" : "text-forest-900/70 hover:text-forest-700");
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -79,14 +104,15 @@ export function Header() {
       </div>
 
       <div className={clsx("transition-all duration-500", scrolled ? "bg-white/90 shadow-[0_10px_40px_-20px_rgb(7_42_26/0.35)] backdrop-blur-xl" : "bg-white")}>
-        <div className={clsx("container-x flex items-center justify-between gap-4 transition-all duration-500", scrolled ? "h-[72px]" : "h-[88px]")}>
+        <div className={clsx("mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-5 transition-all duration-500 md:px-8 xl:px-6 2xl:px-8", scrolled ? "h-[72px]" : "h-[88px]")}>
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
             {c.nav.map((item) =>
               item.children ? (
-                <div key={item.href} className="relative" onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}>
-                  <Link href={item.href} className={navCls(item.href)} aria-expanded={mega} onFocus={() => setMega(true)}>
+                <div key={item.href} className="relative" onMouseEnter={() => setMega(true)} onMouseLeave={() => setMega(false)}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMega(false); }}>
+                  <Link ref={megaTrigger} href={item.href} className={navCls(item.href)} aria-expanded={mega} aria-haspopup="true" onFocus={() => setMega(true)} onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setMega(true); } }}>
                     {item.label}
                     <ChevronDown className={clsx("h-3.5 w-3.5 transition-transform", mega && "rotate-180")} />
                     {isActive(item.href) && <motion.span layoutId="nav-dot" className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-emerald-500" />}
@@ -139,14 +165,12 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <div className="hidden sm:block"><LanguageSwitch /></div>
+            <div className="hidden sm:block xl:hidden"><LanguageSwitch /></div>
+            <div className="hidden xl:block"><LanguageLink /></div>
+            {/* Proposal call to action: always visible from tablet width up, in both languages */}
             <Link
               href="/contact?type=PROPOSAL"
-              className={clsx(
-                "group hidden items-center gap-2 whitespace-nowrap rounded-full bg-forest-700 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-500 hover:text-forest-950",
-                // French labels are longer, so the header button needs a wider screen to fit beside the nav.
-                locale === "fr" ? "2xl:inline-flex" : "md:max-xl:inline-flex min-[1360px]:inline-flex",
-              )}
+              className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-forest-700 px-4 py-3 2xl:px-5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-500 hover:text-forest-950 md:inline-flex"
             >
               {t.common.requestProposal}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -196,9 +220,11 @@ export function Header() {
                   </motion.div>
                 ))}
               </nav>
+{bookingEnabled && (
               <Link href="/book-consultation" className="mt-8 inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-4 text-sm font-bold uppercase tracking-wider text-white">
                 {t.common.bookConsultation}
               </Link>
+              )}
               <Link href="/contact?type=PROPOSAL" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-4 text-sm font-bold uppercase tracking-wider text-forest-950">
                 {t.common.requestProposal} <ArrowUpRight className="h-4 w-4" />
               </Link>

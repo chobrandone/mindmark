@@ -1,5 +1,6 @@
+import { divisionDetailsEn } from "./division-details";
 // Approved website copy for Mind Mark International (source: "Final Website Content, Architecture & Launch Checklist").
-// Edit wording here; dynamic content (projects, team, testimonials, FAQs) is managed in the admin dashboard.
+// Edit wording here (division services/deliverables live in ./division-details.ts); dynamic content (projects, team, testimonials, FAQs) is managed in the admin dashboard.
 
 export const img = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
@@ -72,14 +73,19 @@ export type Division = {
   image: string;
   detailImage: string;
   seoTitle: string;
+  /** Work a client can commission */
   services: { title: string; description: string }[];
+  /** What the client receives (sample deliverables) */
+  deliverables: string[];
+  /** Division-specific highlight: events support stages, U.S.–Cameroon corridor, AI workflows */
+  focus?: { title: string; note?: string; items: { title: string; body: string }[] };
   whoWeServe: string;
   process?: string[];
   extras?: { title: string; body: string }[];
   cta: { primary: string; secondary?: string };
 };
 
-export const divisions: Division[] = [
+export const divisions: Division[] = ([
   {
     slug: "communications-marketing",
     key: "COMMUNICATIONS",
@@ -229,7 +235,13 @@ export const divisions: Division[] = [
     whoWeServe: "Businesses and institutions adopting AI across customer service, sales, marketing, administration, and operations.",
     cta: { primary: "Request an AI Demo", secondary: "Explore AI Solutions" },
   },
-];
+] as Omit<Division, "deliverables">[] as Division[]);
+
+// Apply the review content (services, deliverables, focus, CTAs) on top of the base division data.
+for (const d of divisions) {
+  const x = divisionDetailsEn[d.key];
+  Object.assign(d, { ...x, extras: x.extras === null ? undefined : d.extras });
+}
 
 export const divisionByKey = Object.fromEntries(divisions.map((d) => [d.key, d])) as Record<Division["key"], Division>;
 

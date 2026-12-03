@@ -14,6 +14,7 @@ export async function GET(req: Request) {
   if (end.getTime() - start.getTime() > 62 * 86400_000) end = new Date(start.getTime() + 62 * 86400_000);
   try {
     const settings = await getBookingSettings();
+    if (!settings.enabled) return NextResponse.json({ slotMinutes: settings.slotMinutes, slots: [] }, { headers: { "Cache-Control": "no-store" } });
     const slots = await getOpenSlots(start, end, settings);
     return NextResponse.json(
       { slotMinutes: settings.slotMinutes, slots: slots.map((s) => s.toISOString()) },
