@@ -14,7 +14,10 @@
     "db:seed": "tsx --env-file-if-exists=.env prisma/seed.ts",
     "db:studio": "prisma studio",
     "admin:create": "tsx --env-file-if-exists=.env scripts/create-admin.ts",
-    "test:smoke": "node --env-file-if-exists=.env scripts/smoke-test.mjs"
+    "test:smoke": "node --env-file-if-exists=.env scripts/smoke-test.mjs",
+    "postinstall": "prisma generate",
+    "db:deploy:prod": "node --env-file=.env.production.local node_modules/prisma/build/index.js migrate deploy",
+    "db:seed:prod": "tsx --env-file=.env.production.local prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
