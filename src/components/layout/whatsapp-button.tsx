@@ -14,9 +14,9 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.whatsapp.label}
-      className="fixed bottom-24 right-4 z-40 md:bottom-6 md:right-6 grid h-14 w-14 place-items-center rounded-full bg-emerald-500 text-forest-950 shadow-lift transition-transform hover:scale-105"
+      className="fixed bottom-24 right-4 z-40 md:bottom-6 md:right-6 grid h-14 w-14 place-items-center rounded-full bg-gold-500 text-forest-950 shadow-lift transition-transform hover:scale-105"
     >
-      <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/40" />
+      <span className="absolute inset-0 animate-ping rounded-full bg-gold-500/40" />
       <WhatsAppIcon className="relative h-7 w-7" />
     </a>
   );

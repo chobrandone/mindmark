@@ -45,11 +45,11 @@ export function CookieConsent() {
           >
             <p className="text-sm leading-relaxed text-white/75">
               {t.cookie.text}{" "}
-              <Link href="/cookie-policy" className="text-emerald-300 underline">{t.cookie.policy}</Link>
+              <Link href="/cookie-policy" className="text-gold-300 underline">{t.cookie.policy}</Link>
             </p>
             <div className="mt-4 flex shrink-0 gap-2 sm:mt-0">
               <button onClick={() => choose("essential")} className="rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider ring-1 ring-white/25 hover:bg-white/10">{t.cookie.essential}</button>
-              <button onClick={() => choose("all")} className="rounded-full bg-emerald-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-forest-950 hover:bg-emerald-400">{t.cookie.accept}</button>
+              <button onClick={() => choose("all")} className="rounded-full bg-gold-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-forest-950 hover:bg-gold-400">{t.cookie.accept}</button>
             </div>
           </motion.div>
         )}

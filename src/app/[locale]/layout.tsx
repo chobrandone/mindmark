@@ -48,7 +48,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} className={fontVars}>
       <body>
         <I18nProvider value={{ locale, t, c, bookingEnabled }}>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-emerald-500 focus:px-4 focus:py-2 focus:text-forest-950">
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-forest-950">
             {t.common.skip}
           </a>
           <Header />

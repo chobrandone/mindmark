@@ -31,7 +31,7 @@ export function Hero() {
         </div>
 
         <motion.div {...(reduce ? {} : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.9, delay: 0.15 } })} className="relative">
-          <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[28px] bg-emerald-500/15" aria-hidden />
+          <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[28px] bg-gold-500/15" aria-hidden />
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image src={images.hero} alt={t.hero.imgMain} fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
           </div>

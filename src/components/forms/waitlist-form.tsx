@@ -38,7 +38,7 @@ export function WaitlistForm() {
 
   if (state === "done") {
     return (
-      <p className="flex items-start gap-3 rounded-2xl bg-emerald-500/15 p-5 font-semibold text-emerald-200" role="status">
+      <p className="flex items-start gap-3 rounded-2xl bg-gold-500/15 p-5 font-semibold text-gold-200" role="status">
         <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" /> {w.waitlistDone}
       </p>
     );
@@ -48,7 +48,7 @@ export function WaitlistForm() {
     <div>
       <label className="mb-1.5 block text-xs font-semibold text-white/80" htmlFor={`wl-${name}`}>{label}</label>
       <input id={`wl-${name}`} name={name} type={type} autoComplete={autoComplete}
-        className={clsx("w-full rounded-xl border bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-emerald-400 focus:outline-none", fieldErrors[name as ErrKey] ? "border-red-400" : "border-white/15")} />
+        className={clsx("w-full rounded-xl border bg-white/[0.06] px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gold-400 focus:outline-none", fieldErrors[name as ErrKey] ? "border-red-400" : "border-white/15")} />
       {fieldErrors[name as ErrKey] && <p className="mt-1 text-xs text-red-300">{f.errors[name as ErrKey]}</p>}
     </div>
   );
@@ -62,12 +62,12 @@ export function WaitlistForm() {
       </div>
       {input("company", f.company, "text", "organization")}
       <label className="flex items-start gap-3 text-xs text-white/65">
-        <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-emerald-500" />
+        <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-gold-500" />
         <span>{f.consentBefore} <Link href="/privacy-policy" className="underline">{f.privacy}</Link>.</span>
       </label>
       {fieldErrors.consent && <p className="-mt-2 text-xs text-red-300">{f.errors.consent}</p>}
       {error && <p className="rounded-xl bg-red-500/15 px-4 py-3 text-sm text-red-200" role="alert">{error}</p>}
-      <button type="submit" disabled={state === "loading"} className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-3.5 text-sm font-bold text-forest-950 hover:bg-emerald-400 disabled:opacity-60 sm:justify-self-start">
+      <button type="submit" disabled={state === "loading"} className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3.5 text-sm font-bold text-forest-950 hover:bg-gold-400 disabled:opacity-60 sm:justify-self-start">
         {state === "loading" && <Loader2 className="h-4 w-4 animate-spin" />} {w.waitlistSubmit}
       </button>
     </form>

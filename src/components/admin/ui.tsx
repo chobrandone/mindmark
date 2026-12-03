@@ -98,7 +98,7 @@ export function Select({ label, name, defaultValue, options }: { label: string; 
 export function Toggle({ label, name, defaultChecked, hint }: { label: string; name: string; defaultChecked?: boolean; hint?: string }) {
   return (
     <label className="flex items-start gap-3 rounded-xl border border-mist-200 p-4">
-      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="mt-0.5 h-4 w-4 accent-emerald-600" />
+      <input type="checkbox" name={name} defaultChecked={defaultChecked} className="mt-0.5 h-4 w-4 accent-gold-600" />
       <span>
         <span className="block text-sm font-semibold text-forest-900">{label}</span>
         {hint && <span className="mt-0.5 block text-xs text-slate-ink">{hint}</span>}
@@ -130,13 +130,13 @@ export function ImageField({ defaultValue }: { defaultValue?: string | null }) {
 
 export function FormError({ error, ok, okText = "Saved." }: { error?: string; ok?: boolean; okText?: string }) {
   if (error) return <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>;
-  if (ok) return <p className="rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{okText}</p>;
+  if (ok) return <p className="rounded-xl bg-gold-50 px-4 py-3 text-sm text-gold-800" role="status">{okText}</p>;
   return null;
 }
 
 export function Badge({ children, tone = "grey" }: { children: React.ReactNode; tone?: "green" | "grey" | "amber" | "blue" | "red" | "dark" }) {
   const tones = {
-    green: "bg-emerald-100 text-emerald-800", grey: "bg-mist-200 text-forest-800", amber: "bg-amber-100 text-amber-900",
+    green: "bg-gold-100 text-gold-800", grey: "bg-mist-200 text-forest-800", amber: "bg-amber-100 text-amber-900",
     blue: "bg-sky-100 text-sky-900", red: "bg-red-100 text-red-800", dark: "bg-forest-800 text-white",
   };
   return <span className={clsx("inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold", tones[tone])}>{children}</span>;

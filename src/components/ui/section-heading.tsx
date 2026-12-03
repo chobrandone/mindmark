@@ -13,6 +13,7 @@ export function SectionHeading({
         <span className={clsx("eyebrow", dark && "eyebrow-light", align === "center" && "justify-center")}>{eyebrow}</span>
       </Reveal>
       <AnimatedHeading
+        dark={dark}
         as={as}
         text={title}
         highlight={highlight}

@@ -31,7 +31,7 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
       <div className="container-x relative">
         <p className="eyebrow eyebrow-light justify-center text-center">{tr.testimonials.eyebrow}</p>
         <div className="relative mx-auto mt-10 max-w-4xl text-center">
-          <Quote className="mx-auto h-12 w-12 text-emerald-400" />
+          <Quote className="mx-auto h-12 w-12 text-gold-400" />
           <AnimatePresence mode="wait" custom={dir}>
             <motion.figure
               key={t.id}
@@ -43,7 +43,7 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
             >
               <blockquote className="mt-8 font-display text-2xl font-semibold leading-snug sm:text-3xl">“{t.quote}”</blockquote>
               <figcaption className="mt-10 flex items-center justify-center gap-4">
-                {t.imageUrl && <Image src={t.imageUrl} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover ring-2 ring-emerald-400" />}
+                {t.imageUrl && <Image src={t.imageUrl} alt="" width={56} height={56} className="h-14 w-14 rounded-full object-cover ring-2 ring-gold-400" />}
                 <span className="text-left">
                   <span className="block font-bold">{t.authorName}</span>
                   <span className="block text-sm text-white/60">{[t.authorRole, t.company].filter(Boolean).join(", ")}</span>
@@ -53,14 +53,14 @@ export function Testimonials({ items }: { items: TestimonialItem[] }) {
           </AnimatePresence>
           {n > 1 && (
             <div className="mt-10 flex items-center justify-center gap-4">
-              <button onClick={() => go(-1)} aria-label={tr.testimonials.prev} className="grid h-12 w-12 place-items-center rounded-full ring-1 ring-white/20 hover:bg-emerald-500 hover:text-forest-950"><ChevronLeft className="h-5 w-5" /></button>
+              <button onClick={() => go(-1)} aria-label={tr.testimonials.prev} className="grid h-12 w-12 place-items-center rounded-full ring-1 ring-white/20 hover:bg-gold-500 hover:text-forest-950"><ChevronLeft className="h-5 w-5" /></button>
               <div className="flex gap-2">
                 {items.map((x, k) => (
                   <button key={x.id} onClick={() => { setDir(k > i ? 1 : -1); setI(k); }} aria-label={`${tr.testimonials.show} ${k + 1}`}
-                    className={`h-2 rounded-full transition-all ${k === i ? "w-8 bg-emerald-400" : "w-2 bg-white/30"}`} />
+                    className={`h-2 rounded-full transition-all ${k === i ? "w-8 bg-gold-400" : "w-2 bg-white/30"}`} />
                 ))}
               </div>
-              <button onClick={() => go(1)} aria-label={tr.testimonials.next} className="grid h-12 w-12 place-items-center rounded-full ring-1 ring-white/20 hover:bg-emerald-500 hover:text-forest-950"><ChevronRight className="h-5 w-5" /></button>
+              <button onClick={() => go(1)} aria-label={tr.testimonials.next} className="grid h-12 w-12 place-items-center rounded-full ring-1 ring-white/20 hover:bg-gold-500 hover:text-forest-950"><ChevronRight className="h-5 w-5" /></button>
             </div>
           )}
         </div>

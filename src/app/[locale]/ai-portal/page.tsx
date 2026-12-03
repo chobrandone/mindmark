@@ -28,7 +28,7 @@ export default async function AiPortalPage({ params }: LocaleParams) {
         <ButtonLink href="#waitlist" variant="outline-light">{a.waitlist}</ButtonLink>
       </PageHero>
 
-      <div className="bg-emerald-500">
+      <div className="bg-gold-500">
         <div className="container-x flex flex-wrap items-center justify-center gap-3 py-4 text-center text-sm font-bold text-forest-950">
           <Clock className="h-4 w-4" /> {a.comingSoon}
         </div>
@@ -42,7 +42,7 @@ export default async function AiPortalPage({ params }: LocaleParams) {
               const I = icons[i];
               return (
                 <StaggerItem key={title} className="rounded-[24px] border border-mist-200 p-8">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest-700 text-emerald-300"><I className="h-6 w-6" /></span>
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest-700 text-gold-300"><I className="h-6 w-6" /></span>
                   <h3 className="mt-6 font-display text-xl font-bold text-forest-900">{title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-ink">{body}</p>
                 </StaggerItem>

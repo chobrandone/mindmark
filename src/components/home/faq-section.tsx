@@ -48,7 +48,7 @@ export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
                     className="flex w-full items-center justify-between gap-6 px-4 py-6 text-left"
                   >
                     <span className={clsx("font-display text-lg font-bold transition-colors", isOpen ? "text-forest-700" : "text-forest-900")}>{f.question}</span>
-                    <span className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-500", isOpen ? "rotate-45 bg-emerald-500 text-forest-950" : "bg-mist text-forest-700")}>
+                    <span className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-500", isOpen ? "rotate-45 bg-gold-500 text-forest-950" : "bg-mist text-forest-700")}>
                       <Plus className="h-5 w-5" />
                     </span>
                   </button>

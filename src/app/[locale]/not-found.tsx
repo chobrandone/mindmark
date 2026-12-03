@@ -8,7 +8,7 @@ export default function NotFound() {
   return (
     <section className="grid min-h-[80vh] place-items-center bg-mist px-5 pt-32 text-center">
       <div>
-        <p className="font-display text-8xl font-extrabold text-emerald-500">404</p>
+        <p className="font-display text-8xl font-extrabold text-gold-600">404</p>
         <h1 className="mt-4 font-display text-3xl font-extrabold text-forest-900">{t.notFound.title}</h1>
         <p className="mt-3 text-slate-ink">{t.notFound.body}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">

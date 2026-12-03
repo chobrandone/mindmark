@@ -2,7 +2,7 @@
 
 Recommended setup: **Supabase** (PostgreSQL database) + **Vercel** (website hosting, made by the Next.js team), deploying automatically from the GitHub repository `chobrandone/mindmark`.
 
-> Never paste passwords or connection strings into chat, email or GitHub. Keep them in `.env.production.local` (ignored by git) and in the hosting dashboard's environment-variable settings.
+> Never paste passwords or connection strings into chat, email or GitHub. Keep them in `.env.deploy` (ignored by git, and not read by Next.js so local builds keep using your local database) and in the hosting dashboard's environment-variable settings.
 
 ## 1. Create the database (Supabase)
 
@@ -10,27 +10,27 @@ Recommended setup: **Supabase** (PostgreSQL database) + **Vercel** (website host
    - Region: **East US (North Virginia)** for the Americas/U.S. base, or **West EU (Paris)** to favour Europe and Cameroon.
    - Choose a strong database password and save it in your password manager.
 2. When the project is ready, click **Connect** (top of the project page) → **ORMs / Prisma** or **Connection string**.
-3. Copy two URLs into `.env.production.local` (in this project folder), replacing `[YOUR-PASSWORD]`:
+3. Copy two URLs into `.env.deploy` (in this project folder), replacing `[YOUR-PASSWORD]`:
    - **Transaction pooler** (port **6543**) → `DATABASE_URL`, and keep `?pgbouncer=true&connection_limit=1` at the end
    - **Session pooler** (port **5432**) → `DIRECT_URL`
 4. Also set `ADMIN_EMAIL` to the email you will log in with. `AUTH_SECRET` and `ADMIN_PASSWORD` are already generated in that file.
 
 ## 2. Create the tables and first admin
 
-From this folder (with `.env.production.local` filled in):
+From this folder (with `.env.deploy` filled in):
 
 ```bash
 npm run db:deploy:prod     # creates all tables in the live database
 npm run db:seed:prod       # admin account, FAQs, planned Diaspora Forum, booking settings (off)
 ```
 
-The admin password is the `ADMIN_PASSWORD` value in `.env.production.local`. Change it after your first login (Admin → Account).
+The admin password is the `ADMIN_PASSWORD` value in `.env.deploy`. Change it after your first login (Admin → Account).
 
 ## 3. Host the website (Vercel)
 
 1. Sign up at vercel.com **with your GitHub account**, then **Add New → Project → Import** `chobrandone/mindmark`.
 2. Framework preset: **Next.js** (detected automatically). Leave build settings as they are.
-3. **Environment Variables**: copy every line from `.env.production.local` into the Vercel form (Production). At minimum:
+3. **Environment Variables**: copy every line from `.env.deploy` into the Vercel form (Production). At minimum:
    `DATABASE_URL`, `DIRECT_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL`
    Optional: `SMTP_*`, `MAIL_FROM`, `TEAM_NOTIFY_EMAIL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_GA_ID`.
    (`ADMIN_EMAIL` / `ADMIN_PASSWORD` are only needed for the seed step, not on Vercel.)

@@ -53,7 +53,7 @@ export function InquiryForm({
     <AnimatePresence mode="wait">
       {state === "done" ? (
         <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center rounded-2xl bg-mist px-6 py-14 text-center" role="status">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-emerald-500 text-forest-950"><CheckCircle2 className="h-8 w-8" /></span>
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-forest-950"><CheckCircle2 className="h-8 w-8" /></span>
           <h3 className="mt-6 font-display text-2xl font-bold text-forest-900">{f.thanksTitle}</h3>
           <p className="mt-3 max-w-md text-slate-ink">{f.thanksBody}</p>
         </motion.div>
@@ -111,7 +111,7 @@ export function InquiryForm({
             {err("details") && <p className="mt-1.5 text-xs text-red-600">{err("details")}</p>}
           </div>
           <label className="flex items-start gap-3 text-sm text-slate-ink">
-            <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-emerald-600" />
+            <input type="checkbox" name="consent" required className="mt-1 h-4 w-4 accent-gold-600" />
             <span>
               {f.consentBefore} <Link href="/privacy-policy" className="font-semibold text-forest-700 underline">{f.privacy}</Link>.
             </span>
@@ -119,7 +119,7 @@ export function InquiryForm({
           {err("consent") && <p className="-mt-3 text-xs text-red-600">{err("consent")}</p>}
           {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
           <button type="submit" disabled={state === "loading"}
-            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-500 hover:text-forest-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
+            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-500 hover:text-forest-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
             {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
             {submitLabel ?? f.sendInquiry}
           </button>

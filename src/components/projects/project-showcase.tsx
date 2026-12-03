@@ -17,9 +17,9 @@ export type ProjectCard = {
 };
 
 const statusStyle = {
-  COMPLETED: "bg-emerald-500 text-forest-950",
-  ONGOING: "bg-white text-forest-800",
-  PROPOSED: "bg-amber-300 text-amber-950",
+  COMPLETED: "bg-forest-700 text-white",
+  ONGOING: "bg-gold-500 text-forest-950",
+  PROPOSED: "bg-white text-forest-800 ring-1 ring-forest-900/15",
 } as const;
 const statusOrder: ProjectStatus[] = ["COMPLETED", "ONGOING", "PROPOSED"];
 
@@ -85,18 +85,18 @@ export function ProjectShowcase({ projects, variant = "grid", showFilters = true
                       <Image src={p.imageUrl || div?.image || images.office} alt="" fill sizes="(min-width:1024px) 30vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-110" />
                       <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 via-transparent to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
                       <span className={clsx("absolute left-4 top-4 rounded-full px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider", statusStyle[p.status])}>{t.projects.status[p.status]}</span>
-                      <span className="absolute bottom-4 right-4 grid h-12 w-12 translate-y-4 place-items-center rounded-full bg-emerald-500 text-forest-950 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                      <span className="absolute bottom-4 right-4 grid h-12 w-12 translate-y-4 place-items-center rounded-full bg-gold-500 text-forest-950 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                         <ArrowUpRight className="h-5 w-5" />
                       </span>
                     </div>
                     <div className="p-6">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold uppercase tracking-wider">
-                        <span className="text-emerald-600">{div?.shortTitle}</span>
+                        <span className="text-gold-600">{div?.shortTitle}</span>
                         <span className="flex items-center gap-1 text-slate-ink"><MapPin className="h-3.5 w-3.5" />{p.location}</span>
                       </div>
                       <h3 className="mt-3 font-display text-xl font-bold leading-snug text-forest-900 transition-colors group-hover:text-forest-600">{p.title}</h3>
                       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-ink">{p.summary}</p>
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-forest-700 group-hover:text-emerald-600">
+                      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-forest-700 group-hover:text-gold-600">
                         {t.common.viewProject} <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -124,7 +124,7 @@ export function ProjectShowcase({ projects, variant = "grid", showFilters = true
                     <span className={clsx("absolute left-5 top-5 rounded-full px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider", statusStyle[p.status])}>{t.projects.status[p.status]}</span>
                   </div>
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600">{div?.title}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-600">{div?.title}</p>
                     <h3 className="mt-3 font-display text-3xl font-extrabold leading-tight text-forest-900">{p.title}</h3>
                     <p className="mt-4 leading-relaxed text-slate-ink">{p.summary}</p>
                     <dl className="mt-7 grid gap-x-8 gap-y-4 border-t border-mist-200 pt-6 sm:grid-cols-2">
@@ -140,7 +140,7 @@ export function ProjectShowcase({ projects, variant = "grid", showFilters = true
                       ))}
                     </dl>
                     {p.results && (
-                      <div className="mt-6 rounded-2xl border-l-4 border-emerald-500 bg-white/70 p-5">
+                      <div className="mt-6 rounded-2xl border-l-4 border-gold-500 bg-white/70 p-5">
                         <p className="text-xs font-bold uppercase tracking-wider text-forest-700">{t.projectDetail.results}</p>
                         <p className="mt-1 text-sm text-forest-900">{p.results}</p>
                       </div>
@@ -148,7 +148,7 @@ export function ProjectShowcase({ projects, variant = "grid", showFilters = true
                     <div className="mt-8 flex flex-wrap items-center gap-5">
                       <Link href={`/our-projects/${p.slug}`} className="group inline-flex items-center gap-3 font-bold text-forest-700">
                         {t.common.viewProject}
-                        <span className="grid h-10 w-10 place-items-center rounded-full bg-forest-700 text-white transition-colors group-hover:bg-emerald-500 group-hover:text-forest-950"><ArrowUpRight className="h-4 w-4" /></span>
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-forest-700 text-white transition-colors group-hover:bg-gold-500 group-hover:text-forest-950"><ArrowUpRight className="h-4 w-4" /></span>
                       </Link>
                       {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-forest-700 underline">{t.review.watchVideo}</a>}
                     </div>

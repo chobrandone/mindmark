@@ -26,14 +26,14 @@ export function TeamSection({ members, t }: { members: TeamItem[] } & Pick<I18nP
                 <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-forest-950/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 {m.linkedinUrl && (
                   <a href={m.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} ${t.team.onLinkedIn}`}
-                    className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-emerald-500 text-forest-950 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100">
+                    className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-gold-500 text-forest-950 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100">
                     <LinkedInIcon className="h-4 w-4" />
                   </a>
                 )}
               </div>
               <div className="mt-5">
                 <h3 className="font-display text-lg font-bold text-forest-900">{m.name}</h3>
-                <p className="text-sm font-semibold text-emerald-600">{m.role}</p>
+                <p className="text-sm font-semibold text-gold-600">{m.role}</p>
                 {m.bio && <p className="mt-2 line-clamp-3 text-sm text-slate-ink">{m.bio}</p>}
               </div>
             </StaggerItem>

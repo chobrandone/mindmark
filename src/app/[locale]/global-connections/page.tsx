@@ -28,7 +28,7 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
   ] as const;
   const toneCls = {
     dark: "bg-forest-900 text-white",
-    green: "bg-emerald-500 text-forest-950",
+    green: "bg-gold-500 text-forest-950",
     light: "bg-mist text-forest-900",
     outline: "border-2 border-dashed border-mist-200 text-forest-900",
   };
@@ -53,7 +53,7 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 flex items-start gap-2 text-sm text-slate-ink"><Info className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" /> {r.note}</p>
+          <p className="mt-6 flex items-start gap-2 text-sm text-slate-ink"><Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" /> {r.note}</p>
         </div>
       </section>
 
@@ -67,7 +67,7 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
               const I = approachIcons[i];
               return (
                 <Reveal key={title} delay={i * 0.08} className="rounded-[24px] bg-mist p-8">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-emerald-600 shadow-card"><I className="h-6 w-6" /></span>
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-gold-600 shadow-card"><I className="h-6 w-6" /></span>
                   <h3 className="mt-6 font-display text-xl font-bold text-forest-900">{title}</h3>
                   <p className="mt-2 text-slate-ink">{body}</p>
                 </Reveal>

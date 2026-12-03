@@ -38,7 +38,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
         <div className="container-x flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading eyebrow={t.review.companyWorkEyebrow} title={p.portfolioTitle} />
           <Reveal className="flex max-w-md items-start gap-3 rounded-2xl bg-mist p-5 text-sm text-slate-ink">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
             <span>{p.permissionNote} <strong className="text-forest-800">{p.proposedWord}</strong>.</span>
           </Reveal>
         </div>
@@ -52,7 +52,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
       </section>
 
       {founder.length > 0 && (
-        <section className="border-t-4 border-emerald-500/30 pt-20 lg:pt-24">
+        <section className="border-t-4 border-gold-500/30 pt-20 lg:pt-24">
           <div className="container-x">
             <SectionHeading eyebrow={f.eyebrow} title={f.title} />
             <p className="mt-6 flex max-w-3xl items-start gap-3 rounded-2xl bg-amber-50 p-5 text-sm text-amber-900">

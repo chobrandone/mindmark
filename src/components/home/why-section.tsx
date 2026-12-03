@@ -12,7 +12,7 @@ export function WhySection({ t, c }: I18nProps) {
       <div className="pointer-events-none absolute inset-0">
         <Image src={images.city} alt="" fill sizes="100vw" className="object-cover opacity-[0.12] mix-blend-luminosity" />
         <div className="grid-lines-dark absolute inset-0" />
-        <div className="absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-emerald-500/15 blur-[120px]" />
+        <div className="absolute -left-40 top-1/3 h-[500px] w-[500px] rounded-full bg-gold-500/15 blur-[120px]" />
       </div>
 
       <div className="container-x relative">
@@ -27,14 +27,14 @@ export function WhySection({ t, c }: I18nProps) {
           {c.whyUs.map((w, i) => (
             <StaggerItem key={w.title} className="group relative bg-forest-900/80 p-8 backdrop-blur transition-colors duration-500 hover:bg-forest-800 lg:p-10">
               <div className="flex items-start justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-400/20 transition-all duration-500 group-hover:bg-emerald-500 group-hover:text-forest-950">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold-500/10 text-gold-300 ring-1 ring-gold-400/20 transition-all duration-500 group-hover:bg-gold-500 group-hover:text-forest-950">
                   <Icon name={w.icon} className="h-6 w-6" />
                 </span>
                 <span className="font-display text-sm font-bold text-white/25">0{i + 1}</span>
               </div>
               <h3 className="mt-8 font-display text-xl font-bold">{w.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-white/65">{w.body}</p>
-              <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-emerald-400 transition-all duration-700 group-hover:w-full" />
+              <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-gold-400 transition-all duration-700 group-hover:w-full" />
             </StaggerItem>
           ))}
         </Stagger>
@@ -43,7 +43,7 @@ export function WhySection({ t, c }: I18nProps) {
         <div className="mt-16 grid grid-cols-2 gap-8 border-t border-white/10 pt-12 lg:grid-cols-4">
           {c.facts.map((f) => (
             <Reveal key={f.label} className="flex items-center gap-4">
-              <span className="font-display text-5xl font-extrabold text-emerald-300 lg:text-6xl"><Counter value={f.value} suffix={f.suffix} /></span>
+              <span className="font-display text-5xl font-extrabold text-gold-300 lg:text-6xl"><Counter value={f.value} suffix={f.suffix} /></span>
               <span className="text-sm leading-snug text-white/70">{f.label}</span>
             </Reveal>
           ))}

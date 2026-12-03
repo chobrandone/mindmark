@@ -89,15 +89,15 @@ export function Header() {
       <div className={clsx("hidden bg-forest-900 text-white/75 transition-all duration-500 lg:block", scrolled ? "h-0 overflow-hidden opacity-0" : "h-10 opacity-100")}>
         <div className="container-x flex h-10 items-center justify-between text-xs">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-emerald-400" /> {c.site.location}</span>
+            <span className="flex items-center gap-2"><MapPin className="h-3.5 w-3.5 text-gold-400" /> {c.site.location}</span>
             {site.contact.email && (
-              <a href={`mailto:${site.contact.email}`} className="flex items-center gap-2 hover:text-white"><Mail className="h-3.5 w-3.5 text-emerald-400" /> {site.contact.email}</a>
+              <a href={`mailto:${site.contact.email}`} className="flex items-center gap-2 hover:text-white"><Mail className="h-3.5 w-3.5 text-gold-400" /> {site.contact.email}</a>
             )}
           </div>
           <p className="flex items-center gap-2 tracking-wide">
-            <Languages className="h-3.5 w-3.5 text-emerald-400" />
+            <Languages className="h-3.5 w-3.5 text-gold-400" />
             {c.site.regions.map((r, i) => (
-              <span key={r}>{i > 0 && <span className="mx-1.5 text-white/40">·</span>}<span className="text-emerald-400">{r}</span></span>
+              <span key={r}>{i > 0 && <span className="mx-1.5 text-white/40">·</span>}<span className="text-gold-400">{r}</span></span>
             ))}
           </p>
         </div>
@@ -115,7 +115,7 @@ export function Header() {
                   <Link ref={megaTrigger} href={item.href} className={navCls(item.href)} aria-expanded={mega} aria-haspopup="true" onFocus={() => setMega(true)} onKeyDown={(e) => { if (e.key === "ArrowDown") { e.preventDefault(); setMega(true); } }}>
                     {item.label}
                     <ChevronDown className={clsx("h-3.5 w-3.5 transition-transform", mega && "rotate-180")} />
-                    {isActive(item.href) && <motion.span layoutId="nav-dot" className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-emerald-500" />}
+                    {isActive(item.href) && <motion.span layoutId="nav-dot" className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-500" />}
                   </Link>
                   <AnimatePresence>
                     {mega && (
@@ -131,7 +131,7 @@ export function Header() {
                             {c.divisions.map((d) => (
                               <li key={d.slug}>
                                 <Link href={`/solutions/${d.slug}`} className="group flex items-start gap-4 rounded-xl p-3 transition-colors hover:bg-mist">
-                                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-forest-700/5 text-forest-700 transition-colors group-hover:bg-emerald-500 group-hover:text-forest-950">
+                                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-forest-700/5 text-forest-700 transition-colors group-hover:bg-gold-500 group-hover:text-forest-950">
                                     <Icon name={d.icon} className="h-5 w-5" />
                                   </span>
                                   <span>
@@ -144,9 +144,9 @@ export function Header() {
                           </ul>
                           <div className="relative flex flex-col justify-end bg-forest-800 p-6 text-white">
                             <div className="dot-pattern absolute inset-0 opacity-30" />
-                            <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">{t.header.fiveDivisions}</p>
+                            <p className="relative text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t.header.fiveDivisions}</p>
                             <p className="relative mt-2 font-display text-xl font-bold leading-snug">{t.header.megaTitle}</p>
-                            <Link href="/solutions" className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300 hover:text-white">
+                            <Link href="/solutions" className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300 hover:text-white">
                               {t.header.allSolutions} <ArrowUpRight className="h-4 w-4" />
                             </Link>
                           </div>
@@ -158,7 +158,7 @@ export function Header() {
               ) : (
                 <Link key={item.href} href={item.href} className={navCls(item.href)}>
                   {item.label}
-                  {isActive(item.href) && <motion.span layoutId="nav-dot" className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-emerald-500" />}
+                  {isActive(item.href) && <motion.span layoutId="nav-dot" className="absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-500" />}
                 </Link>
               ),
             )}
@@ -170,7 +170,7 @@ export function Header() {
             {/* Proposal call to action: always visible from tablet width up, in both languages */}
             <Link
               href="/contact?type=PROPOSAL"
-              className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-forest-700 px-4 py-3 2xl:px-5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-emerald-500 hover:text-forest-950 md:inline-flex"
+              className="group hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-forest-700 px-4 py-3 2xl:px-5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-500 hover:text-forest-950 md:inline-flex"
             >
               {t.common.requestProposal}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -205,13 +205,13 @@ export function Header() {
               <nav className="mt-6 flex flex-col" aria-label="Mobile">
                 {c.nav.map((item, i) => (
                   <motion.div key={item.href} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i + 0.1 }}>
-                    <Link href={item.href} className={clsx("block border-b border-white/10 py-4 font-display text-xl font-bold", isActive(item.href) ? "text-emerald-300" : "text-white")}>
+                    <Link href={item.href} className={clsx("block border-b border-white/10 py-4 font-display text-xl font-bold", isActive(item.href) ? "text-gold-300" : "text-white")}>
                       {item.label}
                     </Link>
                     {item.children && (
                       <div className="flex flex-col gap-1 border-b border-white/10 py-3 pl-3">
                         {c.divisions.map((d) => (
-                          <Link key={d.slug} href={`/solutions/${d.slug}`} className="py-1.5 text-sm text-white/70 hover:text-emerald-300">
+                          <Link key={d.slug} href={`/solutions/${d.slug}`} className="py-1.5 text-sm text-white/70 hover:text-gold-300">
                             {d.number} · {d.shortTitle}
                           </Link>
                         ))}
@@ -225,7 +225,7 @@ export function Header() {
                 {t.common.bookConsultation}
               </Link>
               )}
-              <Link href="/contact?type=PROPOSAL" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-6 py-4 text-sm font-bold uppercase tracking-wider text-forest-950">
+              <Link href="/contact?type=PROPOSAL" className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-4 text-sm font-bold uppercase tracking-wider text-forest-950">
                 {t.common.requestProposal} <ArrowUpRight className="h-4 w-4" />
               </Link>
             </motion.aside>

@@ -34,7 +34,7 @@ export default async function AdminDashboard() {
         ].map(({ Icon, label, value, href }) => (
           <Link key={label} href={href} className="group rounded-2xl bg-white p-6 shadow-card ring-1 ring-forest-900/5 transition-all hover:-translate-y-0.5">
             <div className="flex items-center justify-between">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600"><Icon className="h-5 w-5" /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-500/10 text-gold-600"><Icon className="h-5 w-5" /></span>
               <ArrowUpRight className="h-4 w-4 text-slate-ink opacity-0 transition-opacity group-hover:opacity-100" />
             </div>
             <p className="mt-5 font-display text-3xl font-extrabold text-forest-900">{value}</p>
@@ -59,7 +59,7 @@ export default async function AdminDashboard() {
         <Card>
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-forest-900">Recent inquiries</h2>
-            <Link href="/admin/inquiries" className="text-sm font-semibold text-emerald-600 hover:underline">View all</Link>
+            <Link href="/admin/inquiries" className="text-sm font-semibold text-gold-600 hover:underline">View all</Link>
           </div>
           {recent.length === 0 ? (
             <p className="mt-6 text-sm text-slate-ink">No inquiries yet. Submissions from every website form appear here.</p>
@@ -87,7 +87,7 @@ export default async function AdminDashboard() {
                 {byType.sort((a, b) => b._count - a._count).map((t) => (
                   <li key={t.type}>
                     <div className="flex justify-between text-sm"><span className="font-medium text-forest-900">{inquiryTypeLabel[t.type]}</span><span className="text-slate-ink">{t._count}</span></div>
-                    <div className="mt-1 h-2 rounded-full bg-mist"><div className="h-2 rounded-full bg-emerald-500" style={{ width: `${(t._count / maxType) * 100}%` }} /></div>
+                    <div className="mt-1 h-2 rounded-full bg-mist"><div className="h-2 rounded-full bg-gold-500" style={{ width: `${(t._count / maxType) * 100}%` }} /></div>
                   </li>
                 ))}
               </ul>

@@ -50,7 +50,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
             return (
               <Reveal key={it.value} delay={i * 0.06}>
                 <Link href={`/contact?type=${it.value}#form`} scroll={false} className={`group flex h-full flex-col rounded-2xl p-6 shadow-card ring-1 transition-all duration-500 hover:-translate-y-1 ${active ? "bg-forest-700 text-white ring-forest-700" : "bg-white ring-forest-900/5"}`}>
-                  <span className={`grid h-12 w-12 place-items-center rounded-xl ${active ? "bg-emerald-500 text-forest-950" : "bg-emerald-500/10 text-emerald-600"}`}><I className="h-5 w-5" /></span>
+                  <span className={`grid h-12 w-12 place-items-center rounded-xl ${active ? "bg-gold-500 text-forest-950" : "bg-gold-500/10 text-gold-600"}`}><I className="h-5 w-5" /></span>
                   <span className="mt-5 font-display text-base font-bold">{it.label}</span>
                   <span className={`mt-1.5 text-xs leading-relaxed ${active ? "text-white/70" : "text-slate-ink"}`}>{it.body}</span>
                 </Link>
@@ -71,12 +71,12 @@ export default async function ContactPage({ params, searchParams }: Props) {
             <div className="rounded-[24px] bg-forest-900 p-8 text-white">
               <h3 className="font-display text-xl font-bold">Mind Mark International</h3>
               <ul className="mt-6 space-y-5 text-sm text-white/75">
-                <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-emerald-400" />{c.site.location}</li>
-                {site.contact.email && <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-emerald-400" /><a href={`mailto:${site.contact.email}`} className="hover:text-white">{site.contact.email}</a></li>}
-                {site.contact.phone && <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-emerald-400" /><a href={`tel:${site.contact.phone}`} className="hover:text-white">{site.contact.phone}</a></li>}
+                <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-gold-400" />{c.site.location}</li>
+                {site.contact.email && <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-gold-400" /><a href={`mailto:${site.contact.email}`} className="hover:text-white">{site.contact.email}</a></li>}
+                {site.contact.phone && <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-gold-400" /><a href={`tel:${site.contact.phone}`} className="hover:text-white">{site.contact.phone}</a></li>}
               </ul>
               {site.contact.whatsapp && (
-                <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-3.5 text-sm font-bold text-forest-950 hover:bg-emerald-400">
+                <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-3.5 text-sm font-bold text-forest-950 hover:bg-gold-400">
                   <WhatsAppIcon className="h-5 w-5" /> {t.whatsapp.cta}
                 </a>
               )}

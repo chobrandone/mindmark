@@ -23,7 +23,7 @@ export default async function JoinPage({ params }: LocaleParams) {
           <Reveal className="space-y-4 lg:pt-4">
             {j.benefits.map((x) => (
               <p key={x} className="flex items-start gap-3 font-semibold text-forest-900">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" /> {x}
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /> {x}
               </p>
             ))}
           </Reveal>

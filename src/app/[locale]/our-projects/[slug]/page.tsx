@@ -59,7 +59,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <div className="mt-12 space-y-10">
               {blocks.map((b) => (
                 <Reveal key={b.title}>
-                  <h2 className="flex items-center gap-3 font-display text-2xl font-bold text-forest-900"><CheckCircle2 className="h-6 w-6 text-emerald-500" />{b.title}</h2>
+                  <h2 className="flex items-center gap-3 font-display text-2xl font-bold text-forest-900"><CheckCircle2 className="h-6 w-6 text-gold-600" />{b.title}</h2>
                   <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-ink">{b.body}</p>
                 </Reveal>
               ))}
@@ -87,7 +87,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             <Meta Icon={Building2} label={d.division} value={div.title} />
             <Meta Icon={MapPin} label={d.location} value={p.location} />
             {p.client && p.clientConsent && <Meta Icon={Building2} label={d.client} value={p.client} />}
-            {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-emerald-300 underline">{t.review.watchVideo}</a>}
+            {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-gold-300 underline">{t.review.watchVideo}</a>}
             <div className="pt-4"><ButtonLink href="/contact?type=PROPOSAL" className="w-full">{t.projects.discuss}</ButtonLink></div>
           </aside>
         </div>
@@ -99,7 +99,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 function Meta({ Icon, label, value }: { Icon: typeof Flag; label: string; value: string }) {
   return (
     <div className="flex gap-4 border-b border-white/10 pb-5">
-      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" />
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-white/50">{label}</p>
         <p className="mt-1 font-semibold">{value}</p>

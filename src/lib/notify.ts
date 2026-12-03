@@ -28,7 +28,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 function layout(title: string, bodyHtml: string) {
   return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0d1a13">
-  <div style="background:#0f4d2e;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0;font-weight:800;letter-spacing:1px">MIND MARK <span style="color:#6ee7b7;font-size:11px;letter-spacing:3px">INTERNATIONAL</span></div>
+  <div style="background:#0f4d2e;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0;font-weight:800;letter-spacing:1px">MIND MARK <span style="color:#e5c878;font-size:11px;letter-spacing:3px">INTERNATIONAL</span></div>
   <div style="border:1px solid #e6ece8;border-top:0;padding:24px;border-radius:0 0 12px 12px">
     <h2 style="margin:0 0 12px;font-size:20px">${esc(title)}</h2>${bodyHtml}
   </div></div>`;

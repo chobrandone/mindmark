@@ -35,7 +35,7 @@ export function MobileCtaBar() {
           <CalendarCheck2 className="h-4 w-4 shrink-0" /> <span className="truncate">{t.common.mobileBook}</span>
         </Link>
         )}
-        <Link href="/contact?type=PROPOSAL" className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-3 py-3 text-[0.8rem] font-bold text-forest-950">
+        <Link href="/contact?type=PROPOSAL" className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-3 py-3 text-[0.8rem] font-bold text-forest-950">
           <MessageSquareText className="h-4 w-4 shrink-0" /> <span className="truncate">{bookingEnabled ? t.common.mobileProposal : t.common.requestProposal}</span>
         </Link>
       </div>

@@ -43,8 +43,8 @@ export function StaggerItem({ children, className }: { children: ReactNode; clas
 
 /** Word-by-word headline reveal. */
 export function AnimatedHeading({
-  text, className, as = "h2", delay = 0, highlight = [], immediate = false,
-}: { text: string; className?: string; as?: "h1" | "h2" | "h3"; delay?: number; highlight?: string[]; immediate?: boolean }) {
+  text, className, as = "h2", delay = 0, highlight = [], immediate = false, dark = false,
+}: { text: string; className?: string; as?: "h1" | "h2" | "h3"; delay?: number; highlight?: string[]; immediate?: boolean; dark?: boolean }) {
   const reduce = useReducedMotion();
   const Tag = motion[as];
   const words = text.split(" ");
@@ -62,7 +62,7 @@ export function AnimatedHeading({
       {words.map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span
-            className={`inline-block ${hl.has(strip(w)) ? "text-emerald-500" : ""}`}
+            className={`inline-block ${hl.has(strip(w)) ? (dark ? "text-gold-300" : "text-gold-550") : ""}`}
             variants={{ hidden: { y: "110%" }, show: { y: "0%", transition: { duration: 0.75, ease } } }}
           >
             {w}

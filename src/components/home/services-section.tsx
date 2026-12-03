@@ -32,20 +32,20 @@ export function ServicesSection({ t, c }: I18nProps) {
                   <span className="absolute left-5 top-5 rounded-full bg-white/15 px-3 py-1 font-display text-xs font-bold text-white ring-1 ring-white/30 backdrop-blur">{d.number}</span>
                 </div>
                 <div className="relative flex flex-1 flex-col p-7 pt-10">
-                  <span className="absolute -top-7 left-7 grid h-14 w-14 place-items-center rounded-2xl bg-forest-700 text-white shadow-lift transition-all duration-500 group-hover:rotate-[-6deg] group-hover:bg-emerald-500 group-hover:text-forest-950">
+                  <span className="absolute -top-7 left-7 grid h-14 w-14 place-items-center rounded-2xl bg-forest-700 text-white shadow-lift transition-all duration-500 group-hover:rotate-[-6deg] group-hover:bg-gold-500 group-hover:text-forest-950">
                     <Icon name={d.icon} className="h-6 w-6" />
                   </span>
                   <h3 className="font-display text-xl font-bold text-forest-900">{d.title}</h3>
-                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600">{d.tagline}</p>
+                  <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold-600">{d.tagline}</p>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-ink">{d.summary}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest-700 transition-colors group-hover:text-emerald-600">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-forest-700 transition-colors group-hover:text-gold-600">
                     {t.common.exploreMore}
-                    <span className="grid h-8 w-8 place-items-center rounded-full bg-mist transition-all duration-500 group-hover:rotate-45 group-hover:bg-emerald-500 group-hover:text-forest-950">
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-mist transition-all duration-500 group-hover:rotate-45 group-hover:bg-gold-500 group-hover:text-forest-950">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </span>
                 </div>
-                <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-emerald-500 transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gold-500 transition-transform duration-500 group-hover:scale-x-100" />
               </Link>
             </StaggerItem>
           ))}
