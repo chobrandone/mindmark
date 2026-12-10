@@ -1,34 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest-950: #04170e;
-  --color-forest-900: #072a1a;
-  --color-forest-800: #0b3a25;
-  --color-forest-700: #0f4d2e;
-  --color-forest-600: #14643c;
-  --color-forest-500: #1b7d4b;
-  /* Accent: warm gold (replaces the former bright emerald) */
-  --color-gold-50: #fbf7ec;
-  --color-gold-100: #f6eedc;
-  --color-gold-200: #eedcb3;
-  --color-gold-300: #e5c878;
-  --color-gold-400: #d8b142;
-  --color-gold-500: #c9a227;
-  --color-gold-550: #a8841a; /* large headline highlights on white (3.5:1) */
-  --color-gold-600: #8c6d12; /* small gold text on white / ivory (4.9:1) */
-  --color-gold-700: #6f5610;
-  --color-gold-800: #57430f;
-  /* Warm ivory backgrounds (replace the green-tinted grey) */
-  --color-mist: #faf8f3;
-  --color-mist-200: #ece6d8;
-  --color-ink: #1e2a24;
-  --color-slate-ink: #4f5752;
+/* Palette derived from the logo gradient: teal #0698af -> green #7ed75a */
+  /* Deep teal: headings, dark sections, secondary buttons */
+  --color-brand-950: #031a1e;
+  --color-brand-900: #06292f;
+  --color-brand-800: #083a42;
+  --color-brand-700: #0a4f59;
+  --color-brand-600: #0b6673;
+  --color-brand-500: #0d7f8f;
+  /* Logo green: buttons, icons, accents (text only on dark backgrounds) */
+  --color-leaf-50: #f0fbf0;
+  --color-leaf-100: #dcf5dd;
+  --color-leaf-200: #bcebbb;
+  --color-leaf-300: #a0e38c;
+  --color-leaf-400: #7ed75a;
+  --color-leaf-500: #5ac571;
+  /* Logo teal: small text and icons on light backgrounds */
+  --color-lagoon-600: #08707f;
+  --color-lagoon-700: #075a66;
+  --color-lagoon-800: #06464f;
+  /* Cool off-white section backgrounds and borders */
+  --color-mist: #f3faf9;
+  --color-mist-200: #d9eae8;
+  --color-ink: #10282c;
+  --color-slate-ink: #47595c;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-manrope), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(7 42 26 / 0.04), 0 12px 32px -12px rgb(7 42 26 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(7 42 26 / 0.05), 0 28px 60px -20px rgb(7 42 26 / 0.28);
+  --shadow-card: 0 1px 2px rgb(6 41 47 / 0.04), 0 12px 32px -12px rgb(6 41 47 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(6 41 47 / 0.05), 0 28px 60px -20px rgb(6 41 47 / 0.28);
 }
 
 @layer base {
@@ -49,8 +51,8 @@
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-gold-300); color: var(--color-forest-900); }
-  :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-leaf-300); color: var(--color-brand-900); }
+  :focus-visible { outline: 2px solid var(--color-leaf-500); outline-offset: 3px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -58,21 +60,25 @@
 }
 
 @layer components {
+  /* Headline highlight in the logo gradient; darker on light backgrounds so it stays readable */
+  .text-logo-gradient { background: linear-gradient(90deg, #067a8c, #23845a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .text-logo-gradient-light { background: linear-gradient(90deg, #3fc4cf, #8be26a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
   .container-x { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .container-x { padding-inline: 2rem; } }
 
   .eyebrow {
     display: inline-flex; align-items: center; gap: 0.6rem;
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--color-gold-600);
+    color: var(--color-lagoon-600);
   }
   .eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
-  .eyebrow-light { color: var(--color-gold-300); }
+  .eyebrow-light { color: var(--color-leaf-300); }
 
   .grid-lines {
     background-image:
-      linear-gradient(to right, rgb(15 77 46 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(15 77 46 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(10 79 89 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(10 79 89 / 0.06) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   .grid-lines-dark {
@@ -81,18 +87,18 @@
       linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
     background-size: 64px 64px;
   }
-  .dot-pattern { background-image: radial-gradient(rgb(201 162 39 / 0.4) 1.2px, transparent 1.2px); background-size: 14px 14px; }
+  .dot-pattern { background-image: radial-gradient(rgb(90 197 113 / 0.4) 1.2px, transparent 1.2px); background-size: 14px 14px; }
 
   .field {
     width: 100%; border-radius: 0.75rem; border: 1px solid var(--color-mist-200); background: #fff;
     padding: 0.8rem 1rem; font-size: 0.95rem; color: var(--color-ink);
     transition: border-color .2s, box-shadow .2s;
   }
-  .field::placeholder { color: #8c8a82; }
-  .field:focus { outline: none; border-color: var(--color-gold-500); box-shadow: 0 0 0 4px rgb(201 162 39 / 0.18); }
-  .label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--color-forest-800); margin-bottom: 0.4rem; }
+  .field::placeholder { color: #7d8f91; }
+  .field:focus { outline: none; border-color: var(--color-leaf-500); box-shadow: 0 0 0 4px rgb(90 197 113 / 0.18); }
+  .label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--color-brand-800); margin-bottom: 0.4rem; }
 
-  .prose-legal h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: .75rem; color: var(--color-forest-800); }
+  .prose-legal h2 { font-size: 1.35rem; font-weight: 700; margin-top: 2.25rem; margin-bottom: .75rem; color: var(--color-brand-800); }
   .prose-legal p, .prose-legal li { color: var(--color-slate-ink); line-height: 1.75; margin-bottom: .75rem; }
   .prose-legal ul { list-style: disc; padding-left: 1.25rem; }
 }

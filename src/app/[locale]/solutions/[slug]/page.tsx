@@ -101,7 +101,7 @@ export default async function DivisionPage({ params }: Props) {
       <nav aria-label={d.title} className="sticky top-[72px] z-30 border-b border-mist-200 bg-white/90 backdrop-blur-xl">
         <div className="container-x flex gap-1 overflow-x-auto py-3 [scrollbar-width:none]">
           {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-forest-800 transition-colors hover:bg-mist">{s.label}</a>
+            <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full px-4 py-2 text-sm font-semibold text-brand-800 transition-colors hover:bg-mist">{s.label}</a>
           ))}
         </div>
       </nav>
@@ -113,10 +113,10 @@ export default async function DivisionPage({ params }: Props) {
             <SectionHeading eyebrow={p.overview} title={d.tagline} />
             <Reveal delay={0.1}><p className="mt-6 text-lg leading-relaxed text-slate-ink">{d.intro}</p></Reveal>
             <Reveal delay={0.15} className="mt-8 flex gap-4 rounded-2xl bg-mist p-6">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-forest-700 text-gold-300"><Users className="h-5 w-5" /></span>
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-700 text-leaf-300"><Users className="h-5 w-5" /></span>
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-600">{p.whoWeServe}</p>
-                <p className="mt-1.5 font-medium leading-relaxed text-forest-900">{d.whoWeServe}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.16em] text-lagoon-600">{p.whoWeServe}</p>
+                <p className="mt-1.5 font-medium leading-relaxed text-brand-900">{d.whoWeServe}</p>
               </div>
             </Reveal>
           </div>
@@ -132,9 +132,9 @@ export default async function DivisionPage({ params }: Props) {
           <SectionHeading eyebrow={r.commission.eyebrow} title={r.commission.title} />
           <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {d.services.map((s) => (
-              <StaggerItem key={s.title} className="rounded-[22px] bg-white p-7 ring-1 ring-forest-900/5">
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-forest-700 text-gold-300"><Icon name={d.icon} className="h-5 w-5" /></span>
-                <h3 className="mt-5 font-display text-lg font-bold text-forest-900">{s.title}</h3>
+              <StaggerItem key={s.title} className="rounded-[22px] bg-white p-7 ring-1 ring-brand-900/5">
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-700 text-leaf-300"><Icon name={d.icon} className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-display text-lg font-bold text-brand-900">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-ink">{s.description}</p>
               </StaggerItem>
             ))}
@@ -150,8 +150,8 @@ export default async function DivisionPage({ params }: Props) {
             <ol className={`mt-12 grid gap-4 ${d.focus.items.length > 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
               {d.focus.items.map((it, i) => (
                 <Reveal key={it.title} delay={i * 0.05} className="rounded-2xl border border-mist-200 p-6">
-                  <span className="font-display text-sm font-extrabold text-gold-600">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 font-display text-lg font-bold text-forest-900">{it.title}</h3>
+                  <span className="font-display text-sm font-extrabold text-lagoon-600">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 font-display text-lg font-bold text-brand-900">{it.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-ink">{it.body}</p>
                 </Reveal>
               ))}
@@ -162,7 +162,7 @@ export default async function DivisionPage({ params }: Props) {
       )}
 
       {/* What you receive */}
-      <section id="receive" className="scroll-mt-36 bg-forest-900 py-20 text-white lg:py-24">
+      <section id="receive" className="scroll-mt-36 bg-brand-900 py-20 text-white lg:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <SectionHeading dark eyebrow={r.receive.eyebrow} title={r.receive.title} />
@@ -171,7 +171,7 @@ export default async function DivisionPage({ params }: Props) {
           <ul className="grid gap-3">
             {d.deliverables.map((x, i) => (
               <Reveal key={x} delay={i * 0.05} className="flex items-center gap-4 rounded-2xl bg-white/[0.06] px-5 py-4 ring-1 ring-white/10">
-                <FileCheck2 className="h-5 w-5 shrink-0 text-gold-300" />
+                <FileCheck2 className="h-5 w-5 shrink-0 text-leaf-300" />
                 <span className="font-semibold">{x}</span>
               </Reveal>
             ))}
@@ -186,8 +186,8 @@ export default async function DivisionPage({ params }: Props) {
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {d.extras.map((x, i) => (
                 <Reveal key={x.title} delay={i * 0.08} className="rounded-2xl border border-mist-200 p-7">
-                  <span className="block h-1 w-10 rounded bg-gold-500" />
-                  <h3 className="mt-5 font-display text-lg font-bold text-forest-900">{x.title}</h3>
+                  <span className="block h-1 w-10 rounded bg-leaf-500" />
+                  <h3 className="mt-5 font-display text-lg font-bold text-brand-900">{x.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-ink">{x.body}</p>
                 </Reveal>
               ))}
@@ -199,14 +199,14 @@ export default async function DivisionPage({ params }: Props) {
       {d.key === "DIASPORA" && (
         <section className="pb-20">
           <div className="container-x grid gap-6 lg:grid-cols-2">
-            <Reveal className="rounded-[28px] bg-forest-800 p-10 text-white">
+            <Reveal className="rounded-[28px] bg-brand-800 p-10 text-white">
               <h2 className="font-display text-2xl font-extrabold">{r.diasporaInvite.title}</h2>
               <p className="mt-3 text-white/70">{r.diasporaInvite.body}</p>
               <div className="mt-7"><ButtonLink href="#inquire">{d.cta.primary}</ButtonLink></div>
             </Reveal>
-            <Reveal delay={0.1} className="rounded-[28px] border-2 border-dashed border-gold-500/40 bg-mist p-10">
-              <span className="inline-flex rounded-full bg-gold-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-gold-800">{p.initiativeBadge}</span>
-              <h2 className="mt-4 font-display text-xl font-extrabold text-forest-900">{p.initiativeTitle}</h2>
+            <Reveal delay={0.1} className="rounded-[28px] border-2 border-dashed border-leaf-500/40 bg-mist p-10">
+              <span className="inline-flex rounded-full bg-leaf-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-lagoon-800">{p.initiativeBadge}</span>
+              <h2 className="mt-4 font-display text-xl font-extrabold text-brand-900">{p.initiativeTitle}</h2>
               <p className="mt-3 text-sm text-slate-ink">{p.initiativeBody}</p>
               <div className="mt-6"><ButtonLink href="/contact?type=DIASPORA" variant="outline">{p.registerInterest}</ButtonLink></div>
             </Reveal>
@@ -229,14 +229,14 @@ export default async function DivisionPage({ params }: Props) {
             <SectionHeading eyebrow={p.getStarted} title={d.cta.primary} intro={p.getStartedIntro} />
             <ul className="mt-8 space-y-2.5">
               {d.deliverables.slice(0, 3).map((x) => (
-                <li key={x} className="flex items-start gap-2.5 text-sm font-medium text-forest-900"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />{x}</li>
+                <li key={x} className="flex items-start gap-2.5 text-sm font-medium text-brand-900"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-lagoon-600" />{x}</li>
               ))}
             </ul>
             <div className="mt-10 space-y-3">
-              <p className="text-sm font-bold uppercase tracking-wider text-forest-700">{p.otherDivisions}</p>
+              <p className="text-sm font-bold uppercase tracking-wider text-brand-700">{p.otherDivisions}</p>
               {others.map((o) => (
-                <Link key={o.slug} href={`/solutions/${o.slug}`} className="group flex items-center justify-between rounded-xl bg-white px-5 py-4 text-sm font-semibold text-forest-900 ring-1 ring-forest-900/5 transition-colors hover:bg-forest-700 hover:text-white">
-                  <span className="flex items-center gap-3"><Icon name={o.icon} className="h-4 w-4 text-gold-600 group-hover:text-gold-300" />{o.title}</span>
+                <Link key={o.slug} href={`/solutions/${o.slug}`} className="group flex items-center justify-between rounded-xl bg-white px-5 py-4 text-sm font-semibold text-brand-900 ring-1 ring-brand-900/5 transition-colors hover:bg-brand-700 hover:text-white">
+                  <span className="flex items-center gap-3"><Icon name={o.icon} className="h-4 w-4 text-lagoon-600 group-hover:text-leaf-300" />{o.title}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               ))}

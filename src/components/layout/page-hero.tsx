@@ -9,19 +9,19 @@ export function PageHero({
   homeLabel?: string; eyebrow: string; title: string; intro?: string; image: string; crumbs?: { label: string; href?: string }[]; highlight?: string[]; children?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-forest-900 pb-20 pt-[150px] text-white lg:pb-28 lg:pt-[200px]">
+    <section className="relative overflow-hidden bg-brand-900 pb-20 pt-[150px] text-white lg:pb-28 lg:pt-[200px]">
       <Image src={image} alt="" fill priority sizes="100vw" className="object-cover opacity-30" />
-      <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-900/90 to-forest-900/40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-900/90 to-brand-900/40" />
       <div className="grid-lines-dark absolute inset-0" />
-      <div className="pointer-events-none absolute -right-[12%] top-0 hidden h-full w-[34%] -skew-x-[14deg] border-l-[8px] border-gold-500/70 bg-gold-500/[0.07] lg:block" />
+      <div className="pointer-events-none absolute -right-[12%] top-0 hidden h-full w-[34%] -skew-x-[14deg] border-l-[8px] border-leaf-500/70 bg-leaf-500/[0.07] lg:block" />
 
       <div className="container-x relative">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/60">
-          <Link href="/" className="hover:text-gold-300">{homeLabel}</Link>
+          <Link href="/" className="hover:text-leaf-300">{homeLabel}</Link>
           {crumbs.map((c) => (
             <span key={c.label} className="flex items-center gap-2">
               <ChevronRight className="h-3.5 w-3.5" />
-              {c.href ? <Link href={c.href} className="hover:text-gold-300">{c.label}</Link> : <span className="text-gold-300">{c.label}</span>}
+              {c.href ? <Link href={c.href} className="hover:text-leaf-300">{c.label}</Link> : <span className="text-leaf-300">{c.label}</span>}
             </span>
           ))}
         </nav>

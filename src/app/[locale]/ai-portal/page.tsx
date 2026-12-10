@@ -28,8 +28,8 @@ export default async function AiPortalPage({ params }: LocaleParams) {
         <ButtonLink href="#waitlist" variant="outline-light">{a.waitlist}</ButtonLink>
       </PageHero>
 
-      <div className="bg-gold-500">
-        <div className="container-x flex flex-wrap items-center justify-center gap-3 py-4 text-center text-sm font-bold text-forest-950">
+      <div className="bg-leaf-500">
+        <div className="container-x flex flex-wrap items-center justify-center gap-3 py-4 text-center text-sm font-bold text-brand-950">
           <Clock className="h-4 w-4" /> {a.comingSoon}
         </div>
       </div>
@@ -42,8 +42,8 @@ export default async function AiPortalPage({ params }: LocaleParams) {
               const I = icons[i];
               return (
                 <StaggerItem key={title} className="rounded-[24px] border border-mist-200 p-8">
-                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-forest-700 text-gold-300"><I className="h-6 w-6" /></span>
-                  <h3 className="mt-6 font-display text-xl font-bold text-forest-900">{title}</h3>
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-700 text-leaf-300"><I className="h-6 w-6" /></span>
+                  <h3 className="mt-6 font-display text-xl font-bold text-brand-900">{title}</h3>
                   <p className="mt-2 leading-relaxed text-slate-ink">{body}</p>
                 </StaggerItem>
               );
@@ -56,11 +56,11 @@ export default async function AiPortalPage({ params }: LocaleParams) {
         <div className="container-x grid gap-8 lg:grid-cols-[1.25fr_1fr]">
           <div id="demo" className="scroll-mt-28 rounded-[28px] bg-white p-7 shadow-card sm:p-10">
             <p className="eyebrow">{r.demoTitle}</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-900">{a.demoTitle}</h2>
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-brand-900">{a.demoTitle}</h2>
             <p className="mt-3 text-slate-ink">{r.demoBody}</p>
             <div className="mt-8"><InquiryForm defaultType="AI_DEMO" lockType defaultService={tech.title} submitLabel={a.demo} compact /></div>
           </div>
-          <div id="waitlist" className="h-fit scroll-mt-28 rounded-[28px] bg-forest-900 p-7 text-white sm:p-10">
+          <div id="waitlist" className="h-fit scroll-mt-28 rounded-[28px] bg-brand-900 p-7 text-white sm:p-10">
             <p className="eyebrow eyebrow-light">{r.waitlistTitle}</p>
             <h2 className="mt-3 font-display text-3xl font-extrabold">{a.waitlistTitle}</h2>
             <p className="mt-3 text-white/70">{r.waitlistBody}</p>

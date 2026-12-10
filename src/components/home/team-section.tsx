@@ -21,19 +21,19 @@ export function TeamSection({ members, t }: { members: TeamItem[] } & Pick<I18nP
                 {m.imageUrl ? (
                   <Image src={m.imageUrl} alt={`${t.team.portraitOf} ${m.name}`} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover grayscale-[30%] transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0" />
                 ) : (
-                  <div className="grid h-full place-items-center text-forest-700/30"><UserRound className="h-24 w-24" /></div>
+                  <div className="grid h-full place-items-center text-brand-700/30"><UserRound className="h-24 w-24" /></div>
                 )}
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-forest-950/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-brand-950/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 {m.linkedinUrl && (
                   <a href={m.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={`${m.name} ${t.team.onLinkedIn}`}
-                    className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-gold-500 text-forest-950 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100">
+                    className="absolute bottom-4 right-4 grid h-11 w-11 translate-y-3 place-items-center rounded-full bg-leaf-500 text-brand-950 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 focus:translate-y-0 focus:opacity-100">
                     <LinkedInIcon className="h-4 w-4" />
                   </a>
                 )}
               </div>
               <div className="mt-5">
-                <h3 className="font-display text-lg font-bold text-forest-900">{m.name}</h3>
-                <p className="text-sm font-semibold text-gold-600">{m.role}</p>
+                <h3 className="font-display text-lg font-bold text-brand-900">{m.name}</h3>
+                <p className="text-sm font-semibold text-lagoon-600">{m.role}</p>
                 {m.bio && <p className="mt-2 line-clamp-3 text-sm text-slate-ink">{m.bio}</p>}
               </div>
             </StaggerItem>

@@ -14,7 +14,7 @@ export default async function TestimonialsAdmin() {
         {rows.map((t) => (
           <Card key={t.id} className="flex flex-wrap items-start gap-4">
             <div className="min-w-0 flex-1">
-              <Link href={`/admin/testimonials/${t.id}`} className="font-semibold text-forest-900 hover:underline">{t.authorName}{t.company && `, ${t.company}`}</Link>
+              <Link href={`/admin/testimonials/${t.id}`} className="font-semibold text-brand-900 hover:underline">{t.authorName}{t.company && `, ${t.company}`}</Link>
               <p className="mt-1 line-clamp-2 text-sm text-slate-ink">“{t.quote}”</p>
             </div>
             <div className="flex items-center gap-2">

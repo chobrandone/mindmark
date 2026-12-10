@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   return { title: t.meta.privacyTitle, alternates: alternatesFor(locale, "/privacy-policy") };
 }
 
-const a = "font-semibold text-forest-700 underline";
+const a = "font-semibold text-brand-700 underline";
 
 export default async function PrivacyPage({ params }: LocaleParams) {
   const { locale, t } = await getI18n(params);

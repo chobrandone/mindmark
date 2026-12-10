@@ -33,9 +33,9 @@ const from = () => process.env.MAIL_FROM ?? "Mind Mark International <no-reply@l
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function layout(title: string, bodyHtml: string) {
-  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0d1a13">
-  <div style="background:#0f4d2e;color:#fff;padding:20px 24px;border-radius:12px 12px 0 0;font-weight:800;letter-spacing:1px">MIND MARK <span style="color:#e5c878;font-size:11px;letter-spacing:3px">INTERNATIONAL</span></div>
-  <div style="border:1px solid #e6ece8;border-top:0;padding:24px;border-radius:0 0 12px 12px">
+  return `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#10282c">
+  <div style="background:#ffffff;border:1px solid #d9eae8;border-bottom:4px solid #40b984;padding:20px 24px;border-radius:12px 12px 0 0"><img src="${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/logo.png" alt="Mind Mark International" width="140" style="display:block;color:#06292f;font-weight:800;font-size:18px"></div>
+  <div style="border:1px solid #d9eae8;border-top:0;padding:24px;border-radius:0 0 12px 12px">
     <h2 style="margin:0 0 12px;font-size:20px">${esc(title)}</h2>${bodyHtml}
   </div></div>`;
 }
@@ -90,7 +90,7 @@ export async function notifyLead(opts: {
   const tasks: Promise<unknown>[] = [];
   const tx = getTransporter();
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-  const rows = Object.entries(opts.summary).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#4a5a51">${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join("");
+  const rows = Object.entries(opts.summary).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#47595c">${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join("");
 
   if (tx && process.env.TEAM_NOTIFY_EMAIL && (await rateLimit("mail:team", 60, HOUR)).ok) {
     tasks.push(tx.sendMail({

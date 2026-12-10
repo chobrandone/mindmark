@@ -12,8 +12,8 @@ export default async function EditTeamMember({ params }: { params: Promise<{ id:
   if (id !== "new" && !item) notFound();
   return (
     <>
-      <Link href="/admin/team" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All team members</Link>
-      <h1 className="mb-8 font-display text-3xl font-extrabold text-forest-900">{item ? "Edit team member" : "Add team member"}</h1>
+      <Link href="/admin/team" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All team members</Link>
+      <h1 className="mb-8 font-display text-3xl font-extrabold text-brand-900">{item ? "Edit team member" : "Add team member"}</h1>
       <TeamForm item={item} />
     </>
   );

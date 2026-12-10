@@ -83,7 +83,7 @@ Each division's services ("what you can commission"), sample deliverables ("what
 ## Not yet done (needs client input)
 
 - Professional review of the French translation (written in-house; a native business-French reviewer should proofread before launch).
-- Final logo file, confirmed email/phone/WhatsApp/social handles.
+- Confirmed email/phone/WhatsApp/social handles.
 - Real project case studies (with client permission) in Admin → Projects.
 - Legal review of Privacy Policy, Terms, Cookie Policy (pages carry a "draft for review" banner).
 - Licensed corporate photography (currently Unsplash placeholders).

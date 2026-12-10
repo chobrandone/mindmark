@@ -19,7 +19,7 @@ export function TeamForm({ item }: { item: TeamMember | null }) {
         <ImageField defaultValue={item?.imageUrl} />
       </Card>
       <Card className="grid gap-5">
-        <h2 className="font-display font-bold text-forest-900">Français <span className="text-sm font-normal text-slate-ink">(optional)</span></h2>
+        <h2 className="font-display font-bold text-brand-900">Français <span className="text-sm font-normal text-slate-ink">(optional)</span></h2>
         <Field label="Fonction" name="roleFr" defaultValue={item?.roleFr} />
         <TextArea label="Biographie courte" name="bioFr" defaultValue={item?.bioFr} />
       </Card>

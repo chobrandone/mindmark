@@ -54,11 +54,11 @@ export default async function AboutPage({ params }: LocaleParams) {
             { Icon: Eye, title: t.homeAbout.visionTitle, body: t.homeAbout.vision },
             { Icon: HeartHandshake, title: a.commitmentTitle, body: a.commitment },
           ].map(({ Icon, title, body }, i) => (
-            <Reveal key={title} delay={i * 0.1} className={`group rounded-[24px] p-9 transition-all duration-500 hover:-translate-y-1 ${i === 1 ? "bg-forest-700 text-white" : "bg-white shadow-card"}`}>
-              <span className={`grid h-14 w-14 place-items-center rounded-2xl ${i === 1 ? "bg-gold-500 text-forest-950" : "bg-gold-500/10 text-gold-600"}`}>
+            <Reveal key={title} delay={i * 0.1} className={`group rounded-[24px] p-9 transition-all duration-500 hover:-translate-y-1 ${i === 1 ? "bg-brand-700 text-white" : "bg-white shadow-card"}`}>
+              <span className={`grid h-14 w-14 place-items-center rounded-2xl ${i === 1 ? "bg-leaf-500 text-brand-950" : "bg-leaf-500/10 text-lagoon-600"}`}>
                 <Icon className="h-7 w-7" strokeWidth={1.5} />
               </span>
-              <h2 className={`mt-7 font-display text-2xl font-bold ${i === 1 ? "text-white" : "text-forest-900"}`}>{title}</h2>
+              <h2 className={`mt-7 font-display text-2xl font-bold ${i === 1 ? "text-white" : "text-brand-900"}`}>{title}</h2>
               <p className={`mt-3 leading-relaxed ${i === 1 ? "text-white/75" : "text-slate-ink"}`}>{body}</p>
             </Reveal>
           ))}
@@ -70,9 +70,9 @@ export default async function AboutPage({ params }: LocaleParams) {
           <SectionHeading align="center" eyebrow={a.valuesEyebrow} title={a.valuesTitle} highlight={a.valuesHighlight} />
           <Stagger className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {c.coreValues.map((v, i) => (
-              <StaggerItem key={v.title} className="group relative overflow-hidden rounded-2xl border border-mist-200 p-8 transition-colors duration-500 hover:border-transparent hover:bg-forest-800">
-                <span className="font-display text-5xl font-extrabold text-mist-200 transition-colors group-hover:text-gold-500/30">0{i + 1}</span>
-                <h3 className="mt-4 font-display text-xl font-bold text-forest-900 transition-colors group-hover:text-white">{v.title}</h3>
+              <StaggerItem key={v.title} className="group relative overflow-hidden rounded-2xl border border-mist-200 p-8 transition-colors duration-500 hover:border-transparent hover:bg-brand-800">
+                <span className="font-display text-5xl font-extrabold text-mist-200 transition-colors group-hover:text-leaf-500/30">0{i + 1}</span>
+                <h3 className="mt-4 font-display text-xl font-bold text-brand-900 transition-colors group-hover:text-white">{v.title}</h3>
                 <p className="mt-2 text-slate-ink transition-colors group-hover:text-white/70">{v.body}</p>
               </StaggerItem>
             ))}
@@ -86,7 +86,7 @@ export default async function AboutPage({ params }: LocaleParams) {
 
       <section className="pb-8">
         <div className="container-x flex flex-col items-center gap-6 text-center">
-          <p className="font-display text-2xl font-bold text-forest-900">{a.exploreLine}</p>
+          <p className="font-display text-2xl font-bold text-brand-900">{a.exploreLine}</p>
           <ButtonLink href="/solutions">{t.common.exploreSolutions}</ButtonLink>
         </div>
       </section>

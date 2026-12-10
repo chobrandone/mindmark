@@ -5,6 +5,12 @@
 import { PrismaClient } from "@prisma/client";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+// Another local project may be using this port: never test (or post forms to) a different site.
+const home = await fetch(BASE + "/").then((r) => r.text()).catch(() => "");
+if (!home.includes("Mind Mark International")) {
+  console.error(`${BASE} is not the Mind Mark website. Start it, or set BASE_URL to its address.`);
+  process.exit(1);
+}
 const TEST_DOMAIN = "@smoke-test.example";
 const results = [];
 const ok = (name, pass, detail = "") => { results.push({ name, pass, detail }); console.log(`${pass ? "PASS" : "FAIL"}  ${name}${detail ? `  — ${detail}` : ""}`); };

@@ -36,8 +36,8 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Pr
     <>
       <AdminHeader title="Leads & Inquiries" description="Every website form submission is captured here. Track status, add notes, and schedule follow-ups." />
       <div className="mb-5 flex flex-wrap items-center gap-2">
-        <Link href="/admin/inquiries" className={`rounded-full px-4 py-2 text-sm font-semibold ${!spam ? "bg-forest-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Leads</Link>
-        <Link href="/admin/inquiries?spam=1" className={`rounded-full px-4 py-2 text-sm font-semibold ${spam ? "bg-forest-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Spam ({spamCount})</Link>
+        <Link href="/admin/inquiries" className={`rounded-full px-4 py-2 text-sm font-semibold ${!spam ? "bg-brand-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Leads</Link>
+        <Link href="/admin/inquiries?spam=1" className={`rounded-full px-4 py-2 text-sm font-semibold ${spam ? "bg-brand-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Spam ({spamCount})</Link>
         {spam && spamCount > 0 && <EmptySpam count={spamCount} />}
         {spam && <p className="w-full text-sm text-slate-ink">Held back automatically; no emails were sent. Check it now and then: open a message and choose “Not spam” to move it to your leads.</p>}
       </div>
@@ -56,8 +56,8 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Pr
             <option value="">All types</option>
             {Object.entries(inquiryTypeLabel).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
-          <button className="rounded-xl bg-forest-700 px-5 text-sm font-bold text-white">Filter</button>
-          <a download href="/api/admin/export/inquiries" className="inline-flex items-center justify-center gap-2 rounded-xl border border-mist-200 px-4 py-3 text-sm font-semibold text-forest-800 hover:bg-mist"><Download className="h-4 w-4" /> CSV</a>
+          <button className="rounded-xl bg-brand-700 px-5 text-sm font-bold text-white">Filter</button>
+          <a download href="/api/admin/export/inquiries" className="inline-flex items-center justify-center gap-2 rounded-xl border border-mist-200 px-4 py-3 text-sm font-semibold text-brand-800 hover:bg-mist"><Download className="h-4 w-4" /> CSV</a>
         </form>
       </Card>
 
@@ -71,11 +71,11 @@ export default async function InquiriesPage({ searchParams }: { searchParams: Pr
               <tr key={r.id} className="hover:bg-mist/60">
                 <td className="whitespace-nowrap px-5 py-3 text-slate-ink">{fmtDate(r.createdAt)}</td>
                 <td className="px-5 py-3">
-                  <Link href={`/admin/inquiries/${r.id}`} className="font-semibold text-forest-900 hover:underline">{r.fullName}</Link>
+                  <Link href={`/admin/inquiries/${r.id}`} className="font-semibold text-brand-900 hover:underline">{r.fullName}</Link>
                   <span className="block text-xs text-slate-ink">{r.email}{r.company ? ` · ${r.company}` : ""}</span>
                   {r.spamReason && <span className="block text-xs text-red-700">{r.spamReason}</span>}
                 </td>
-                <td className="px-5 py-3">{inquiryTypeLabel[r.type]}{r.locale === "fr" && <span className="ml-2 rounded bg-mist-200 px-1.5 py-0.5 text-[0.65rem] font-bold text-forest-800">FR</span>}</td>
+                <td className="px-5 py-3">{inquiryTypeLabel[r.type]}{r.locale === "fr" && <span className="ml-2 rounded bg-mist-200 px-1.5 py-0.5 text-[0.65rem] font-bold text-brand-800">FR</span>}</td>
                 <td className="px-5 py-3 text-slate-ink">{r.service ?? "—"}</td>
                 <td className="px-5 py-3"><Badge tone={inquiryStatusTone[r.status]}>{inquiryStatusLabel[r.status]}</Badge></td>
               </tr>

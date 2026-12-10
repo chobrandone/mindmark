@@ -20,7 +20,7 @@ export function NewsletterForm() {
 
   if (state === "done") {
     return (
-      <p className="flex items-center gap-3 rounded-full bg-gold-500/15 px-6 py-4 text-sm font-semibold text-gold-300" role="status">
+      <p className="flex items-center gap-3 rounded-full bg-leaf-500/15 px-6 py-4 text-sm font-semibold text-leaf-300" role="status">
         <Check className="h-5 w-5" /> {t.newsletter.success}
       </p>
     );
@@ -28,18 +28,18 @@ export function NewsletterForm() {
 
   return (
     <form onFocus={guard.arm} onSubmit={onSubmit} className="w-full max-w-md">
-      <div className="flex rounded-full bg-white/5 p-1.5 ring-1 ring-white/15 focus-within:ring-gold-400">
+      <div className="flex rounded-full bg-white/5 p-1.5 ring-1 ring-white/15 focus-within:ring-leaf-400">
         <label htmlFor="nl-email" className="sr-only">{t.newsletter.label}</label>
         <input id="nl-email" name="email" type="email" required placeholder={t.newsletter.placeholder} autoComplete="email"
           className="min-w-0 flex-1 bg-transparent px-4 text-sm text-white placeholder:text-white/40 focus:outline-none" />
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
         <button type="submit" disabled={state === "loading"}
-          className="inline-flex items-center gap-2 rounded-full bg-gold-500 px-5 py-3 text-sm font-bold text-forest-950 transition-colors hover:bg-gold-400 disabled:opacity-60">
+          className="inline-flex items-center gap-2 rounded-full bg-leaf-500 px-5 py-3 text-sm font-bold text-brand-950 transition-colors hover:bg-leaf-400 disabled:opacity-60">
           {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <>{t.newsletter.subscribe} <ArrowRight className="h-4 w-4" /></>}
         </button>
       </div>
       <label className="mt-3 flex items-start gap-2 px-2 text-xs text-white/55">
-        <input type="checkbox" name="consent" required className="mt-0.5 accent-gold-500" />
+        <input type="checkbox" name="consent" required className="mt-0.5 accent-lagoon-600" />
         <span>{t.newsletter.consent} <Link href="/privacy-policy" className="underline hover:text-white">{t.newsletter.privacy}</Link>.</span>
       </label>
       {guard.shield}

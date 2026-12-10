@@ -26,10 +26,10 @@ export default async function BookingsAdmin({ searchParams }: { searchParams: Pr
       <AdminHeader title="Consultations" description={`Booking requests from the website. Times shown in ${settings.timezone}. Confirming or cancelling emails the client a calendar update (when email is configured).`} />
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
-          <Link href="/admin/bookings" className={`rounded-full px-4 py-2 text-sm font-semibold ${!past ? "bg-forest-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Upcoming</Link>
-          <Link href="/admin/bookings?view=past" className={`rounded-full px-4 py-2 text-sm font-semibold ${past ? "bg-forest-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Past</Link>
+          <Link href="/admin/bookings" className={`rounded-full px-4 py-2 text-sm font-semibold ${!past ? "bg-brand-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Upcoming</Link>
+          <Link href="/admin/bookings?view=past" className={`rounded-full px-4 py-2 text-sm font-semibold ${past ? "bg-brand-700 text-white" : "bg-white ring-1 ring-mist-200"}`}>Past</Link>
         </div>
-        <Link href="/admin/bookings/settings" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-forest-800 ring-1 ring-mist-200 hover:bg-mist"><Settings className="h-4 w-4" /> Availability settings</Link>
+        <Link href="/admin/bookings/settings" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-800 ring-1 ring-mist-200 hover:bg-mist"><Settings className="h-4 w-4" /> Availability settings</Link>
       </div>
       <Card className="overflow-x-auto !p-0">
         <table className="w-full min-w-[720px] text-left text-sm">
@@ -39,9 +39,9 @@ export default async function BookingsAdmin({ searchParams }: { searchParams: Pr
           <tbody className="divide-y divide-mist-200">
             {rows.map((b) => (
               <tr key={b.id} className="hover:bg-mist/60">
-                <td className="whitespace-nowrap px-5 py-3 font-medium text-forest-900">{fmt.format(b.startsAt)}</td>
+                <td className="whitespace-nowrap px-5 py-3 font-medium text-brand-900">{fmt.format(b.startsAt)}</td>
                 <td className="px-5 py-3">
-                  <Link href={`/admin/bookings/${b.id}`} className="font-semibold text-forest-900 hover:underline">{b.fullName}</Link>
+                  <Link href={`/admin/bookings/${b.id}`} className="font-semibold text-brand-900 hover:underline">{b.fullName}</Link>
                   <span className="block text-xs text-slate-ink">{b.email}{b.company ? ` · ${b.company}` : ""}{b.locale === "fr" ? " · FR" : ""}</span>
                 </td>
                 <td className="px-5 py-3">{b.meetingType.replace("_", " ").toLowerCase()}</td>

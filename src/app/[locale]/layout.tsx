@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0f4d2e" };
+export const viewport: Viewport = { themeColor: "#06292f" };
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode } & LocaleParams) {
   const { locale, t, c } = await getI18n(params);
@@ -40,6 +40,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     slogan: c.site.tagline,
     description: c.site.description,
     url: siteUrl,
+    logo: `${siteUrl}/logo.png`,
     areaServed: ["Africa", "Europe", "North America", "South America"],
     knowsLanguage: ["en", "fr"],
   };
@@ -48,7 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} className={fontVars}>
       <body>
         <I18nProvider value={{ locale, t, c, bookingEnabled }}>
-          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold-500 focus:px-4 focus:py-2 focus:text-forest-950">
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-leaf-500 focus:px-4 focus:py-2 focus:text-brand-950">
             {t.common.skip}
           </a>
           <Header />

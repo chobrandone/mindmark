@@ -73,26 +73,26 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
   if (state === "done") {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center rounded-[28px] bg-white px-6 py-16 text-center shadow-card" role="status">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-forest-950"><CheckCircle2 className="h-8 w-8" /></span>
-        <h2 className="mt-6 font-display text-2xl font-bold text-forest-900">{b.successTitle}</h2>
-        {slot && <p className="mt-3 font-semibold text-forest-700">{longFmt.format(new Date(slot))} ({tz})</p>}
+        <span className="grid h-16 w-16 place-items-center rounded-full bg-leaf-500 text-brand-950"><CheckCircle2 className="h-8 w-8" /></span>
+        <h2 className="mt-6 font-display text-2xl font-bold text-brand-900">{b.successTitle}</h2>
+        {slot && <p className="mt-3 font-semibold text-brand-700">{longFmt.format(new Date(slot))} ({tz})</p>}
         <p className="mt-3 max-w-md text-slate-ink">{b.successBody}</p>
       </motion.div>
     );
   }
 
   return (
-    <div className="overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-forest-900/5">
+    <div className="overflow-hidden rounded-[28px] bg-white shadow-card ring-1 ring-brand-900/5">
       <div className="grid lg:grid-cols-[1.1fr_1fr]">
         {/* Step 1: date */}
         <div className="border-b border-mist-200 p-6 sm:p-8 lg:border-b-0 lg:border-r">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-600"><span className="grid h-6 w-6 place-items-center rounded-full bg-gold-500 text-[0.7rem] text-forest-950">1</span>{b.step1}</p>
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-lagoon-600"><span className="grid h-6 w-6 place-items-center rounded-full bg-leaf-500 text-[0.7rem] text-brand-950">1</span>{b.step1}</p>
           <div className="mt-5 flex items-center justify-between">
             <button type="button" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))} disabled={!canGoBack}
-              className="grid h-10 w-10 place-items-center rounded-full bg-mist text-forest-800 disabled:opacity-30" aria-label={b.prevMonth}><ChevronLeft className="h-5 w-5" /></button>
-            <p className="font-display text-lg font-bold capitalize text-forest-900">{new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(month)}</p>
+              className="grid h-10 w-10 place-items-center rounded-full bg-mist text-brand-800 disabled:opacity-30" aria-label={b.prevMonth}><ChevronLeft className="h-5 w-5" /></button>
+            <p className="font-display text-lg font-bold capitalize text-brand-900">{new Intl.DateTimeFormat(loc, { month: "long", year: "numeric" }).format(month)}</p>
             <button type="button" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
-              className="grid h-10 w-10 place-items-center rounded-full bg-mist text-forest-800" aria-label={b.nextMonth}><ChevronRight className="h-5 w-5" /></button>
+              className="grid h-10 w-10 place-items-center rounded-full bg-mist text-brand-800" aria-label={b.nextMonth}><ChevronRight className="h-5 w-5" /></button>
           </div>
           <div className="mt-5 grid grid-cols-7 gap-1 text-center text-xs font-semibold uppercase text-slate-ink">
             {weekdayNames.map((w) => <span key={w} className="py-1">{w}</span>)}
@@ -114,21 +114,21 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
                   aria-label={new Intl.DateTimeFormat(loc, { dateStyle: "full" }).format(date)}
                   className={clsx(
                     "relative aspect-square rounded-xl text-sm font-semibold transition-colors",
-                    selected ? "bg-forest-700 text-white" : open ? "bg-gold-500/10 text-forest-900 hover:bg-gold-500/25" : "text-slate-ink/40",
+                    selected ? "bg-brand-700 text-white" : open ? "bg-leaf-500/10 text-brand-900 hover:bg-leaf-500/25" : "text-slate-ink/40",
                   )}
                 >
                   {i + 1}
-                  {open && !selected && <span className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-gold-500" />}
+                  {open && !selected && <span className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-leaf-500" />}
                 </button>
               );
             })}
           </div>
-          <p className="mt-5 flex items-center gap-2 text-xs text-slate-ink"><Globe className="h-3.5 w-3.5 text-gold-600" /> {b.tzNote} <strong className="text-forest-800">{tz}</strong></p>
+          <p className="mt-5 flex items-center gap-2 text-xs text-slate-ink"><Globe className="h-3.5 w-3.5 text-lagoon-600" /> {b.tzNote} <strong className="text-brand-800">{tz}</strong></p>
         </div>
 
         {/* Step 2: time */}
         <div className="p-6 sm:p-8">
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-600"><span className="grid h-6 w-6 place-items-center rounded-full bg-gold-500 text-[0.7rem] text-forest-950">2</span>{b.step2}</p>
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-lagoon-600"><span className="grid h-6 w-6 place-items-center rounded-full bg-leaf-500 text-[0.7rem] text-brand-950">2</span>{b.step2}</p>
           <p className="mt-2 flex items-center gap-2 text-sm text-slate-ink"><Clock className="h-4 w-4" /> {slotMinutes} {b.duration}</p>
           <div className="mt-5 min-h-[180px]">
             {loading ? (
@@ -137,11 +137,11 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
               <p className="text-sm text-slate-ink">{Object.keys(slots).length ? b.pickDate : b.noSlots}</p>
             ) : (
               <>
-                <p className="mb-3 font-display font-bold capitalize text-forest-900">{new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${day}T12:00:00`))}</p>
+                <p className="mb-3 font-display font-bold capitalize text-brand-900">{new Intl.DateTimeFormat(loc, { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${day}T12:00:00`))}</p>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                   {(slots[day] ?? []).map((iso) => (
                     <button key={iso} type="button" onClick={() => setSlot(iso)} aria-pressed={slot === iso}
-                      className={clsx("rounded-xl border px-3 py-3 text-sm font-semibold transition-colors", slot === iso ? "border-forest-700 bg-forest-700 text-white" : "border-mist-200 text-forest-900 hover:border-gold-500")}>
+                      className={clsx("rounded-xl border px-3 py-3 text-sm font-semibold transition-colors", slot === iso ? "border-brand-700 bg-brand-700 text-white" : "border-mist-200 text-brand-900 hover:border-leaf-500")}>
                       {timeFmt.format(new Date(iso))}
                     </button>
                   ))}
@@ -162,10 +162,10 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
           >
             <div className="grid gap-5 p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-600"><span className="grid h-6 w-6 place-items-center rounded-full bg-gold-500 text-[0.7rem] text-forest-950">3</span>{b.step3}</p>
-                <p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-forest-900 ring-1 ring-forest-900/10">
-                  <CalendarCheck2 className="h-4 w-4 text-gold-600" /> {b.selected} <strong className="capitalize">{longFmt.format(new Date(slot))}</strong>
-                  <button type="button" onClick={() => setSlot(null)} className="ml-1 text-xs font-semibold text-gold-700 underline">{b.change}</button>
+                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-lagoon-600"><span className="grid h-6 w-6 place-items-center rounded-full bg-leaf-500 text-[0.7rem] text-brand-950">3</span>{b.step3}</p>
+                <p className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm text-brand-900 ring-1 ring-brand-900/10">
+                  <CalendarCheck2 className="h-4 w-4 text-lagoon-600" /> {b.selected} <strong className="capitalize">{longFmt.format(new Date(slot))}</strong>
+                  <button type="button" onClick={() => setSlot(null)} className="ml-1 text-xs font-semibold text-lagoon-700 underline">{b.change}</button>
                 </p>
               </div>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -196,14 +196,14 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
                 {errText("topic") && <p className="mt-1.5 text-xs text-red-600">{errText("topic")}</p>}
               </div>
               <label className="flex items-start gap-3 text-sm text-slate-ink">
-                <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-gold-600" />
-                <span>{f.consentBefore} <Link href="/privacy-policy" className="font-semibold text-forest-700 underline">{f.privacy}</Link>.</span>
+                <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-lagoon-600" />
+                <span>{f.consentBefore} <Link href="/privacy-policy" className="font-semibold text-brand-700 underline">{f.privacy}</Link>.</span>
               </label>
               {errText("consent") && <p className="-mt-3 text-xs text-red-600">{errText("consent")}</p>}
               {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
               {guard.shield}
           <button type="submit" disabled={state === "sending"}
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-500 hover:text-forest-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-brand-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-leaf-500 hover:text-brand-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
                 {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck2 className="h-4 w-4" />} {b.submit}
               </button>
             </div>

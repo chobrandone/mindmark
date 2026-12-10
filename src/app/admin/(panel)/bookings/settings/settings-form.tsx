@@ -18,8 +18,8 @@ export function SettingsForm({ s }: { s: S }) {
           <p className="label">Days open for consultations</p>
           <div className="flex flex-wrap gap-2">
             {days.map((d, i) => (
-              <label key={d} className="flex items-center gap-2 rounded-xl border border-mist-200 px-4 py-2.5 text-sm font-semibold text-forest-900">
-                <input type="checkbox" name="weekdays" value={i + 1} defaultChecked={s.weekdays.includes(i + 1)} className="accent-gold-600" /> {d}
+              <label key={d} className="flex items-center gap-2 rounded-xl border border-mist-200 px-4 py-2.5 text-sm font-semibold text-brand-900">
+                <input type="checkbox" name="weekdays" value={i + 1} defaultChecked={s.weekdays.includes(i + 1)} className="accent-lagoon-600" /> {d}
               </label>
             ))}
           </div>

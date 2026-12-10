@@ -12,8 +12,8 @@ export default async function EditFaq({ params }: { params: Promise<{ id: string
   if (id !== "new" && !item) notFound();
   return (
     <>
-      <Link href="/admin/faqs" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All FAQs</Link>
-      <h1 className="mb-8 font-display text-3xl font-extrabold text-forest-900">{item ? "Edit FAQ" : "New FAQ"}</h1>
+      <Link href="/admin/faqs" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All FAQs</Link>
+      <h1 className="mb-8 font-display text-3xl font-extrabold text-brand-900">{item ? "Edit FAQ" : "New FAQ"}</h1>
       <FaqForm item={item} />
     </>
   );

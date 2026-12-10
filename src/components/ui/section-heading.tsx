@@ -17,7 +17,7 @@ export function SectionHeading({
         as={as}
         text={title}
         highlight={highlight}
-        className={clsx("mt-4 text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[3.1rem]", dark ? "text-white" : "text-forest-900")}
+        className={clsx("mt-4 text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[3.1rem]", dark ? "text-white" : "text-brand-900")}
       />
       {intro && (
         <Reveal delay={0.15}>

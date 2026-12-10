@@ -19,7 +19,7 @@ export function TestimonialForm({ item }: { item: Testimonial | null }) {
         <ImageField defaultValue={item?.imageUrl} />
       </Card>
       <Card className="grid gap-5">
-        <h2 className="font-display font-bold text-forest-900">Français <span className="text-sm font-normal text-slate-ink">(optional)</span></h2>
+        <h2 className="font-display font-bold text-brand-900">Français <span className="text-sm font-normal text-slate-ink">(optional)</span></h2>
         <TextArea label="Citation (traduction approuvée par le client)" name="quoteFr" defaultValue={item?.quoteFr} rows={5} />
         <Field label="Fonction" name="authorRoleFr" defaultValue={item?.authorRoleFr} />
       </Card>

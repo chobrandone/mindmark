@@ -15,12 +15,12 @@ const cardMeta = [
 export function CtaSection({ t }: Pick<I18nProps, "t">) {
   return (
     <section className="relative px-4 pb-24 pt-4 sm:px-6 lg:pb-32">
-      <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[36px] bg-forest-800">
+      <div className="relative mx-auto max-w-[1360px] overflow-hidden rounded-[36px] bg-brand-800">
         <Image src={images.contact} alt="" fill sizes="100vw" className="object-cover opacity-25 mix-blend-luminosity" />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest-950 via-forest-900/90 to-forest-800/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-950 via-brand-900/90 to-brand-800/60" />
         <div className="grid-lines-dark absolute inset-0" />
-        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-gold-400/30 blur-[100px]" />
-        <div className="pointer-events-none absolute -right-[10%] top-0 hidden h-full w-[38%] -skew-x-[14deg] border-l-[10px] border-gold-500/70 bg-gold-500/10 lg:block" />
+        <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-leaf-400/30 blur-[100px]" />
+        <div className="pointer-events-none absolute -right-[10%] top-0 hidden h-full w-[38%] -skew-x-[14deg] border-l-[10px] border-leaf-500/70 bg-leaf-500/10 lg:block" />
 
         <div className="relative grid gap-12 px-6 py-16 sm:px-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:px-16 lg:py-24">
           <div>
@@ -40,9 +40,9 @@ export function CtaSection({ t }: Pick<I18nProps, "t">) {
               return (
                 <Reveal key={title} delay={0.15 * i}>
                   <Link href={href} className="group flex items-center gap-5 rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10 backdrop-blur transition-all duration-500 hover:translate-x-1 hover:bg-white hover:ring-white">
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gold-500 text-forest-950"><Icon className="h-6 w-6" /></span>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-leaf-500 text-brand-950"><Icon className="h-6 w-6" /></span>
                     <span>
-                      <span className="block font-display text-lg font-bold text-white transition-colors group-hover:text-forest-900">{title}</span>
+                      <span className="block font-display text-lg font-bold text-white transition-colors group-hover:text-brand-900">{title}</span>
                       <span className="block text-sm text-white/60 transition-colors group-hover:text-slate-ink">{body}</span>
                     </span>
                   </Link>

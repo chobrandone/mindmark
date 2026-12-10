@@ -9,7 +9,7 @@ export function InquiryEditor({ id, status, notes, followUpAt }: { id: string; s
   const { state, onSubmit, pending } = useActionForm(updateInquiry.bind(null, id), {});
   return (
     <Card className="h-fit">
-      <h2 className="font-display text-lg font-bold text-forest-900">Follow-up</h2>
+      <h2 className="font-display text-lg font-bold text-brand-900">Follow-up</h2>
       <form onSubmit={onSubmit} className="mt-5 grid gap-5">
         <Select label="Status" name="status" defaultValue={status} options={Object.entries(inquiryStatusLabel).map(([value, label]) => ({ value, label }))} />
         <div>

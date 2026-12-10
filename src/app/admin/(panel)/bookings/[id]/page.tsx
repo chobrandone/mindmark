@@ -23,26 +23,26 @@ export default async function BookingDetail({ params }: { params: Promise<{ id: 
   ];
   return (
     <>
-      <Link href="/admin/bookings" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All consultations</Link>
+      <Link href="/admin/bookings" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All consultations</Link>
       <div className="mb-8 flex flex-wrap items-center gap-4">
-        <h1 className="font-display text-3xl font-extrabold text-forest-900">{b.fullName}</h1>
+        <h1 className="font-display text-3xl font-extrabold text-brand-900">{b.fullName}</h1>
         <Badge tone={bookingStatusTone[b.status]}>{bookingStatusLabel[b.status]}</Badge>
       </div>
       <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
         <div className="space-y-6">
           <Card>
-            <h2 className="font-display text-lg font-bold text-forest-900">Topic</h2>
-            <p className="mt-3 whitespace-pre-line leading-relaxed text-forest-900">{b.topic}</p>
+            <h2 className="font-display text-lg font-bold text-brand-900">Topic</h2>
+            <p className="mt-3 whitespace-pre-line leading-relaxed text-brand-900">{b.topic}</p>
           </Card>
           <Card>
             <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
               {rows.map(([k, v]) => (
-                <div key={k}><dt className="text-xs font-semibold uppercase tracking-wider text-slate-ink">{k}</dt><dd className="mt-0.5 break-words text-sm text-forest-900">{v || "—"}</dd></div>
+                <div key={k}><dt className="text-xs font-semibold uppercase tracking-wider text-slate-ink">{k}</dt><dd className="mt-0.5 break-words text-sm text-brand-900">{v || "—"}</dd></div>
               ))}
             </dl>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={`mailto:${b.email}`} className="inline-flex items-center gap-2 rounded-full bg-forest-700 px-5 py-2.5 text-sm font-bold text-white"><Mail className="h-4 w-4" /> Email client</a>
-              <a download href={`/api/admin/bookings/${b.id}/ics`} className="inline-flex items-center gap-2 rounded-full border border-mist-200 px-5 py-2.5 text-sm font-bold text-forest-800"><CalendarPlus className="h-4 w-4" /> Add to my calendar (.ics)</a>
+              <a href={`mailto:${b.email}`} className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-bold text-white"><Mail className="h-4 w-4" /> Email client</a>
+              <a download href={`/api/admin/bookings/${b.id}/ics`} className="inline-flex items-center gap-2 rounded-full border border-mist-200 px-5 py-2.5 text-sm font-bold text-brand-800"><CalendarPlus className="h-4 w-4" /> Add to my calendar (.ics)</a>
             </div>
           </Card>
         </div>

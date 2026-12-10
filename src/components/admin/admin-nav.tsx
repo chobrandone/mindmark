@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import clsx from "clsx";
 import { LayoutDashboard, CalendarClock, Inbox, FolderKanban, MessageSquareQuote, Users, HelpCircle, Mail, UserCog, LogOut, ExternalLink, Menu, X } from "lucide-react";
+import { LogoMark } from "@/components/ui/logo";
 import { logoutAction } from "@/app/admin/actions/auth";
 
 const items = [
@@ -26,23 +27,23 @@ export function AdminNav({ name, email, newLeads, newBookings }: { name: string;
 
   return (
     <>
-      <div className="flex items-center justify-between bg-forest-900 px-4 py-3 text-white lg:hidden">
-        <span className="font-display font-extrabold tracking-wider">MIND MARK <span className="text-xs text-gold-300">ADMIN</span></span>
+      <div className="flex items-center justify-between bg-brand-900 px-4 py-3 text-white lg:hidden">
+        <LogoMark dark className="h-10" />
         <button onClick={() => setOpen(!open)} aria-label="Toggle menu" className="grid h-10 w-10 place-items-center rounded-lg bg-white/10">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
       </div>
-      <aside className={clsx("flex-col bg-forest-900 text-white lg:sticky lg:top-0 lg:flex lg:h-screen", open ? "flex" : "hidden")}>
+      <aside className={clsx("flex-col bg-brand-900 text-white lg:sticky lg:top-0 lg:flex lg:h-screen", open ? "flex" : "hidden")}>
         <div className="hidden px-6 py-7 lg:block">
-          <p className="font-display text-lg font-extrabold tracking-[0.06em]">MIND MARK</p>
-          <p className="text-[0.6rem] font-semibold tracking-[0.3em] text-gold-300">ADMINISTRATION</p>
+          <LogoMark dark className="mb-3 h-16" />
+          <p className="text-[0.6rem] font-semibold tracking-[0.3em] text-leaf-300">ADMINISTRATION</p>
         </div>
         <nav className="flex-1 space-y-1 px-3 py-3">
           {items.map(({ href, label, Icon }) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}
-              className={clsx("flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors", active(href) ? "bg-gold-500 text-forest-950" : "text-white/70 hover:bg-white/5 hover:text-white")}>
+              className={clsx("flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors", active(href) ? "bg-leaf-500 text-brand-950" : "text-white/70 hover:bg-white/5 hover:text-white")}>
               <Icon className="h-4 w-4" />
               <span className="flex-1">{label}</span>
               {((href === "/admin/inquiries" && newLeads > 0) || (href === "/admin/bookings" && newBookings > 0)) && (
-                <span className={clsx("rounded-full px-2 py-0.5 text-xs font-bold", active(href) ? "bg-forest-900 text-white" : "bg-gold-500 text-forest-950")}>{href === "/admin/bookings" ? newBookings : newLeads}</span>
+                <span className={clsx("rounded-full px-2 py-0.5 text-xs font-bold", active(href) ? "bg-brand-900 text-white" : "bg-leaf-500 text-brand-950")}>{href === "/admin/bookings" ? newBookings : newLeads}</span>
               )}
             </Link>
           ))}

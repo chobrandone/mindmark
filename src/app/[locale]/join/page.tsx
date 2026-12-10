@@ -22,12 +22,12 @@ export default async function JoinPage({ params }: LocaleParams) {
         <div className="container-x grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <Reveal className="space-y-4 lg:pt-4">
             {j.benefits.map((x) => (
-              <p key={x} className="flex items-start gap-3 font-semibold text-forest-900">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /> {x}
+              <p key={x} className="flex items-start gap-3 font-semibold text-brand-900">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-lagoon-600" /> {x}
               </p>
             ))}
           </Reveal>
-          <div className="rounded-[28px] bg-white p-7 shadow-card ring-1 ring-forest-900/5 sm:p-10">
+          <div className="rounded-[28px] bg-white p-7 shadow-card ring-1 ring-brand-900/5 sm:p-10">
             <SignupForm />
           </div>
         </div>

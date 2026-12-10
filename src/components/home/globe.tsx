@@ -98,13 +98,13 @@ export function Globe({ focus, className, label }: { focus?: [number, number]; c
       // Sphere glow + body
       const r = size / 2 - 6;
       const g = ctx.createRadialGradient(size * 0.38, size * 0.32, r * 0.1, size / 2, size / 2, r);
-      g.addColorStop(0, "rgba(27,125,75,0.55)");
-      g.addColorStop(1, "rgba(7,42,26,0.9)");
+      g.addColorStop(0, "rgba(11,120,136,0.6)");
+      g.addColorStop(1, "rgba(4,36,42,0.92)");
       ctx.beginPath(); ctx.arc(size / 2, size / 2, r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(229,200,120,0.3)"; ctx.stroke();
+      ctx.lineWidth = 1; ctx.strokeStyle = "rgba(160,227,140,0.3)"; ctx.stroke();
 
       // Land dots
-      ctx.fillStyle = "rgba(250,248,243,0.5)";
+      ctx.fillStyle = "rgba(214,245,242,0.5)";
       const dr = Math.max(size / 520, 0.9);
       for (const d of dots) {
         if (geoDistance(d, center) > 1.52) continue;
@@ -121,14 +121,14 @@ export function Globe({ focus, className, label }: { focus?: [number, number]; c
         for (let k = 0; k <= 40; k++) coords.push(interp(k / 40));
         ctx.beginPath();
         path({ type: "LineString", coordinates: coords });
-        ctx.strokeStyle = "rgba(201,162,39,0.45)"; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.strokeStyle = "rgba(64,185,132,0.45)"; ctx.lineWidth = 1.2; ctx.stroke();
 
         const phase = ((t / 140 + i * 0.17) % 1);
         const seg: [number, number][] = [];
         for (let k = 0; k <= 8; k++) seg.push(interp(Math.min(phase + k * 0.012, 1)));
         ctx.beginPath();
         path({ type: "LineString", coordinates: seg });
-        ctx.strokeStyle = "rgba(229,200,120,0.95)"; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.strokeStyle = "rgba(160,227,140,0.95)"; ctx.lineWidth = 2.2; ctx.stroke();
       });
 
       // Nodes
@@ -138,10 +138,10 @@ export function Globe({ focus, className, label }: { focus?: [number, number]; c
         if (!p) return;
         const pulse = (Math.sin(t / 22 + i) + 1) / 2;
         ctx.beginPath(); ctx.arc(p[0], p[1], 4 + pulse * 7, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(201,162,39,${0.3 - pulse * 0.22})`; ctx.fill();
+        ctx.fillStyle = `rgba(64,185,132,${0.3 - pulse * 0.22})`; ctx.fill();
         ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = "#e5c878"; ctx.fill();
-        ctx.lineWidth = 1.5; ctx.strokeStyle = "#04170e"; ctx.stroke();
+        ctx.fillStyle = "#a0e38c"; ctx.fill();
+        ctx.lineWidth = 1.5; ctx.strokeStyle = "#031a1e"; ctx.stroke();
       });
     };
     draw();

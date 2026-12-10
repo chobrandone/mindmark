@@ -16,9 +16,9 @@ export function WhoWeServe({ t }: { t: Dictionary }) {
             const I = icons[i];
             return (
               <StaggerItem key={title} className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-500/10 text-gold-600"><I className="h-5 w-5" /></span>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-leaf-500/10 text-lagoon-600"><I className="h-5 w-5" /></span>
                 <div>
-                  <h3 className="font-display text-lg font-bold text-forest-900">{title}</h3>
+                  <h3 className="font-display text-lg font-bold text-brand-900">{title}</h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-ink">{body}</p>
                 </div>
               </StaggerItem>

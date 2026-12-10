@@ -31,7 +31,7 @@ export function ProjectForm({ project }: { project: Project | null }) {
         <TextArea label="Verified results" name="results" defaultValue={project?.results} hint="Only include results that can be verified." />
       </Card>
       <Card className="grid gap-5">
-        <h2 className="font-display font-bold text-forest-900">Français <span className="text-sm font-normal text-slate-ink">(optional: English is shown on the French site when a field is empty)</span></h2>
+        <h2 className="font-display font-bold text-brand-900">Français <span className="text-sm font-normal text-slate-ink">(optional: English is shown on the French site when a field is empty)</span></h2>
         <Field label="Titre du projet" name="titleFr" defaultValue={project?.titleFr} />
         <Field label="Lieu" name="locationFr" defaultValue={project?.locationFr} />
         <TextArea label="Description courte" name="summaryFr" defaultValue={project?.summaryFr} rows={3} />
@@ -44,17 +44,17 @@ export function ProjectForm({ project }: { project: Project | null }) {
       </div>
       <div className="grid h-fit gap-6">
         <Card className="grid gap-4">
-          <h2 className="font-display font-bold text-forest-900">Client</h2>
+          <h2 className="font-display font-bold text-brand-900">Client</h2>
           <Field label="Client or partner" name="client" defaultValue={project?.client} />
           <Toggle label="Client consent obtained" name="clientConsent" defaultChecked={project?.clientConsent} hint="Required before a client name can be stored or shown." />
         </Card>
         <Card className="grid gap-4">
-          <h2 className="font-display font-bold text-forest-900">Image</h2>
+          <h2 className="font-display font-bold text-brand-900">Image</h2>
           <ImageField defaultValue={project?.imageUrl} />
           <Field label="Video link (optional)" name="videoUrl" defaultValue={project?.videoUrl} placeholder="https://www.youtube.com/watch?v=…" hint="Only approved footage." />
         </Card>
         <Card className="grid gap-4">
-          <h2 className="font-display font-bold text-forest-900">Gallery</h2>
+          <h2 className="font-display font-bold text-brand-900">Gallery</h2>
           <div>
             <label className="label" htmlFor="galleryFiles">Add photos (select several, max 4 MB each)</label>
             <input id="galleryFiles" name="galleryFiles" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif" className="text-sm" />
@@ -62,7 +62,7 @@ export function ProjectForm({ project }: { project: Project | null }) {
           <TextArea label="Current gallery (one image URL per line — delete a line to remove it)" name="gallery" defaultValue={project?.gallery.join("\n")} rows={4} />
         </Card>
         <Card className="grid gap-4">
-          <h2 className="font-display font-bold text-forest-900">Visibility</h2>
+          <h2 className="font-display font-bold text-brand-900">Visibility</h2>
           <Toggle label="Published" name="published" defaultChecked={project?.published} hint="Visible on the website." />
           <Toggle label="Featured" name="featured" defaultChecked={project?.featured} hint="Shown first in listings." />
           <Field label="Sort order" name="sortOrder" type="number" defaultValue={project?.sortOrder ?? 0} />

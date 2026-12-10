@@ -27,10 +27,10 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
     { Icon: MapPinned, label: r.devLabel, title: r.devTitle, body: r.devBody, tone: "outline" },
   ] as const;
   const toneCls = {
-    dark: "bg-forest-900 text-white",
-    green: "bg-gold-500 text-forest-950",
-    light: "bg-mist text-forest-900",
-    outline: "border-2 border-dashed border-mist-200 text-forest-900",
+    dark: "bg-brand-900 text-white",
+    green: "bg-leaf-500 text-brand-950",
+    light: "bg-mist text-brand-900",
+    outline: "border-2 border-dashed border-mist-200 text-brand-900",
   };
 
   return (
@@ -53,7 +53,7 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 flex items-start gap-2 text-sm text-slate-ink"><Info className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" /> {r.note}</p>
+          <p className="mt-6 flex items-start gap-2 text-sm text-slate-ink"><Info className="mt-0.5 h-4 w-4 shrink-0 text-lagoon-600" /> {r.note}</p>
         </div>
       </section>
 
@@ -67,8 +67,8 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
               const I = approachIcons[i];
               return (
                 <Reveal key={title} delay={i * 0.08} className="rounded-[24px] bg-mist p-8">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-gold-600 shadow-card"><I className="h-6 w-6" /></span>
-                  <h3 className="mt-6 font-display text-xl font-bold text-forest-900">{title}</h3>
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white text-lagoon-600 shadow-card"><I className="h-6 w-6" /></span>
+                  <h3 className="mt-6 font-display text-xl font-bold text-brand-900">{title}</h3>
                   <p className="mt-2 text-slate-ink">{body}</p>
                 </Reveal>
               );
@@ -79,7 +79,7 @@ export default async function GlobalConnectionsPage({ params }: LocaleParams) {
 
       <section className="pb-24">
         <div className="container-x">
-          <Reveal className="flex flex-col items-start gap-6 rounded-[28px] bg-forest-800 p-10 text-white lg:flex-row lg:items-center lg:justify-between lg:p-14">
+          <Reveal className="flex flex-col items-start gap-6 rounded-[28px] bg-brand-800 p-10 text-white lg:flex-row lg:items-center lg:justify-between lg:p-14">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl font-extrabold">{r.partnerTitle}</h2>
               <p className="mt-3 text-white/70">{r.partnerBody}</p>

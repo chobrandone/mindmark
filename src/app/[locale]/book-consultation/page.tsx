@@ -32,8 +32,8 @@ export default async function BookConsultationPage({ params, searchParams }: Pro
         <div className="container-x grid gap-10 lg:grid-cols-[0.55fr_1.45fr]">
           <Reveal className="space-y-4 lg:pt-4">
             {b.benefits.map((x) => (
-              <p key={x} className="flex items-start gap-3 font-semibold text-forest-900">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" /> {x}
+              <p key={x} className="flex items-start gap-3 font-semibold text-brand-900">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-lagoon-600" /> {x}
               </p>
             ))}
           </Reveal>

@@ -15,7 +15,7 @@ export default async function FaqsAdmin() {
           <Card key={f.id} className="flex flex-wrap items-center gap-4 !py-4">
             <span className="w-8 text-center font-display font-bold text-slate-ink">{f.sortOrder}</span>
             <div className="min-w-0 flex-1">
-              <Link href={`/admin/faqs/${f.id}`} className="font-semibold text-forest-900 hover:underline">{f.question}</Link>
+              <Link href={`/admin/faqs/${f.id}`} className="font-semibold text-brand-900 hover:underline">{f.question}</Link>
               <p className="truncate text-xs text-slate-ink">{f.category}</p>
             </div>
             {f.published ? <Badge tone="green">Published</Badge> : <Badge>Hidden</Badge>}

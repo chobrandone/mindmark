@@ -49,8 +49,8 @@ export default async function ContactPage({ params, searchParams }: Props) {
             const active = it.value === defaultType;
             return (
               <Reveal key={it.value} delay={i * 0.06}>
-                <Link href={`/contact?type=${it.value}#form`} scroll={false} className={`group flex h-full flex-col rounded-2xl p-6 shadow-card ring-1 transition-all duration-500 hover:-translate-y-1 ${active ? "bg-forest-700 text-white ring-forest-700" : "bg-white ring-forest-900/5"}`}>
-                  <span className={`grid h-12 w-12 place-items-center rounded-xl ${active ? "bg-gold-500 text-forest-950" : "bg-gold-500/10 text-gold-600"}`}><I className="h-5 w-5" /></span>
+                <Link href={`/contact?type=${it.value}#form`} scroll={false} className={`group flex h-full flex-col rounded-2xl p-6 shadow-card ring-1 transition-all duration-500 hover:-translate-y-1 ${active ? "bg-brand-700 text-white ring-brand-700" : "bg-white ring-brand-900/5"}`}>
+                  <span className={`grid h-12 w-12 place-items-center rounded-xl ${active ? "bg-leaf-500 text-brand-950" : "bg-leaf-500/10 text-lagoon-600"}`}><I className="h-5 w-5" /></span>
                   <span className="mt-5 font-display text-base font-bold">{it.label}</span>
                   <span className={`mt-1.5 text-xs leading-relaxed ${active ? "text-white/70" : "text-slate-ink"}`}>{it.body}</span>
                 </Link>
@@ -60,29 +60,29 @@ export default async function ContactPage({ params, searchParams }: Props) {
         </div>
 
         <div id="form" className="container-x mt-16 grid scroll-mt-28 gap-10 lg:grid-cols-[1.4fr_0.6fr]">
-          <div className="rounded-[28px] bg-white p-7 shadow-card ring-1 ring-forest-900/5 sm:p-10">
+          <div className="rounded-[28px] bg-white p-7 shadow-card ring-1 ring-brand-900/5 sm:p-10">
             <p className="eyebrow">{p.formEyebrow}</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold text-forest-900">{p.formTitle}</h2>
+            <h2 className="mt-3 font-display text-3xl font-extrabold text-brand-900">{p.formTitle}</h2>
             <div className="mt-8">
               <InquiryForm key={`${defaultType}-${service ?? ""}`} defaultType={defaultType} defaultService={defaultService} submitLabel={defaultType === "PROPOSAL" ? t.common.requestProposal : p.sendInquiry} />
             </div>
           </div>
           <aside className="space-y-5">
-            <div className="rounded-[24px] bg-forest-900 p-8 text-white">
+            <div className="rounded-[24px] bg-brand-900 p-8 text-white">
               <h3 className="font-display text-xl font-bold">Mind Mark International</h3>
               <ul className="mt-6 space-y-5 text-sm text-white/75">
-                <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-gold-400" />{c.site.location}</li>
-                {site.contact.email && <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-gold-400" /><a href={`mailto:${site.contact.email}`} className="hover:text-white">{site.contact.email}</a></li>}
-                {site.contact.phone && <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-gold-400" /><a href={`tel:${site.contact.phone}`} className="hover:text-white">{site.contact.phone}</a></li>}
+                <li className="flex gap-3"><MapPin className="h-5 w-5 shrink-0 text-leaf-400" />{c.site.location}</li>
+                {site.contact.email && <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-leaf-400" /><a href={`mailto:${site.contact.email}`} className="hover:text-white">{site.contact.email}</a></li>}
+                {site.contact.phone && <li className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-leaf-400" /><a href={`tel:${site.contact.phone}`} className="hover:text-white">{site.contact.phone}</a></li>}
               </ul>
               {site.contact.whatsapp && (
-                <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-3.5 text-sm font-bold text-forest-950 hover:bg-gold-400">
+                <a href={`https://wa.me/${site.contact.whatsapp}`} target="_blank" rel="noopener noreferrer" className="mt-8 flex items-center justify-center gap-2 rounded-full bg-leaf-500 px-5 py-3.5 text-sm font-bold text-brand-950 hover:bg-leaf-400">
                   <WhatsAppIcon className="h-5 w-5" /> {t.whatsapp.cta}
                 </a>
               )}
             </div>
             <div className="rounded-[24px] bg-mist p-8">
-              <h3 className="font-display text-lg font-bold text-forest-900">{p.focusTitle}</h3>
+              <h3 className="font-display text-lg font-bold text-brand-900">{p.focusTitle}</h3>
               <p className="mt-2 text-sm text-slate-ink">{c.site.regions.join(" · ")}</p>
               <p className="mt-4 text-sm text-slate-ink">{p.focusBody}</p>
             </div>

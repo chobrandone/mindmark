@@ -26,7 +26,7 @@ export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
             <ImageReveal className="relative aspect-[4/3] overflow-hidden rounded-[28px]">
               <Image src={images.meeting} alt={t.faq.imgAlt} fill sizes="40vw" className="object-cover" />
             </ImageReveal>
-            <Reveal delay={0.4} className="absolute -bottom-8 -right-6 max-w-[260px] rounded-2xl bg-forest-700 p-6 text-white shadow-lift">
+            <Reveal delay={0.4} className="absolute -bottom-8 -right-6 max-w-[260px] rounded-2xl bg-brand-700 p-6 text-white shadow-lift">
               <p className="font-display text-lg font-bold">{t.faq.stillQ}</p>
               <p className="mt-1 text-sm text-white/70">{t.faq.ready}</p>
               <ButtonLink href="/contact" variant="primary" className="mt-4 !px-5 !py-2.5">{t.common.contactUs}</ButtonLink>
@@ -47,8 +47,8 @@ export function FaqSection({ faqs }: { faqs: FaqItem[] }) {
                     aria-controls={`faq-${f.id}`}
                     className="flex w-full items-center justify-between gap-6 px-4 py-6 text-left"
                   >
-                    <span className={clsx("font-display text-lg font-bold transition-colors", isOpen ? "text-forest-700" : "text-forest-900")}>{f.question}</span>
-                    <span className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-500", isOpen ? "rotate-45 bg-gold-500 text-forest-950" : "bg-mist text-forest-700")}>
+                    <span className={clsx("font-display text-lg font-bold transition-colors", isOpen ? "text-brand-700" : "text-brand-900")}>{f.question}</span>
+                    <span className={clsx("grid h-10 w-10 shrink-0 place-items-center rounded-full transition-all duration-500", isOpen ? "rotate-45 bg-leaf-500 text-brand-950" : "bg-mist text-brand-700")}>
                       <Plus className="h-5 w-5" />
                     </span>
                   </button>

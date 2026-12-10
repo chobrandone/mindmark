@@ -55,11 +55,11 @@ export default async function ProjectDetailPage({ params }: Props) {
             {p.status === "PROPOSED" && (
               <p className="mb-8 rounded-2xl border border-amber-300 bg-amber-50 px-5 py-4 text-sm text-amber-900">{d.proposedNotice}</p>
             )}
-            <Reveal><p className="text-xl leading-relaxed text-forest-900">{p.summary}</p></Reveal>
+            <Reveal><p className="text-xl leading-relaxed text-brand-900">{p.summary}</p></Reveal>
             <div className="mt-12 space-y-10">
               {blocks.map((b) => (
                 <Reveal key={b.title}>
-                  <h2 className="flex items-center gap-3 font-display text-2xl font-bold text-forest-900"><CheckCircle2 className="h-6 w-6 text-gold-600" />{b.title}</h2>
+                  <h2 className="flex items-center gap-3 font-display text-2xl font-bold text-brand-900"><CheckCircle2 className="h-6 w-6 text-lagoon-600" />{b.title}</h2>
                   <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-ink">{b.body}</p>
                 </Reveal>
               ))}
@@ -71,7 +71,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             )}
             {p.gallery.length > 0 && (
               <div className="mt-14">
-                <h2 className="font-display text-2xl font-bold text-forest-900">{t.projectsExtra.gallery}</h2>
+                <h2 className="font-display text-2xl font-bold text-brand-900">{t.projectsExtra.gallery}</h2>
                 <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
                   {p.gallery.map((src, i) => (
                     <a key={src} href={src} target="_blank" rel="noopener noreferrer" className="group relative aspect-[4/3] overflow-hidden rounded-2xl">
@@ -82,12 +82,12 @@ export default async function ProjectDetailPage({ params }: Props) {
               </div>
             )}
           </div>
-          <aside className="h-fit space-y-5 rounded-[24px] bg-forest-900 p-8 text-white lg:sticky lg:top-28">
+          <aside className="h-fit space-y-5 rounded-[24px] bg-brand-900 p-8 text-white lg:sticky lg:top-28">
             <Meta Icon={Flag} label={d.status} value={status} />
             <Meta Icon={Building2} label={d.division} value={div.title} />
             <Meta Icon={MapPin} label={d.location} value={p.location} />
             {p.client && p.clientConsent && <Meta Icon={Building2} label={d.client} value={p.client} />}
-            {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-gold-300 underline">{t.review.watchVideo}</a>}
+            {p.videoUrl && <a href={p.videoUrl} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-leaf-300 underline">{t.review.watchVideo}</a>}
             <div className="pt-4"><ButtonLink href="/contact?type=PROPOSAL" className="w-full">{t.projects.discuss}</ButtonLink></div>
           </aside>
         </div>
@@ -99,7 +99,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 function Meta({ Icon, label, value }: { Icon: typeof Flag; label: string; value: string }) {
   return (
     <div className="flex gap-4 border-b border-white/10 pb-5">
-      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" />
+      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-leaf-400" />
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-white/50">{label}</p>
         <p className="mt-1 font-semibold">{value}</p>

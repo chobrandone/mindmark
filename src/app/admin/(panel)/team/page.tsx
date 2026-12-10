@@ -19,7 +19,7 @@ export default async function TeamAdmin() {
               {m.imageUrl ? <img src={m.imageUrl} alt="" className="h-full w-full object-cover" /> : <UserRound className="m-4 h-8 w-8 text-slate-ink" />}
             </div>
             <div className="min-w-0 flex-1">
-              <Link href={`/admin/team/${m.id}`} className="block truncate font-semibold text-forest-900 hover:underline">{m.name}</Link>
+              <Link href={`/admin/team/${m.id}`} className="block truncate font-semibold text-brand-900 hover:underline">{m.name}</Link>
               <p className="truncate text-sm text-slate-ink">{m.role}</p>
               <div className="mt-1">{m.published ? <Badge tone="green">Published</Badge> : <Badge>Hidden</Badge>}</div>
             </div>

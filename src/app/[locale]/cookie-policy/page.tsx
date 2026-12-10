@@ -34,7 +34,7 @@ export default async function CookiePolicyPage({ params }: LocaleParams) {
           <p>You can change your choice at any time:</p>
         </>
       )}
-      <p className="rounded-xl bg-forest-900 px-5 py-4 text-white"><CookieSettingsLink /></p>
+      <p className="rounded-xl bg-brand-900 px-5 py-4 text-white"><CookieSettingsLink /></p>
     </LegalPage>
   );
 }

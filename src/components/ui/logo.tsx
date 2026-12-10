@@ -1,24 +1,29 @@
-import { Link } from "@/i18n/provider";
+import { useId } from "react";
 import clsx from "clsx";
+import { Link } from "@/i18n/provider";
+import { LOGO_MIND, LOGO_STOPS, LOGO_TEXT, LOGO_VIEWBOX } from "./logo-paths";
 
-/** Wordmark: MIND MARK dominant with INTERNATIONAL beneath. Swap for the final logo file once approved. */
+/** The approved Mind Mark International logo. `dark`: white lettering for dark backgrounds. */
+export function LogoMark({ dark = false, className }: { dark?: boolean; className?: string }) {
+  // Unique per logo: a gradient shared with a hidden (display: none) logo would not paint.
+  const id = `mm-logo-${useId().replace(/[^a-zA-Z0-9-]/g, "")}`;
+  return (
+    <svg viewBox={LOGO_VIEWBOX} className={clsx("w-auto shrink-0", className)} role="img" aria-label="Mind Mark International">
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="191" y1="0" x2="1409" y2="0">
+          {LOGO_STOPS.map(([at, color]) => <stop key={at} offset={`${at}%`} stopColor={color} />)}
+        </linearGradient>
+      </defs>
+      <path fill={`url(#${id})`} fillRule="evenodd" d={LOGO_MIND} />
+      <path fill={dark ? "#ffffff" : "#1f1d20"} fillRule="evenodd" d={LOGO_TEXT} />
+    </svg>
+  );
+}
+
 export function Logo({ dark = false, className }: { dark?: boolean; className?: string }) {
   return (
-    <Link href="/" aria-label="Mind Mark International — home" className={clsx("group inline-flex shrink-0 items-center gap-3 whitespace-nowrap", className)}>
-      <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-forest-700 text-white shadow-[inset_0_-6px_12px_rgb(0_0_0/0.2)] ring-1 ring-white/10 transition-transform duration-500 group-hover:rotate-[8deg]">
-        <svg viewBox="0 0 32 32" className="h-6 w-6" aria-hidden>
-          <path d="M5 24V9l7 9 4-5 4 5 7-9v15" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="16" cy="13" r="2.2" fill="#c9a227" />
-        </svg>
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className={clsx("font-display text-[1.15rem] font-extrabold tracking-[0.06em]", dark ? "text-white" : "text-forest-800")}>
-          MIND MARK
-        </span>
-        <span className={clsx("mt-1 flex items-center gap-1.5 text-[0.58rem] font-semibold tracking-[0.3em]", dark ? "text-gold-300" : "text-gold-600")}>
-          INTERNATIONAL
-        </span>
-      </span>
+    <Link href="/" aria-label="Mind Mark International — home" className={clsx("inline-flex shrink-0 transition-opacity hover:opacity-85", className)}>
+      <LogoMark dark={dark} className="h-14" />
     </Link>
   );
 }

@@ -20,7 +20,7 @@ export default async function ProjectsAdmin() {
           <tbody className="divide-y divide-mist-200">
             {rows.map((p) => (
               <tr key={p.id} className="hover:bg-mist/60">
-                <td className="px-5 py-3"><Link href={`/admin/projects/${p.id}`} className="font-semibold text-forest-900 hover:underline">{p.title}</Link><span className="block text-xs text-slate-ink">{p.location}</span></td>
+                <td className="px-5 py-3"><Link href={`/admin/projects/${p.id}`} className="font-semibold text-brand-900 hover:underline">{p.title}</Link><span className="block text-xs text-slate-ink">{p.location}</span></td>
                 <td className="px-5 py-3">{divisionByKey[p.division].shortTitle}</td>
                 <td className="px-5 py-3"><Badge tone={p.status === "PROPOSED" ? "amber" : p.status === "COMPLETED" ? "green" : "blue"}>{projectStatusLabel[p.status]}</Badge></td>
                 <td className="px-5 py-3">{p.published ? <Badge tone="green">Published</Badge> : <Badge>Draft</Badge>}{p.featured && <span className="ml-2"><Badge tone="dark">Featured</Badge></span>}{p.kind === "FOUNDER_EXPERIENCE" && <span className="ml-2"><Badge tone="amber">Founder experience</Badge></span>}</td>

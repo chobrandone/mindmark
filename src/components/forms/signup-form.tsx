@@ -52,8 +52,8 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
     <AnimatePresence mode="wait">
       {state === "done" ? (
         <motion.div key="done" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center rounded-2xl bg-mist px-6 py-14 text-center" role="status">
-          <span className="grid h-16 w-16 place-items-center rounded-full bg-gold-500 text-forest-950"><CheckCircle2 className="h-8 w-8" /></span>
-          <h3 className="mt-6 font-display text-2xl font-bold text-forest-900">{j.successTitle}</h3>
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-leaf-500 text-brand-950"><CheckCircle2 className="h-8 w-8" /></span>
+          <h3 className="mt-6 font-display text-2xl font-bold text-brand-900">{j.successTitle}</h3>
           <p className="mt-3 max-w-md text-slate-ink">{j.successBody}</p>
         </motion.div>
       ) : (
@@ -71,7 +71,7 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
               {profiles.map((p) => (
                 <label key={p} className="cursor-pointer">
                   <input type="radio" name="profileType" value={p} className="peer sr-only" />
-                  <span className="inline-block rounded-full border border-mist-200 bg-white px-4 py-2 text-sm font-medium text-forest-900 transition-colors peer-checked:border-forest-700 peer-checked:bg-forest-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500">
+                  <span className="inline-block rounded-full border border-mist-200 bg-white px-4 py-2 text-sm font-medium text-brand-900 transition-colors peer-checked:border-brand-700 peer-checked:bg-brand-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-leaf-500">
                     {j.profiles[p]}
                   </span>
                 </label>
@@ -83,8 +83,8 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
             <legend className="label">{j.interests}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
               {c.divisions.map((d) => (
-                <label key={d.key} className="flex items-center gap-2.5 rounded-xl border border-mist-200 bg-white px-3 py-2.5 text-sm text-forest-900">
-                  <input type="checkbox" name="interests" value={d.key} className="h-4 w-4 accent-gold-600" /> {d.shortTitle}
+                <label key={d.key} className="flex items-center gap-2.5 rounded-xl border border-mist-200 bg-white px-3 py-2.5 text-sm text-brand-900">
+                  <input type="checkbox" name="interests" value={d.key} className="h-4 w-4 accent-lagoon-600" /> {d.shortTitle}
                 </label>
               ))}
             </div>
@@ -96,18 +96,18 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
             </div>
           )}
           <label className="flex items-start gap-3 text-sm text-slate-ink">
-            <input type="checkbox" name="newsletter" defaultChecked className="mt-1 h-4 w-4 accent-gold-600" />
+            <input type="checkbox" name="newsletter" defaultChecked className="mt-1 h-4 w-4 accent-lagoon-600" />
             <span>{j.newsletter}</span>
           </label>
           <label className="flex items-start gap-3 text-sm text-slate-ink">
-            <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-gold-600" />
-            <span>{f.consentBefore} <Link href="/privacy-policy" className="font-semibold text-forest-700 underline">{f.privacy}</Link>.</span>
+            <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-lagoon-600" />
+            <span>{f.consentBefore} <Link href="/privacy-policy" className="font-semibold text-brand-700 underline">{f.privacy}</Link>.</span>
           </label>
           {err("consent") && <p className="-mt-3 text-xs text-red-600">{err("consent")}</p>}
           {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
           {guard.shield}
           <button type="submit" disabled={state === "loading"}
-            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-500 hover:text-forest-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
+            className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-brand-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-leaf-500 hover:text-brand-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
             {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />} {j.submit}
           </button>
         </motion.form>

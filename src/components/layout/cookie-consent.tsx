@@ -40,16 +40,16 @@ export function CookieConsent() {
         {ready && consent === null && (
           <motion.div
             initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
-            className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-3xl rounded-2xl bg-forest-900 p-5 text-white shadow-lift ring-1 ring-white/10 sm:flex sm:items-center sm:gap-6"
+            className="fixed inset-x-4 bottom-4 z-[60] mx-auto max-w-3xl rounded-2xl bg-brand-900 p-5 text-white shadow-lift ring-1 ring-white/10 sm:flex sm:items-center sm:gap-6"
             role="dialog" aria-label={t.cookie.dialog}
           >
             <p className="text-sm leading-relaxed text-white/75">
               {t.cookie.text}{" "}
-              <Link href="/cookie-policy" className="text-gold-300 underline">{t.cookie.policy}</Link>
+              <Link href="/cookie-policy" className="text-leaf-300 underline">{t.cookie.policy}</Link>
             </p>
             <div className="mt-4 flex shrink-0 gap-2 sm:mt-0">
               <button onClick={() => choose("essential")} className="rounded-full px-4 py-2.5 text-xs font-bold uppercase tracking-wider ring-1 ring-white/25 hover:bg-white/10">{t.cookie.essential}</button>
-              <button onClick={() => choose("all")} className="rounded-full bg-gold-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-forest-950 hover:bg-gold-400">{t.cookie.accept}</button>
+              <button onClick={() => choose("all")} className="rounded-full bg-leaf-500 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-brand-950 hover:bg-leaf-400">{t.cookie.accept}</button>
             </div>
           </motion.div>
         )}

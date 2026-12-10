@@ -62,7 +62,7 @@ export function AnimatedHeading({
       {words.map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span
-            className={`inline-block ${hl.has(strip(w)) ? (dark ? "text-gold-300" : "text-gold-550") : ""}`}
+            className={`inline-block ${hl.has(strip(w)) ? (dark ? "text-logo-gradient-light" : "text-logo-gradient") : ""}`}
             variants={{ hidden: { y: "110%" }, show: { y: "0%", transition: { duration: 0.75, ease } } }}
           >
             {w}
