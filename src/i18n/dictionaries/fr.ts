@@ -188,6 +188,7 @@ export const fr: Dictionary = {
     thanksBody: "Un membre de l’équipe Mind Mark International étudiera votre message et vous répondra avec les prochaines étapes.",
     networkError: "Erreur réseau. Veuillez réessayer.",
     checkFields: "Veuillez vérifier les champs signalés.",
+    verifyFailed: "Nous n’avons pas pu confirmer que l’envoi provient d’une personne. Actualisez la page et réessayez.",
     tooMany: "Trop d’envois. Veuillez réessayer dans quelques minutes.",
     serverError: "Nous ne pouvons pas enregistrer votre demande pour le moment. Veuillez réessayer sous peu.",
     errors: {

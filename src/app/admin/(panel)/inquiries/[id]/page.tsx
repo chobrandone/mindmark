@@ -4,6 +4,7 @@ import { ArrowLeft, Mail, Phone } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { Badge, Card } from "@/components/admin/ui";
 import { fmtDate, inquiryStatusLabel, inquiryStatusTone, inquiryTypeLabel } from "@/lib/labels";
+import { SpamToggle } from "@/components/admin/spam-buttons";
 import { InquiryEditor } from "./inquiry-editor";
 
 export const metadata = { title: "Inquiry" };
@@ -24,8 +25,10 @@ export default async function InquiryDetail({ params }: { params: Promise<{ id: 
       <Link href="/admin/inquiries" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 hover:underline"><ArrowLeft className="h-4 w-4" /> All inquiries</Link>
       <div className="mb-8 flex flex-wrap items-center gap-4">
         <h1 className="font-display text-3xl font-extrabold text-forest-900">{r.fullName}</h1>
-        <Badge tone={inquiryStatusTone[r.status]}>{inquiryStatusLabel[r.status]}</Badge>
+        {r.isSpam ? <Badge tone="red">Spam</Badge> : <Badge tone={inquiryStatusTone[r.status]}>{inquiryStatusLabel[r.status]}</Badge>}
+        <SpamToggle id={r.id} isSpam={r.isSpam} />
       </div>
+      {r.isSpam && r.spamReason && <p className="mb-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">Why it was held back: {r.spamReason}. Avoid clicking links in this message.</p>}
       <div className="grid gap-6 xl:grid-cols-[1.3fr_1fr]">
         <div className="space-y-6">
           <Card>

@@ -228,7 +228,7 @@ export async function updateBooking(id: string, _prev: FormState & { emailed?: b
     const { sendBookingUpdate } = await import("@/lib/notify");
     const tz = b.visitorTz ?? (await getBookingSettings()).timezone;
     const when = new Intl.DateTimeFormat(b.locale === "fr" ? "fr-FR" : "en-US", { dateStyle: "full", timeStyle: "short", timeZone: tz }).format(b.startsAt) + ` (${tz})`;
-    emailed = await sendBookingUpdate({ to: b.email, locale: b.locale, status: b.status, when, ics: buildIcs(b) }).catch((e) => { console.error("[booking email]", e); return false; });
+    emailed = await sendBookingUpdate({ to: b.email, locale: b.locale, status: b.status, when, ics: buildIcs(b, { forVisitor: true }) }).catch((e) => { console.error("[booking email]", e); return false; });
   }
   revalidatePath("/admin", "layout");
   return { ok: true, emailed };
@@ -276,6 +276,18 @@ export async function updateInquiry(id: string, _prev: FormState, fd: FormData):
   await prisma.inquiry.update({ where: { id }, data: parsed.data });
   revalidatePath("/admin", "layout");
   return { ok: true };
+}
+
+export async function setInquirySpam(id: string, isSpam: boolean) {
+  await requireAdmin();
+  await prisma.inquiry.update({ where: { id }, data: { isSpam, spamReason: isSpam ? "marked by an administrator" : null } });
+  revalidatePath("/admin", "layout");
+}
+
+export async function emptySpam() {
+  await requireAdmin();
+  await prisma.inquiry.deleteMany({ where: { isSpam: true } });
+  revalidatePath("/admin", "layout");
 }
 
 export async function deleteInquiry(id: string) {

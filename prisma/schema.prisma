@@ -86,6 +86,9 @@ model Inquiry {
   /// Network signup: who they are (entrepreneur, professional, institution…) and divisions of interest
   profileType   String?
   interests     String[]      @default([])
+  /// Suspected spam: kept in the admin Spam folder, never emailed
+  isSpam        Boolean       @default(false)
+  spamReason    String?
   internalNotes String?
   followUpAt    DateTime?
   createdAt     DateTime      @default(now())
@@ -94,6 +97,7 @@ model Inquiry {
   @@index([status])
   @@index([type])
   @@index([createdAt])
+  @@index([isSpam])
 }
 
 model NewsletterSubscriber {
@@ -288,4 +292,13 @@ model BookingSettings {
   /// Dates closed for bookings, YYYY-MM-DD in the business timezone
   blockedDates  String[] @default([])
   updatedAt     DateTime @updatedAt
+}
+
+/// Rate-limit counters and used one-time form tokens. `key` is a keyed hash, never a raw IP or email.
+model RateLimit {
+  key     String @id
+  count   Int    @default(1)
+  resetAt BigInt
+
+  @@index([resetAt])
 }

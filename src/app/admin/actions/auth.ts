@@ -18,7 +18,7 @@ export async function loginAction(_prev: { error: string }, formData: FormData) 
   if (!parsed.success) return { error: "Enter a valid email and password." };
   const { email, password } = parsed.data;
 
-  if (!rateLimit(`login:${ip}`, 10, 15 * 60_000).ok || !rateLimit(`login:${email}`, 5, 15 * 60_000).ok) {
+  if (!(await rateLimit(`login:${ip}`, 10, 15 * 60_000)).ok || !(await rateLimit(`login:${email}`, 5, 15 * 60_000)).ok) {
     return { error: "Too many attempts. Please wait 15 minutes and try again." };
   }
 

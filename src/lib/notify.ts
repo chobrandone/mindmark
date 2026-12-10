@@ -1,12 +1,18 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
+import { rateLimit } from "./rate-limit";
 
 /**
  * Lead notifications. Every submission is always stored in the database (admin CRM) first;
  * these are best-effort extras that never block or fail a submission:
  *  - Email to the team (TEAM_NOTIFY_EMAIL) and a confirmation to the visitor, when SMTP_* is configured.
  *  - JSON webhook (NOTIFY_WEBHOOK_URL) for Slack / Zapier / Make / a CRM.
+ *
+ * Visitor emails go to an address anyone could have typed in, so they contain only our own fixed wording (plus the
+ * booking time), never text from the form, and are capped per address and overall.
  */
+const HOUR = 3600_000;
+const autoReply = { "Auto-Submitted": "auto-replied", "X-Auto-Response-Suppress": "All" };
 
 let transporter: Transporter | null | undefined;
 function getTransporter() {
@@ -86,17 +92,17 @@ export async function notifyLead(opts: {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   const rows = Object.entries(opts.summary).filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#4a5a51">${esc(k)}</td><td>${esc(String(v))}</td></tr>`).join("");
 
-  if (tx && process.env.TEAM_NOTIFY_EMAIL) {
+  if (tx && process.env.TEAM_NOTIFY_EMAIL && (await rateLimit("mail:team", 60, HOUR)).ok) {
     tasks.push(tx.sendMail({
       from: from(), to: process.env.TEAM_NOTIFY_EMAIL, replyTo: opts.email,
       subject: `New ${opts.kind}: ${opts.name}`,
       html: layout(`New ${opts.kind} from ${opts.name}`, `<table style="font-size:14px">${rows}</table><p><a href="${site}${opts.adminPath}">Open in admin</a></p>`),
     }));
   }
-  if (tx) {
+  if (tx && (await rateLimit(`mail:to:${opts.email}`, 2, 24 * HOUR)).ok && (await rateLimit("mail:visitors", 100, HOUR)).ok) {
     const c = confirmations[opts.kind][opts.locale === "fr" ? "fr" : "en"];
     tasks.push(tx.sendMail({
-      from: from(), to: opts.email, subject: c.subject,
+      from: from(), to: opts.email, subject: c.subject, headers: autoReply,
       html: layout(c.subject, `<p>${esc(c.body)}${opts.extraForVisitor ? ` <strong>${esc(opts.extraForVisitor)}</strong>` : ""}</p>`),
       ...(opts.ics ? { icalEvent: { method: "REQUEST", content: opts.ics } } : {}),
     }));

@@ -186,6 +186,7 @@ export const en = {
     thanksBody: "A member of the Mind Mark International team will review your message and respond with next steps.",
     networkError: "Network error. Please try again.",
     checkFields: "Please check the highlighted fields.",
+    verifyFailed: "We could not confirm this was sent by a person. Please refresh the page and try again.",
     tooMany: "Too many submissions. Please try again in a few minutes.",
     serverError: "We could not save your inquiry right now. Please try again shortly.",
     errors: {

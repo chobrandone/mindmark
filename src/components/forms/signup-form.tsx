@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Loader2, UserPlus } from "lucide-react";
 import clsx from "clsx";
 import { Link, useI18n } from "@/i18n/provider";
+import { useFormGuard } from "./use-form-guard";
 
 const profiles = ["ENTREPRENEUR", "PROFESSIONAL", "BUSINESS", "INVESTOR", "INSTITUTION", "ORGANIZATION", "OTHER"] as const;
 type ErrKey = "fullName" | "email" | "profileType" | "consent";
@@ -14,6 +15,7 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
   const { t, c, locale } = useI18n();
   const j = t.join;
   const f = t.form;
+  const guard = useFormGuard();
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ErrKey, boolean>>>({});
@@ -34,14 +36,14 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
       sourcePage: window.location.pathname,
     };
     setState("loading"); setError(""); setFieldErrors({});
-    const res = await fetch("/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => null);
+    const res = await guard.submit("/api/inquiries", payload);
     if (res?.ok) { setState("done"); return; }
     setState("idle");
     if (!res) return setError(f.networkError);
     const json = await res.json().catch(() => ({}));
     const keys = Object.keys(json?.fieldErrors ?? {}) as ErrKey[];
     setFieldErrors(Object.fromEntries(keys.map((k) => [k, true])));
-    setError(res.status === 422 ? f.checkFields : res.status === 429 ? f.tooMany : f.serverError);
+    setError(res.status === 422 ? f.checkFields : res.status === 429 ? f.tooMany : res.status === 403 ? f.verifyFailed : f.serverError);
   }
 
   const err = (k: ErrKey) => (fieldErrors[k] ? f.errors[k] : undefined);
@@ -55,7 +57,7 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
           <p className="mt-3 max-w-md text-slate-ink">{j.successBody}</p>
         </motion.div>
       ) : (
-        <motion.form key="form" onSubmit={onSubmit} noValidate className="grid gap-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+        <motion.form key="form" onFocus={guard.arm} onSubmit={onSubmit} noValidate className="grid gap-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <div className="grid gap-5 sm:grid-cols-2">
             <Input label={`${f.fullName} *`} name="fullName" autoComplete="name" error={err("fullName")} />
@@ -103,6 +105,7 @@ export function SignupForm({ compact = false }: { compact?: boolean }) {
           </label>
           {err("consent") && <p className="-mt-3 text-xs text-red-600">{err("consent")}</p>}
           {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
+          {guard.shield}
           <button type="submit" disabled={state === "loading"}
             className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-500 hover:text-forest-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
             {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />} {j.submit}

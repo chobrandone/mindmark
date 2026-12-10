@@ -3,20 +3,18 @@
 import { useState } from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { Link, useI18n } from "@/i18n/provider";
+import { useFormGuard } from "./use-form-guard";
 
 export function NewsletterForm() {
   const { t, locale } = useI18n();
+  const guard = useFormGuard();
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     setState("loading");
-    const res = await fetch("/api/newsletter", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: fd.get("email"), consent: fd.get("consent") === "on", locale, website: fd.get("website") || undefined }),
-    }).catch(() => null);
+    const res = await guard.submit("/api/newsletter", { email: fd.get("email"), consent: fd.get("consent") === "on", locale, website: fd.get("website") || undefined });
     setState(res?.ok ? "done" : "error");
   }
 
@@ -29,7 +27,7 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="w-full max-w-md">
+    <form onFocus={guard.arm} onSubmit={onSubmit} className="w-full max-w-md">
       <div className="flex rounded-full bg-white/5 p-1.5 ring-1 ring-white/15 focus-within:ring-gold-400">
         <label htmlFor="nl-email" className="sr-only">{t.newsletter.label}</label>
         <input id="nl-email" name="email" type="email" required placeholder={t.newsletter.placeholder} autoComplete="email"
@@ -44,6 +42,7 @@ export function NewsletterForm() {
         <input type="checkbox" name="consent" required className="mt-0.5 accent-gold-500" />
         <span>{t.newsletter.consent} <Link href="/privacy-policy" className="underline hover:text-white">{t.newsletter.privacy}</Link>.</span>
       </label>
+      {guard.shield}
       {state === "error" && <p className="mt-2 px-2 text-xs text-red-300" role="alert">{t.newsletter.error}</p>}
     </form>
   );

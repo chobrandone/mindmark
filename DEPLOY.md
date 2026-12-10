@@ -46,14 +46,14 @@ Vercel → Project → **Settings → Domains** → add `your-domain.com` and fo
 ## 5. After going live
 
 - Visit `https://your-domain.com` (English) and `/fr` (French); log in at `/admin`.
-- Run the automated checks against the live site: `BASE_URL=https://your-domain.com npm run test:smoke`
-  (it creates and then deletes test records; it needs `DATABASE_URL` for clean-up, so run it with the production env loaded or delete the `@smoke-test.example` records in the admin).
+- Submit each form once by hand and confirm the team alert and the visitor confirmation arrive. (`npm run test:smoke` is for local or staging use: on the live site the spam limits will correctly block it.)
 - Google Search Console: verify the domain and submit `https://your-domain.com/sitemap.xml`.
 - Work through the remaining items in [LAUNCH-CHECKLIST.md](LAUNCH-CHECKLIST.md).
 
 ## Good to know
 
 - **Image uploads:** Vercel limits each request to about 4.5 MB. Upload project photos a few at a time (one large photo per save is safest). Compress photos to under 1–2 MB before uploading.
-- **Rate limiting** of forms and login is per server instance. For higher traffic, move it to Upstash Redis (see `src/lib/rate-limit.ts`).
+- **Spam protection** is built in. For the strongest protection, create a free Cloudflare Turnstile widget (dash.cloudflare.com → Turnstile) for your domain and add `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` in Vercel.
+- **Your domain's email reputation:** ask your email provider for the SPF, DKIM and DMARC DNS records. They stop others sending mail that pretends to come from your domain.
 - **Backups:** Supabase's free plan does not include automatic backups; paid plans do.
 - **Free Supabase projects pause** after a week of no activity. A live website keeps it active; a paid plan never pauses.

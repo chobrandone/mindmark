@@ -12,6 +12,8 @@ Internal document (not published on the website). Based on the December 2026 web
 - [ ] Obtain written permission before publishing client names, logos, testimonials and project images
 - [ ] Publish verified contact details, WhatsApp Business number and company LinkedIn page (`.env`: `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_LINKEDIN_URL`)
 - [ ] Replace stock photography with authentic company photography where available
+- [ ] Create free Cloudflare Turnstile keys for the final domain and add them to the hosting settings (strongest spam protection); mention Turnstile in the Privacy Policy if enabled
+- [ ] Add SPF, DKIM and DMARC DNS records so nobody can send email pretending to be your domain
 - [ ] Legal review of the Privacy Policy, Terms of Use and Cookie Policy
 
 ## Testing (both languages)

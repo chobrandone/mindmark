@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import clsx from "clsx";
 import { Link, useI18n } from "@/i18n/provider";
+import { useFormGuard } from "./use-form-guard";
 
 type ErrKey = "fullName" | "email" | "consent";
 
@@ -11,6 +12,7 @@ type ErrKey = "fullName" | "email" | "consent";
 export function WaitlistForm() {
   const { t, locale } = useI18n();
   const f = t.form;
+  const guard = useFormGuard();
   const w = t.review.ai;
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const [error, setError] = useState("");
@@ -20,20 +22,16 @@ export function WaitlistForm() {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     setState("loading"); setError(""); setFieldErrors({});
-    const res = await fetch("/api/inquiries", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "PORTAL_WAITLIST", fullName: fd.get("fullName"), email: fd.get("email"), company: fd.get("company") || undefined,
-        consent: fd.get("consent") === "on", website: fd.get("website") || undefined, locale, sourcePage: window.location.pathname,
-      }),
-    }).catch(() => null);
+    const res = await guard.submit("/api/inquiries", {
+      type: "PORTAL_WAITLIST", fullName: fd.get("fullName"), email: fd.get("email"), company: fd.get("company") || undefined,
+      consent: fd.get("consent") === "on", website: fd.get("website") || undefined, locale, sourcePage: window.location.pathname,
+    });
     if (res?.ok) { setState("done"); return; }
     setState("idle");
     if (!res) return setError(f.networkError);
     const json = await res.json().catch(() => ({}));
     setFieldErrors(Object.fromEntries((Object.keys(json?.fieldErrors ?? {}) as ErrKey[]).map((k) => [k, true])));
-    setError(res.status === 422 ? f.checkFields : res.status === 429 ? f.tooMany : f.serverError);
+    setError(res.status === 422 ? f.checkFields : res.status === 429 ? f.tooMany : res.status === 403 ? f.verifyFailed : f.serverError);
   }
 
   if (state === "done") {
@@ -54,7 +52,7 @@ export function WaitlistForm() {
   );
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4">
+    <form onFocus={guard.arm} onSubmit={onSubmit} noValidate className="grid gap-4">
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <div className="grid gap-4 sm:grid-cols-2">
         {input("fullName", `${f.fullName} *`, "text", "name")}
@@ -67,6 +65,7 @@ export function WaitlistForm() {
       </label>
       {fieldErrors.consent && <p className="-mt-2 text-xs text-red-300">{f.errors.consent}</p>}
       {error && <p className="rounded-xl bg-red-500/15 px-4 py-3 text-sm text-red-200" role="alert">{error}</p>}
+      {guard.shield}
       <button type="submit" disabled={state === "loading"} className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3.5 text-sm font-bold text-forest-950 hover:bg-gold-400 disabled:opacity-60 sm:justify-self-start">
         {state === "loading" && <Loader2 className="h-4 w-4 animate-spin" />} {w.waitlistSubmit}
       </button>

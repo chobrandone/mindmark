@@ -9,14 +9,14 @@ export const metadata = { title: "Dashboard" };
 export default async function AdminDashboard() {
   const since = new Date(Date.now() - 30 * 24 * 3600 * 1000);
   const [total, last30, byStatus, byType, recent, projects, subscribers, followUps] = await Promise.all([
-    prisma.inquiry.count(),
-    prisma.inquiry.count({ where: { createdAt: { gte: since } } }),
-    prisma.inquiry.groupBy({ by: ["status"], _count: true }),
-    prisma.inquiry.groupBy({ by: ["type"], _count: true, where: { createdAt: { gte: since } } }),
-    prisma.inquiry.findMany({ orderBy: { createdAt: "desc" }, take: 8 }),
+    prisma.inquiry.count({ where: { isSpam: false } }),
+    prisma.inquiry.count({ where: { isSpam: false, createdAt: { gte: since } } }),
+    prisma.inquiry.groupBy({ by: ["status"], _count: true, where: { isSpam: false } }),
+    prisma.inquiry.groupBy({ by: ["type"], _count: true, where: { isSpam: false, createdAt: { gte: since } } }),
+    prisma.inquiry.findMany({ where: { isSpam: false }, orderBy: { createdAt: "desc" }, take: 8 }),
     prisma.project.count({ where: { published: true } }),
     prisma.newsletterSubscriber.count({ where: { unsubscribedAt: null } }),
-    prisma.inquiry.findMany({ where: { followUpAt: { not: null, lte: new Date(Date.now() + 7 * 24 * 3600 * 1000) }, status: { notIn: ["WON", "CLOSED"] } }, orderBy: { followUpAt: "asc" }, take: 5 }),
+    prisma.inquiry.findMany({ where: { isSpam: false, followUpAt: { not: null, lte: new Date(Date.now() + 7 * 24 * 3600 * 1000) }, status: { notIn: ["WON", "CLOSED"] } }, orderBy: { followUpAt: "asc" }, take: 5 }),
   ]);
   const statusCount = Object.fromEntries(byStatus.map((s) => [s.status, s._count]));
   const pipeline = ["NEW", "CONTACTED", "QUALIFIED", "PROPOSAL_SENT", "WON", "CLOSED"];

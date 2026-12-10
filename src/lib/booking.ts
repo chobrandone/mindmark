@@ -94,7 +94,11 @@ export async function isSlotOpen(at: Date) {
 const icsDate = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 
-export function buildIcs(b: { id: string; startsAt: Date; durationMin: number; fullName: string; email: string; topic: string; meetingType: string; status: string }) {
+/**
+ * `forVisitor`: the file is emailed to an address anyone could have typed in, so it must not carry any text from the
+ * form. Otherwise the booking form could be used to send spam to strangers from our domain.
+ */
+export function buildIcs(b: { id: string; startsAt: Date; durationMin: number; fullName: string; email: string; topic: string; meetingType: string; status: string }, opts: { forVisitor?: boolean } = {}) {
   const end = new Date(b.startsAt.getTime() + b.durationMin * 60000);
   const organizer = process.env.TEAM_NOTIFY_EMAIL || "no-reply@localhost";
   return [
@@ -103,10 +107,10 @@ export function buildIcs(b: { id: string; startsAt: Date; durationMin: number; f
     `DTSTAMP:${icsDate(new Date())}`,
     `DTSTART:${icsDate(b.startsAt)}`,
     `DTEND:${icsDate(end)}`,
-    `SUMMARY:${icsText(`Consultation — Mind Mark International / ${b.fullName}`)}`,
-    `DESCRIPTION:${icsText(`${b.meetingType.replace("_", " ").toLowerCase()} consultation\n\n${b.topic}`)}`,
+    `SUMMARY:${icsText(opts.forVisitor ? "Consultation — Mind Mark International" : `Consultation — Mind Mark International / ${b.fullName}`)}`,
+    `DESCRIPTION:${icsText(`${b.meetingType.replace("_", " ").toLowerCase()} consultation${opts.forVisitor ? "" : `\n\n${b.topic}`}`)}`,
     `ORGANIZER;CN=Mind Mark International:mailto:${organizer}`,
-    `ATTENDEE;CN=${icsText(b.fullName)};RSVP=TRUE:mailto:${b.email}`,
+    opts.forVisitor ? `ATTENDEE;RSVP=TRUE:mailto:${b.email}` : `ATTENDEE;CN="${b.fullName.replace(/["\r\n]/g, " ")}";RSVP=TRUE:mailto:${b.email}`,
     `STATUS:${b.status === "CONFIRMED" ? "CONFIRMED" : b.status === "CANCELLED" ? "CANCELLED" : "TENTATIVE"}`,
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");

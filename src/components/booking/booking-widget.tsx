@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { CalendarCheck2, CheckCircle2, ChevronLeft, ChevronRight, Clock, Globe, Loader2 } from "lucide-react";
 import clsx from "clsx";
 import { Link, useI18n } from "@/i18n/provider";
+import { useFormGuard } from "@/components/forms/use-form-guard";
 
 const localKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 type ErrKey = "fullName" | "email" | "topic" | "consent" | "startsAt";
@@ -13,6 +14,7 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
   const { t, c, locale } = useI18n();
   const b = t.booking;
   const f = t.form;
+  const guard = useFormGuard();
   const loc = locale === "fr" ? "fr-FR" : "en-US";
   const tz = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone, []);
 
@@ -55,7 +57,7 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
     const fd = new FormData(e.currentTarget);
     const payload = { ...Object.fromEntries(fd.entries()), startsAt: slot, visitorTz: tz, locale, consent: fd.get("consent") === "on" };
     setState("sending"); setError(""); setFieldErrors({});
-    const res = await fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => null);
+    const res = await guard.submit("/api/bookings", payload);
     if (res?.ok) { setState("done"); return; }
     setState("idle");
     if (!res) return setError(f.networkError);
@@ -63,7 +65,7 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
     if (res.status === 409) { setError(b.slotTaken); setSlot(null); load(month); return; }
     const keys = Object.keys(json?.fieldErrors ?? {}) as ErrKey[];
     setFieldErrors(Object.fromEntries(keys.map((k) => [k, true])));
-    setError(res.status === 422 ? f.checkFields : res.status === 429 ? f.tooMany : f.serverError);
+    setError(res.status === 422 ? f.checkFields : res.status === 429 ? f.tooMany : res.status === 403 ? f.verifyFailed : f.serverError);
   }
 
   const errText = (k: ErrKey) => (fieldErrors[k] ? (k === "topic" || k === "startsAt" ? b.errors[k] : f.errors[k]) : undefined);
@@ -156,7 +158,7 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
           <motion.form
             key="details"
             initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
-            onSubmit={onSubmit} noValidate className="overflow-hidden border-t border-mist-200 bg-mist/60"
+            onFocus={guard.arm} onSubmit={onSubmit} noValidate className="overflow-hidden border-t border-mist-200 bg-mist/60"
           >
             <div className="grid gap-5 p-6 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -199,7 +201,8 @@ export function BookingWidget({ defaultService }: { defaultService?: string }) {
               </label>
               {errText("consent") && <p className="-mt-3 text-xs text-red-600">{errText("consent")}</p>}
               {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{error}</p>}
-              <button type="submit" disabled={state === "sending"}
+              {guard.shield}
+          <button type="submit" disabled={state === "sending"}
                 className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-forest-700 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white transition-colors hover:bg-gold-500 hover:text-forest-950 disabled:opacity-60 sm:w-auto sm:justify-self-start">
                 {state === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck2 className="h-4 w-4" />} {b.submit}
               </button>

@@ -14,7 +14,18 @@ async function get(path, opts = {}) {
   const body = res.headers.get("content-type")?.includes("text") || res.headers.get("content-type")?.includes("json") || res.headers.get("content-type")?.includes("xml") ? await res.text() : "";
   return { res, body };
 }
-const post = (path, data) => fetch(BASE + path, { method: "POST", headers: { "Content-Type": "application/json", "X-Forwarded-For": `10.0.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}` }, body: JSON.stringify(data) });
+const ipv4 = () => `10.${[0, 0, 0].map(() => Math.floor(Math.random() * 250)).join(".")}`;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const getToken = async () => (await (await fetch(`${BASE}/api/form-token`, { headers: { "X-Forwarded-For": ipv4() } })).json()).token;
+
+// Behave like the real forms: fetch one-time tokens, wait the minimum fill time, send from the same site.
+let tokens = [];
+async function freshToken() {
+  if (!tokens.length) { tokens = await Promise.all(Array.from({ length: 30 }, getToken)); await sleep(3200); }
+  return tokens.pop();
+}
+const raw = (path, data, headers = {}) => fetch(BASE + path, { method: "POST", headers: { "Content-Type": "application/json", Origin: BASE, "X-Forwarded-For": ipv4(), ...headers }, body: JSON.stringify(data) });
+const post = async (path, data, headers) => raw(path, { ...data, formToken: await freshToken() }, headers);
 
 const pages = [
   "/", "/about", "/solutions", "/solutions/communications-marketing", "/solutions/events-experiences", "/solutions/business-advisory",
@@ -100,15 +111,70 @@ for (const slug of ["communications-marketing", "events-experiences", "business-
   ok("contact / proposal form accepts a valid inquiry", r.status === 200);
   r = await post("/api/inquiries", { fullName: "x", email: "bad", details: "", consent: false });
   const j = await r.json();
-  ok("contact form rejects invalid input", r.status === 422 && j.fieldErrors?.email && j.fieldErrors?.consent);
+  ok("contact form rejects invalid input", r.status === 422 && j.fieldErrors?.email && j.fieldErrors?.consent && j.fieldErrors?.details);
   r = await post("/api/inquiries", { type: "NETWORK_SIGNUP", fullName: "Smoke Signup", email: `signup${TEST_DOMAIN}`, profileType: "ENTREPRENEUR", interests: ["DIASPORA", "TECHNOLOGY"], newsletter: true, consent: true, locale: "fr" });
   ok("network signup form", r.status === 200);
   r = await post("/api/inquiries", { type: "NETWORK_SIGNUP", fullName: "Smoke Signup", email: `signup2${TEST_DOMAIN}`, consent: true });
   ok("network signup requires a profile", r.status === 422);
   r = await post("/api/newsletter", { email: `newsletter${TEST_DOMAIN}`, consent: true, locale: "en" });
   ok("newsletter signup", r.status === 200);
-  r = await post("/api/inquiries", { fullName: "Bot", email: `bot${TEST_DOMAIN}`, details: "spam spam spam", consent: true, website: "http://spam" });
-  ok("honeypot silently drops bots", r.status === 200);
+}
+
+// ---------- Spam protection ----------
+{
+  const msg = (n, extra = {}) => ({ type: "GENERAL", fullName: "Spam Check", email: `spam-${n}${TEST_DOMAIN}`, details: `Attack simulation number ${n}.`, consent: true, locale: "en", ...extra });
+  let r = await raw("/api/inquiries", msg("notoken"));
+  ok("spam: direct post without opening a form is refused", r.status === 403);
+  r = await raw("/api/inquiries", { ...msg("forged"), formToken: `${Date.now() - 60000}.abcdefabcdef.forged-signature` });
+  ok("spam: forged token is refused", r.status === 403);
+  r = await raw("/api/inquiries", { ...msg("fast"), formToken: await getToken() });
+  ok("spam: instant (robot-speed) submission is refused", r.status === 403);
+  const once = await freshToken();
+  const first = await raw("/api/inquiries", { ...msg("once"), formToken: once });
+  r = await raw("/api/inquiries", { ...msg("replay"), formToken: once });
+  ok("spam: a token works only once", first.status === 200 && r.status === 403);
+  r = await post("/api/inquiries", msg("othersite"), { Origin: "https://spam-site.example" });
+  ok("spam: posts from another website are refused", r.status === 403);
+  r = await fetch(`${BASE}/api/inquiries`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...msg("noorigin"), formToken: await freshToken() }) });
+  ok("spam: scripts without a site origin are refused", r.status === 403);
+  r = await post("/api/inquiries", msg("huge", { details: "x".repeat(40000) }));
+  ok("spam: oversized messages are refused", r.status === 413);
+  r = await post("/api/newsletter", { email: `trap${TEST_DOMAIN}`, consent: true, website: "http://bot.example" });
+  ok("spam: newsletter bots get no subscription", r.status === 200);
+
+  const flood = ipv4(), codes = [];
+  for (let i = 0; i < 7; i++) codes.push((await post("/api/inquiries", msg(`flood${i}`), { "X-Forwarded-For": flood })).status);
+  ok("spam: flood from one address is blocked after 5", codes.join() === "200,200,200,200,200,429,429", codes.join());
+  r = await post("/api/inquiries", msg("spoof"), { "X-Forwarded-For": `${ipv4()}, ${flood}` });
+  ok("spam: faking the IP header does not bypass the limit", r.status === 429);
+
+  // Content: [label, fields, should be held as spam]
+  const cases = [
+    ["trap", { website: "http://bot.example" }, true],
+    ["links", { details: "Great deals https://a.example https://b.example https://c.example" }, true],
+    ["backlinks", { details: "Hello, buy cheap backlinks today for your site." }, true],
+    ["namelink", { fullName: "Win now www.prize.example" }, true],
+    ["random", { fullName: "XqKzRtPwLmVbQs" }, true],
+    ["markup", { details: 'Click <a href="http://x.example">here</a> please' }, true],
+    ["casino", { details: "Best online casino bonus for all your visitors" }, true],
+    ["ok-seo", { details: "We need help with SEO and digital marketing for our company https://our-company.example" }, false],
+    ["ok-crypto", { details: "We are a crypto and investment startup in Douala planning a conference in Paris." }, false],
+    ["ok-french", { fullName: "Aïssatou N’Diaye-Mbarga", details: "Bonjour, nous préparons un sommet à Yaoundé et cherchons un partenaire événementiel.", locale: "fr" }, false],
+    ["ok-short", { fullName: "Li McDonald", details: "Please call me back." }, false],
+  ];
+  const statuses = [];
+  for (const [n, extra] of cases) statuses.push((await post("/api/inquiries", msg(n, extra))).status);
+  ok("spam: senders always see the normal reply", statuses.every((x) => x === 200), statuses.join());
+  if (process.env.DATABASE_URL) {
+    const db = new PrismaClient();
+    for (const [n, , expected] of cases) {
+      const row = await db.inquiry.findFirst({ where: { email: `spam-${n}${TEST_DOMAIN}` } });
+      ok(`spam filter: "${n}" ${expected ? "held in Spam folder" : "reaches Leads"}`, row?.isSpam === expected, row?.spamReason ?? "");
+    }
+    ok("spam: refused messages were never stored", (await db.inquiry.count({ where: { email: { in: ["notoken", "forged", "fast", "replay", "othersite", "noorigin", "huge", "spoof"].map((n) => `spam-${n}${TEST_DOMAIN}`) } } })) === 0);
+    ok("spam: trapped bot is not subscribed", (await db.newsletterSubscriber.count({ where: { email: `trap${TEST_DOMAIN}` } })) === 0);
+    await db.$disconnect();
+  }
 }
 
 // ---------- Consultation booking (hidden until enabled) ----------
@@ -118,7 +184,7 @@ if (prismaForToggle && !initialBooking) {
   const page = await get("/book-consultation");
   ok("booking page hidden while booking is off", page.res.status === 404);
   const r = await post("/api/bookings", { startsAt: new Date(Date.now() + 5 * 86400_000).toISOString(), fullName: "Smoke Off", email: `off${TEST_DOMAIN}`, topic: "Booking while disabled test.", consent: true });
-  ok("booking API refuses while off", r.status === 403);
+  ok("booking API refuses while off", r.status === 404);
   await prismaForToggle.bookingSettings.upsert({ where: { id: "default" }, create: { id: "default", enabled: true }, update: { enabled: true } });
 }
 {
@@ -141,6 +207,13 @@ if (prismaForToggle && !initialBooking) {
     ok("booked slot disappears from availability", !av2.slots.includes(slot));
     r = await post("/api/bookings", { ...payload, startsAt: new Date(now + 3600_000).toISOString().replace(/\.\d+Z/, ".000Z"), email: `booking3${TEST_DOMAIN}` });
     ok("off-schedule time is refused", r.status === 409);
+    const [s1, s2, s3] = slots;
+    r = await post("/api/bookings", { ...payload, startsAt: s1, email: `bookspam${TEST_DOMAIN}`, topic: "Best online casino bonus for your visitors" });
+    const free = await (await fetch(`${BASE}/api/bookings/availability?start=${start.toISOString()}&end=${end.toISOString()}`)).json();
+    ok("spam booking does not take a calendar slot", r.status === 200 && free.slots.includes(s1));
+    await post("/api/bookings", { ...payload, startsAt: s2 });
+    r = await post("/api/bookings", { ...payload, startsAt: s3 });
+    ok("one person cannot fill the calendar", r.status === 429);
   }
   const bad = await post("/api/bookings", { fullName: "x", email: "bad", topic: "", consent: false });
   ok("booking form validates input", bad.status === 422);

@@ -1,6 +1,6 @@
 # Pre-launch test report — Mind Mark International
 
-**Date:** 3 December 2026 (after the website review modifications) · **Build:** production (`next build` + `next start`) · **Result: 85 / 85 automated checks passed**
+**Date:** 10 December 2026 (after adding spam protection) · **Build:** production (`next build` + `next start`) · **Result: 110 / 110 automated checks passed**
 
 Re-run at any time (against local or staging):
 
@@ -107,6 +107,14 @@ What each page check covers: HTTP 200, correct `<html lang>`, page title, meta d
 - ✅ CSV export requires login
 - ✅ admin login page loads
 
+## Forms and spam protection (10 Dec 2026)
+
+- ✅ Submitted through the real pages: contact, division proposal, AI demo (FR), waitlist (FR), network signup, newsletter, booking, admin login. All saved correctly
+- ✅ Outgoing email captured with a local fake mail server: every genuine lead sent one team alert and one confirmation; spam sent none; no visitor email contained text typed into a form
+- ✅ Simulated attacks refused: no token, forged token, robot speed, replay, other website, script, oversized, flooding, faked IP
+- ✅ Spam folder: held messages show the reason; "Not spam" moves them to Leads
+- ✅ Cloudflare Turnstile checked with Cloudflare's always-pass and always-fail test keys
+
 ## Manual browser checks (3 Dec 2026)
 
 - ✅ Header: "Request a Proposal" fully visible with no overflow at 1440, 1280, 1024 and 768 px in English and French; menu button below 1280 px
@@ -128,4 +136,3 @@ These need real accounts or a public URL, so they can't be tested locally:
 - [ ] **Google Search Console:** verify the domain and submit `https://your-domain/sitemap.xml`.
 - [ ] **Social previews:** paste a page link into LinkedIn / WhatsApp to confirm the share image.
 - [ ] **Booking:** hidden until enabled. Set your time zone, days and hours in Admin → Consultations → Availability settings, then tick “Accept consultation bookings”.
-- [ ] **Rate limiting:** if hosting on multiple serverless instances, move the limiter to Redis/Upstash (see README).

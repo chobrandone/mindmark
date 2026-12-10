@@ -7,7 +7,7 @@ Full-stack Next.js 15 (App Router, TypeScript) site with PostgreSQL + Prisma, Ta
 ```bash
 npm install
 cp .env.example .env        # then set AUTH_SECRET and ADMIN_PASSWORD (12+ chars)
-npm run db:local            # terminal 1: local PostgreSQL on :5433 (no install needed)
+npm run db:local            # terminal 1: local PostgreSQL on :5434 (no install needed)
 npx prisma migrate dev      # terminal 2: create tables
 npm run db:seed             # admin account, approved FAQs, proposed Diaspora Forum
 npm run dev                 # http://localhost:3000   admin: /admin
@@ -52,6 +52,16 @@ npm run dev                 # http://localhost:3000   admin: /admin
 
 Bcrypt password hashes, signed httpOnly session cookie (8 h), middleware + server-side checks on every admin page/action, login and form rate limiting, honeypot spam trap, Zod validation, CSV formula-injection escaping, security headers, upload type/size limits.
 
+## Spam protection
+
+Every public form goes through `src/lib/form-guard.ts` and `src/lib/spam.ts`:
+
+- One-time signed form token with a 3-second minimum fill time; posts from other websites, scripts and replays are refused.
+- Rate limits stored in PostgreSQL (hashed keys): 5 accepted submissions per form per IP every 10 minutes; 2 open bookings per email address.
+- Hidden trap field and content scoring. Suspected spam is kept in **Admin → Leads → Spam**, triggers no email and never takes a calendar slot. "Not spam" moves it to Leads.
+- Emails to visitors contain only fixed wording (never text typed into a form), max 2 per address per day and 100 per hour overall.
+- Optional Cloudflare Turnstile: set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, then redeploy.
+
 ## Optional configuration (`.env`)
 
 **Email:** `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `TEAM_NOTIFY_EMAIL`. When set, every inquiry, signup and booking emails your team and sends the visitor a confirmation in their language (bookings include a calendar invite). Without them, everything is still saved in the admin.
@@ -60,11 +70,11 @@ Bcrypt password hashes, signed httpOnly session cookie (8 h), middleware + serve
 
 ## Testing
 
-`npm run test:smoke` runs 70 pre-launch checks (every page in both languages, SEO tags, forms, booking, admin protection) against a running site. See [TESTING.md](TESTING.md) for the latest results and the remaining live-server checklist.
+`npm run test:smoke` runs 110 pre-launch checks (including simulated spam attacks) (every page in both languages, SEO tags, forms, booking, admin protection) against a running site. See [TESTING.md](TESTING.md) for the latest results and the remaining live-server checklist.
 
 ## Deploying
 
-Any Node host (Vercel, Render, Railway…) plus a managed PostgreSQL (Neon, Supabase, RDS). Set env vars, run `npm run db:deploy`, then `npm run db:seed` once. For multi-instance serverless hosting, replace the in-memory rate limiter in `src/lib/rate-limit.ts` with Redis/Upstash.
+Any Node host (Vercel, Render, Railway…) plus a managed PostgreSQL (Neon, Supabase, RDS). Set env vars, run `npm run db:deploy`, then `npm run db:seed` once. Rate limits live in PostgreSQL, so they work across serverless instances.
 
 ## Division content
 
